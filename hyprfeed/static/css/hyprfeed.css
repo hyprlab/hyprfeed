@@ -165,7 +165,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   position: sticky; top: 0; height: 100dvh;
   display: flex; flex-direction: column;
   background: var(--panel); border-right: 1px solid var(--line);
-  padding: 18px 14px 14px;
+  --gutter: 14px;
+  padding: 18px var(--gutter) 14px;
   overflow: hidden;
 }
 /* Head and foot are pinned; only the library in between scrolls. */
@@ -204,12 +205,15 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .feeditem.is-active { color: var(--ink); font-weight: 600; background: var(--selected); }
 /* The chosen row in the sidebar and settings: the grey pill, with a short
-   rounded volt bar standing just outside its left edge. The scrolling
-   lists lend their rows 10px of side padding so the bar isn't clipped. */
+   rounded volt bar centered in the gutter between the panel's edge and the
+   pill. Gutter and bar are both even widths, so the two gaps are equal in
+   whole pixels. The scrolling list lends its rows 10px of side padding so
+   the bar isn't clipped. */
 .navitem, .feeditem { position: relative; }
 .navitem.is-active::before, .feeditem.is-active::before {
-  content: ""; position: absolute; left: -4px; top: 20%; bottom: 20%;
-  width: 3px; border-radius: 99px; background: var(--volt);
+  content: ""; position: absolute; top: 20%; bottom: 20%;
+  --bar: 4px; left: calc((var(--gutter) + var(--bar)) / -2);
+  width: var(--bar); border-radius: 99px; background: var(--volt);
 }
 .feeditem-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 .feed-list-empty { padding: 10px; font-size: 13px; color: var(--faint); }
@@ -671,7 +675,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .settings-nav {
   display: flex; flex-direction: column; flex: none; width: 216px;
   background: var(--panel); border-right: 1px solid var(--line);
-  padding: 18px 12px;
+  --gutter: 12px;
+  padding: 18px var(--gutter);
 }
 .settings-nav-head {
   display: flex; align-items: center; justify-content: space-between;
