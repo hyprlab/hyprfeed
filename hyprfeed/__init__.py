@@ -13,7 +13,7 @@ from flask_login import LoginManager
 from .config import Config
 from .models import User, db, utcnow
 
-__version__ = "1.12.0"
+__version__ = "1.12.1"
 
 logging.basicConfig(level=logging.INFO)
 
