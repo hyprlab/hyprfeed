@@ -6,6 +6,10 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- The app icon in the browser tab and the installed app has a thin glass edge
+  in place of the heavy bevel
+
 ## [1.12.0] — 2026-12-09
 
 ### Changed
