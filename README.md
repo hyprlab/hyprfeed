@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icons/hyprfeed-bolt-256.png" width="120" alt="Hyprfeed logo: a yellow lightning bolt with a spectrum tail">
+  <img src="assets/icons/bolt/hyprfeed-bolt-256.png" width="120" alt="Hyprfeed logo: a yellow lightning bolt with a spectrum tail">
 </p>
 
 <h1 align="center">Hyprfeed</h1>
