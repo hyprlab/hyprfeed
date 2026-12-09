@@ -6,6 +6,12 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- New app icon: a dimensional bolt with a spectrum tail, used in the app, the
+  browser tab, the home screen icon and the brand assets in `assets/icons/`
+- Hyprfeed can be installed as an app from the browser, with its own window
+  and icon
+
 ## [1.11.1] — 2026-10-14
 
 ### Changed

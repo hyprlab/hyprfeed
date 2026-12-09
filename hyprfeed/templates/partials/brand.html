@@ -1,0 +1,5 @@
+{# The Hyprfeed bolt. The art carries its own glow and padding; .bolt in the
+   stylesheet scales it so the mark keeps its layout box. #}
+{% macro bolt(variant='') -%}
+<img class="bolt{{ ' bolt--' ~ variant if variant }}" src="{{ static_url('img/icons/hyprfeed-bolt-256.png') }}" alt="">
+{%- endmacro %}

@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import secrets
@@ -5,7 +6,8 @@ import threading
 import time
 from datetime import datetime
 
-from flask import Flask, redirect, request, session, url_for
+from flask import (Flask, Response, redirect, request, send_from_directory,
+                   session, url_for)
 from flask_login import LoginManager
 
 from .config import Config
@@ -40,7 +42,8 @@ def create_app(config_class=Config) -> Flask:
     @app.before_request
     def steer_to_setup():
         """A fresh install (zero users) goes to the wizard, nowhere else."""
-        if request.endpoint in ("setup.wizard", "setup.submit", "static"):
+        if request.endpoint in ("setup.wizard", "setup.submit", "static", "favicon",
+                                "apple_touch_icon", "webmanifest"):
             return None
         if setup.needs_setup():
             return redirect(url_for("setup.wizard"))
@@ -79,6 +82,38 @@ def create_app(config_class=Config) -> Flask:
         except OSError:
             version = 0
         return url_for("static", filename=filename, v=version)
+
+    # ---- App icons at the root, where browsers and home screens look ----
+    icons_dir = os.path.join(app.static_folder, "img", "icons")
+
+    @app.route("/favicon.ico", endpoint="favicon")
+    def favicon():
+        return send_from_directory(icons_dir, "favicon.ico")
+
+    @app.route("/apple-touch-icon.png", endpoint="apple_touch_icon")
+    def apple_touch_icon():
+        return send_from_directory(icons_dir, "apple-touch-icon.png")
+
+    @app.route("/site.webmanifest", endpoint="webmanifest")
+    def webmanifest():
+        def icon(name, size, purpose):
+            return {"src": static_url(f"img/icons/{name}"), "sizes": f"{size}x{size}",
+                    "type": "image/png", "purpose": purpose}
+        manifest = {
+            "name": "Hyprfeed",
+            "short_name": "Hyprfeed",
+            "start_url": "/",
+            "display": "standalone",
+            "theme_color": "#2d283e",
+            "background_color": "#2d283e",
+            "icons": [
+                icon("icon-192.png", 192, "any"),
+                icon("icon-512.png", 512, "any"),
+                icon("icon-maskable-192.png", 192, "maskable"),
+                icon("icon-maskable-512.png", 512, "maskable"),
+            ],
+        }
+        return Response(json.dumps(manifest), mimetype="application/manifest+json")
 
     @app.context_processor
     def inject_globals():

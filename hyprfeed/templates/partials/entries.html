@@ -1,3 +1,4 @@
+{% from "partials/brand.html" import bolt %}
 {% macro star_btn(entry) -%}
   <button class="starbtn {{ 'is-starred' if entry.id in star_ids }}" data-star aria-label="Save story" title="Save">
     <svg viewBox="0 0 24 24"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.5L6 20V5.5a1 1 0 0 1 1-1Z"/></svg>
@@ -49,7 +50,7 @@
 {% if not subs and not entries %}
 
   <div class="empty empty--onboard">
-    <svg class="bolt bolt--xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 1.6 4.6 13.4c-.3.4 0 1 .5 1h4.7l-1.6 7.2c-.1.6.6 1 1 .5l8.6-11.8c.3-.4 0-1-.5-1h-4.7l1.6-7.2c.1-.6-.6-1-1-.5Z"/></svg>
+    {{ bolt('xl') }}
     <h2 class="empty-title">Build your own magazine</h2>
     <p class="empty-text">Follow the sites you love and Hyprfeed turns them into one elegant, readable front page.</p>
     <button class="btn btn--primary" data-open="add-modal">Follow your first site</button>

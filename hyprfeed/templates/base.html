@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf" content="{{ csrf_token() }}">
   <title>{% block title %}Hyprfeed{% endblock %}</title>
-  <link rel="icon" href="{{ static_url('img/logo.svg') }}" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ static_url('img/apple-touch-icon.png') }}">
+  <link rel="icon" href="{{ static_url('img/icons/favicon.ico') }}" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ static_url('img/icons/favicon-32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ static_url('img/icons/favicon-16.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ static_url('img/icons/apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ url_for('webmanifest') }}">
   <link rel="stylesheet" href="{{ static_url('css/hyprfeed.css') }}">
   <script>
     // Resolve theme before first paint to avoid a flash of the wrong theme.

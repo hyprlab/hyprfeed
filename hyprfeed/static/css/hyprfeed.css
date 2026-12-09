@@ -92,7 +92,9 @@ img { max-width: 100%; }
 
 /* ————— Icons & brand ————— */
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.bolt { fill: var(--volt); stroke: none; width: 22px; height: 22px; filter: drop-shadow(0 1px 6px rgb(255 214 10 / .35)); }
+/* The bolt art fills 60% of its padded, glowing canvas; scale it up so the
+   bolt itself matches the box (scale, not transform, so animations compose). */
+.bolt { width: 22px; height: 22px; flex: none; scale: 1.42; pointer-events: none; user-select: none; }
 .bolt--xl { width: 56px; height: 56px; }
 .wordmark {
   font-size: 19px; font-weight: 800; letter-spacing: -0.03em;
