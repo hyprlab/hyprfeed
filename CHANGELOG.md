@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.12.2] — 2026-12-10
+
 ### Fixed
 - The yellow bar beside the selected row in the sidebar and in Settings is
   centered between the panel's edge and the row
