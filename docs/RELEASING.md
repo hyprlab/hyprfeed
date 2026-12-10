@@ -113,7 +113,7 @@ or can't sign anyone in, while `main` holds work that can't ship yet.
 `tools/release-notes.sh` prints a draft: the version's changelog section under
 the release headings, and a compare link. Before `gh release create`, shorten
 every line in the file to a few words and its issue. The changelog keeps its
-full sentences, which the About section shows; the release page does not
+full sentences; the release page, which Settings → About links to, does not
 repeat them.
 
 ```

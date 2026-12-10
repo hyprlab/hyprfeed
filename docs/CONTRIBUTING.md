@@ -94,8 +94,8 @@ that `docs/` holds Markdown only, the README's length, and the changelog's
 shape and version.
 
 Every user-visible change adds a line under `## Unreleased` in `CHANGELOG.md`.
-Every release, patches included, gets a section. The About section of Settings
-renders the changelog, so a skipped section is a gap users see.
+Every release, patches included, gets a section: its release notes are written
+from it, and Settings → About links to them.
 
 ## Code
 

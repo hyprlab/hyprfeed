@@ -529,57 +529,32 @@
     {% endif %}
 
     <section class="tabpane" id="settings-pane-about" data-pane="about" role="tabpanel" aria-labelledby="settings-tab-about">
-      <div class="about-hero">
-        <canvas class="about-hero-bg" aria-hidden="true"></canvas>
-        <div class="about-brand">
-          {{ bolt('about') }}
-          <div class="about-name">Hyprfeed</div>
-          <div class="about-version">Version {{ app_version }}</div>
-          <p class="about-tagline">A self-hosted RSS reader for the open web.</p>
-          <p class="about-credit">Built by
-            <a class="hyprlab-credit" href="https://hyprlab.co" target="_blank" rel="noopener">
-              <img src="{{ static_url('img/icon_hyprlab.png') }}" alt="">Hyprlab</a></p>
-          <p class="about-license">Free software under the
-            <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL-3.0</a>
-            · <a href="https://github.com/hyprlab/hyprfeed" target="_blank" rel="noopener">Source</a></p>
-        </div>
-        <div class="about-stack">
-          <div class="about-stack-label">Built with</div>
-          <div class="tech-stack">
-            {% for name, slug, url in [
-              ('Python', 'python', 'https://www.python.org/'),
-              ('Flask', 'flask', 'https://flask.palletsprojects.com/'),
-              ('Jinja', 'jinja', 'https://jinja.palletsprojects.com/'),
-              ('SQLAlchemy', 'sqlalchemy', 'https://www.sqlalchemy.org/'),
-              ('SQLite', 'sqlite', 'https://www.sqlite.org/'),
-              ('Gunicorn', 'gunicorn', 'https://gunicorn.org/'),
-              ('JavaScript', 'javascript', 'https://developer.mozilla.org/docs/Web/JavaScript'),
-              ('Docker', 'docker', 'https://www.docker.com/'),
-              ('Cloudflare', 'cloudflare', 'https://www.cloudflare.com/'),
-            ] %}
-            <a class="tech-tile" href="{{ url }}" target="_blank" rel="noopener" title="{{ name }}">
-              <span class="tech-icon" style="-webkit-mask-image: url('{{ static_url('img/tech/' ~ slug ~ '.svg') }}'); mask-image: url('{{ static_url('img/tech/' ~ slug ~ '.svg') }}');"></span>
-              <span class="tech-tile-name">{{ name }}</span>
-            </a>
-            {% endfor %}
+      <div class="about">
+        {{ bolt('xl') }}
+        <p class="about-name">Hyprfeed</p>
+        <p class="hint">Version {{ app_version }}</p>
+        <p class="hint">Free software under the
+          <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL-3.0</a>.
+          Built by <a href="https://hyprlab.co" target="_blank" rel="noopener">Hyprlab</a>.</p>
+
+        {% if current_user.is_admin %}
+        <div class="about-updates">
+          <div class="about-row">
+            <button class="btn btn--ghost" type="button" id="update-check">
+              <span class="btn-label">Check for updates</span>
+              <span class="btn-busy" hidden>Checking…</span>
+            </button>
+            <p id="update-status" role="status"></p>
           </div>
+          <p class="hint" id="update-how" hidden>On the server, run <code>docker compose pull &amp;&amp; docker compose up -d</code>.</p>
+        </div>
+        {% endif %}
+
+        <div class="about-row about-links">
+          <a class="btn btn--ghost" href="{{ releases_url }}" target="_blank" rel="noopener">What's new in {{ app_version }}</a>
+          <a class="btn btn--ghost" href="{{ source_url }}" target="_blank" rel="noopener">Source code</a>
         </div>
       </div>
-
-      <details class="about-details" open>
-        <summary class="about-summary">
-          <h4>Changelog</h4>
-        </summary>
-        <ul class="release-list">
-          {% for e in app_changelog() %}
-          <li>
-            <div class="rel-version">{{ e.version }}{% if e.is_latest %} <span class="chip">latest</span>{% endif %}</div>
-            {% if e.date_label %}<div class="rel-meta">{{ e.date_label }}</div>{% endif %}
-            <div class="rel-body">{{ e.body_html|safe }}</div>
-          </li>
-          {% endfor %}
-        </ul>
-      </details>
     </section>
     </div>
   </div>

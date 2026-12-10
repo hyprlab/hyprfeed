@@ -34,7 +34,7 @@ def create_app(config_class=Config) -> Flask:
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
-    from . import auth, main, setup
+    from . import auth, main, setup, updates
     app.register_blueprint(auth.bp)
     app.register_blueprint(main.bp)
     app.register_blueprint(setup.bp)
@@ -122,10 +122,9 @@ def create_app(config_class=Config) -> Flask:
             "turnstile_site_key": app.config["TURNSTILE_SITE_KEY"],
             "allow_registration": auth.registration_open(),
             "app_version": __version__,
+            "source_url": updates.SOURCE_URL,
+            "releases_url": updates.RELEASES_URL,
         }
-
-    from . import about_docs
-    app.jinja_env.globals["app_changelog"] = about_docs.changelog
 
     # ---- Template filters ----
     @app.template_filter("ago")

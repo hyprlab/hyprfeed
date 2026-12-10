@@ -14,5 +14,3 @@ No outside contributions yet.
 
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson, under the SIL Open Font
   License 1.1, embedded in `hyprfeed/static/fonts/`.
-- The technology marks in the About section belong to their projects and are
-  used to name them.

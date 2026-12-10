@@ -57,6 +57,10 @@ respect for publishers.
 docker compose pull && docker compose up -d
 ```
 
+Admins can see whether there is a newer version with Check for updates in
+Settings → About. Hyprfeed asks GitHub only when the button is pressed, never
+in the background.
+
 Schema migrations run automatically on startup. A MAJOR version (`2.0.0`)
 means an existing install needs something done by hand; the changelog says
 what.

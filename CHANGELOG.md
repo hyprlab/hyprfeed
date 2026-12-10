@@ -6,6 +6,14 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Added
+- Admins can check for a newer version with Check for updates in Settings →
+  About. Hyprfeed asks GitHub only when the button is pressed
+
+### Changed
+- Settings → About is a plain page with links to the release notes and the
+  source code. The changelog is no longer shown inside the app
+
 ## [1.12.3] — 2026-12-10
 
 ### Changed

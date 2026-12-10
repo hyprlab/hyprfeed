@@ -109,7 +109,7 @@ Schema migrations run automatically on startup. Your data lives in the
 - [Configuration, Turnstile, the page watcher, backups, running from source](docs/DOCUMENTATION.md)
 - [Contributing](docs/CONTRIBUTING.md): commits, code conventions, credit
 - [Releasing](docs/RELEASING.md): versioning and the release procedure
-- [Changelog](CHANGELOG.md), also shown in the app under Settings → About
+- [Changelog](CHANGELOG.md)
 
 ## Stack
 

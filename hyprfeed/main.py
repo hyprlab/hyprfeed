@@ -2,6 +2,7 @@ import threading
 from datetime import datetime
 import xml.etree.ElementTree as ET
 
+import requests
 from flask import (Blueprint, Response, abort, current_app, jsonify,
                    render_template, request, url_for)
 from flask_login import current_user, login_required
@@ -13,6 +14,7 @@ from .fetcher import (_favicon_for, add_feed, create_scrape_feed,
 from .models import (Entry, Feed, FeedGroup, Hidden, ReadMark, Star,
                      Subscription, User, db, int_setting, purge_feed,
                      set_setting, utcnow)
+from .updates import newer_than, release_tags
 
 
 def retention_cap() -> int:
@@ -792,6 +794,18 @@ def admin_registration():
     open_ = bool((request.get_json(silent=True) or {}).get("open"))
     set_setting("registration_open", "1" if open_ else "0")
     return jsonify(ok=True, open=open_)
+
+
+@bp.route("/admin/updates", methods=["POST"])
+@login_required
+def admin_updates():
+    _require_admin()
+    from . import __version__
+    try:
+        tags = release_tags()
+    except requests.RequestException:
+        return jsonify(error="Couldn't get the list of releases from GitHub. Try again later."), 400
+    return jsonify(newer=newer_than(__version__, tags))
 
 
 @bp.route("/admin/users", methods=["POST"])
