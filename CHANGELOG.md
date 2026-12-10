@@ -6,6 +6,10 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- Unread dots are green instead of yellow, so they are easier to see in light
+  mode
+
 ## [1.13.1] — 2026-12-10
 
 ### Changed

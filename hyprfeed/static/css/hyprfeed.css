@@ -1,7 +1,7 @@
 /* ————————————————————————————————————————————
    Hyprfeed · electric editorial
    Inter everywhere; volt yellow spent only on the
-   bolt, unread markers and active states.
+   bolt and active states, green on unread dots.
    ———————————————————————————————————————————— */
 
 @font-face {
@@ -22,6 +22,7 @@
 :root {
   --volt: #FFBF00;
   --volt-ink: #171300;          /* text on volt */
+  --unread: #16A34A;            /* 3:1 on the light page, where volt can't be */
   --font: "Inter", system-ui, -apple-system, sans-serif;
   --radius: 14px;
   --radius-sm: 10px;
@@ -373,7 +374,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .kicker-sep { color: var(--faint); }
 .kicker time { color: var(--faint); font-weight: 600; letter-spacing: .05em; flex: none; }
 
-.unread-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--volt); flex: none; box-shadow: 0 0 6px color-mix(in srgb, var(--volt) 55%, transparent); }
+.unread-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--unread); flex: none; box-shadow: 0 0 6px color-mix(in srgb, var(--unread) 55%, transparent); }
 .is-read .unread-dot { display: none; }
 /* List rows are a grid: keep the dot's cell so columns don't shift when read. */
 .row.is-read .unread-dot { display: block; visibility: hidden; }
