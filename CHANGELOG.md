@@ -6,6 +6,9 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- The icon in the browser tab is the bolt alone, without the dark tile behind it
+
 ## [1.12.2] — 2026-12-10
 
 ### Fixed
