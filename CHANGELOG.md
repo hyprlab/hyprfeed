@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.13.0] — 2026-12-10
+
 ### Added
 - Admins can check for a newer version with Check for updates in Settings →
   About. Hyprfeed asks GitHub only when the button is pressed
