@@ -20,7 +20,7 @@
 }
 
 :root {
-  --volt: #FFD60A;
+  --volt: #FFBF00;
   --volt-ink: #171300;          /* text on volt */
   --font: "Inter", system-ui, -apple-system, sans-serif;
   --radius: 14px;
@@ -41,7 +41,7 @@ html[data-theme="light"] {
   --faint: #A3A39B;
   --line: #E4E4DD;
   --line-strong: #D4D4CC;
-  --wash: rgb(255 214 10 / .17);
+  --wash: color-mix(in srgb, var(--volt) 17%, transparent);
   /* The chosen row (sidebar, settings, search) and a row under the pointer:
      grey a step darker than the panel, the volt bar alone marking it. */
   --selected: #E2E2DB;
@@ -51,7 +51,6 @@ html[data-theme="light"] {
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --volt: #F7DF1E;
   --bg: #101013;
   --panel: #0B0B0E;
   --surface: #17171B;
@@ -61,7 +60,7 @@ html[data-theme="dark"] {
   --faint: #63635E;
   --line: #26262B;
   --line-strong: #34343A;
-  --wash: rgb(247 223 30 / .10);
+  --wash: color-mix(in srgb, var(--volt) 10%, transparent);
   --selected: var(--wash);
   --hover: var(--wash);
   --scrim: rgb(0 0 0 / .55);
@@ -128,7 +127,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .btn--primary { background: var(--volt); color: var(--volt-ink); }
 @media (hover: hover) and (pointer: fine) {
-  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgb(255 214 10 / .35); }
+  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px color-mix(in srgb, var(--volt) 35%, transparent); }
 }
 .btn--primary:active { transform: none; }
 .btn--ghost { border: 1px solid var(--line-strong); color: var(--muted); }
@@ -374,7 +373,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .kicker-sep { color: var(--faint); }
 .kicker time { color: var(--faint); font-weight: 600; letter-spacing: .05em; flex: none; }
 
-.unread-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--volt); flex: none; box-shadow: 0 0 6px rgb(255 214 10 / .55); }
+.unread-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--volt); flex: none; box-shadow: 0 0 6px color-mix(in srgb, var(--volt) 55%, transparent); }
 .is-read .unread-dot { display: none; }
 /* List rows are a grid: keep the dot's cell so columns don't shift when read. */
 .row.is-read .unread-dot { display: block; visibility: hidden; }
@@ -1083,7 +1082,7 @@ html { overscroll-behavior-y: contain; }  /* keep the browser's native PTR out o
 .wiz-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .wiz-list li::before {
   content: ""; width: 7px; height: 7px; border-radius: 2px; flex: none;
-  background: var(--volt); box-shadow: 0 0 6px rgb(255 214 10 / .5);
+  background: var(--volt); box-shadow: 0 0 6px color-mix(in srgb, var(--volt) 50%, transparent);
 }
 .wiz-nav { display: flex; gap: 10px; justify-content: space-between; margin-top: 22px; }
 .wiz-nav .btn--primary:only-child { width: 100%; }

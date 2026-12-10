@@ -6,6 +6,10 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- The yellow accent is a deeper amber, the same in light and dark. Unread
+  markers and the bar beside the selected row are easier to see in light mode
+
 ## [1.13.0] — 2026-12-10
 
 ### Added
