@@ -13,6 +13,7 @@ All notable changes to Hyprfeed are documented here. The format follows
 ### Changed
 - Settings → About is a plain page with links to the release notes and the
   source code. The changelog is no longer shown inside the app
+- The home screen icon on iPhone and iPad has a black background
 
 ## [1.12.3] — 2026-12-10
 
