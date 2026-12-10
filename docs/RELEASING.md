@@ -110,8 +110,9 @@ or can't sign anyone in, while `main` holds work that can't ship yet.
 
 ## Release notes
 
-`tools/release-notes.sh` prints a draft: the version's changelog section under
-the release headings, and a compare link. Before `gh release create`, shorten
+`tools/release-notes.sh` prints a draft: the changelog sections of the version
+and of the earlier patches on its `X.Y` line, merged under the release
+headings, and a compare link. Before `gh release create`, shorten
 every line in the file to a few words and its issue. The changelog keeps its
 full sentences; the release page, which Settings → About links to, does not
 repeat them.
@@ -141,6 +142,11 @@ repeat them.
 
 - Features start with a capital; fixes are lower case and name the bug that
   is gone. The issue, if any, ends the line as ` - (#N)`.
+- A patch carries over the notes of every earlier release on its `X.Y` line,
+  newest first: it replaces their page, and What's new in Settings → About
+  opens the Releases page. Reuse the lines already published, and drop one a
+  later patch undid. The compare link starts at the last release of the
+  previous line, so `1.13.2` compares with `1.12.3`.
 - Drop a heading with nothing under it. No introduction, no closing line, and
   no bold except the `Full changelog:` label.
 - No list of commits: the compare link shows them.
@@ -151,8 +157,8 @@ repeat them.
 
 Keep it short: the newest release of each `X.Y` line. When a patch supersedes
 `X.Y.Z`, delete the superseded release and its tag, but only after the new one
-is published, `releases/latest` points at it, and its notes were generated
-(the notes diff against the previous tag). Before deleting a tag, check its
+is published, `releases/latest` points at it, and its notes carry over the
+superseded release's lines. Before deleting a tag, check its
 commit is reachable from a branch that stays. Docker image tags are never
 deleted: someone may have pinned one.
 

@@ -3,16 +3,18 @@
 #
 #   tools/release-notes.sh 1.3.0 > /tmp/notes.md
 #
-# The body is that version's CHANGELOG section, its Keep a Changelog headings
-# renamed (Added becomes "New features:", Changed "Changes:", Fixed "Fixes:").
+# The body is the CHANGELOG sections of that version and of every earlier patch
+# on its X.Y line, newest first, merged under one set of headings (Added
+# becomes "New features:", Changed "Changes:", Fixed "Fixes:"). Earlier ones are
+# carried over because a patch replaces the line's previous release page.
 # It is a draft: shorten each line to a few words and its issue, as in
 # docs/RELEASING.md ("Release notes"), before `gh release create`. Never hand
 # CHANGELOG.md itself to `gh release create`: every release page would carry
 # the whole history.
 #
-# With the tag pushed, it appends a "Full changelog" compare link against the
-# previous tag OF THE SAME KIND (a beta against the previous beta, a stable
-# against the previous stable). No commit list: the compare link has it.
+# Once the version is tagged, it appends a "Full changelog" compare link against
+# the last release of the previous line, whose tag stays. No commit list: the
+# compare link has it.
 #
 # GitHub keeps every line break in a release body, so paragraphs and list items
 # are unwrapped to one line each. An @handle keeps its @ only if the person is
@@ -21,7 +23,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION="${1:?usage: tools/release-notes.sh X.Y.Z[-beta.N]}"
+VERSION="${1:?usage: tools/release-notes.sh X.Y.Z}"
 TAG="v$VERSION"
 
 {
@@ -29,36 +31,40 @@ python3 - "$VERSION" <<'PY'
 import re, sys, pathlib
 version = sys.argv[1]
 text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
-m = re.search(r"^##\s+\[?" + re.escape(version) + r"\]?[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-if not m:
+def rank(v):
+    return tuple(map(int, v.split(".")))
+found = re.findall(r"^##\s+\[?(\d+\.\d+\.\d+)\]?[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+if version not in dict(found):
     sys.exit(f"CHANGELOG.md has no section for {version}.")
+line = [body for v, body in found if rank(v)[:2] == rank(version)[:2] and rank(v) <= rank(version)]
 names = {"added": "New features", "changed": "Changes", "fixed": "Fixes",
          "translated": "Translations", "translations": "Translations"}
-out, buf = [], []
-def flush():
-    if buf:
-        out.append(" ".join(buf)); buf.clear()
-for line in m.group(1).strip().splitlines():
-    s = line.strip()
-    if not s:
-        flush(); out.append("")
-    elif h := re.match(r"^###\s+(.+?):?$", s):
-        flush()
-        out += [f"### {names.get(h.group(1).lower(), h.group(1))}:", ""]
-    elif re.match(r"^([-*]|\d+\.|#+)\s", s):
-        flush(); buf.append(s)
-    else:
-        buf.append(s)
-flush()
-print(re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip())
+groups = {name: [] for name in ("", *names.values())}
+for body in line:
+    items, buf = groups[""], []
+    def flush():
+        if buf:
+            items.append(" ".join(buf)); buf.clear()
+    for row in body.splitlines():
+        s = row.strip()
+        if h := re.match(r"^###\s+(.+?):?$", s):
+            flush()
+            items = groups.setdefault(names.get(h.group(1).lower(), h.group(1)), [])
+        elif not s:
+            flush()
+        else:
+            if re.match(r"^([-*]|\d+\.|#+)\s", s):
+                flush()
+            buf.append(s)
+    flush()
+print("\n\n".join((f"### {name}:\n\n" if name else "") + "\n".join(items)
+                  for name, items in groups.items() if items))
 PY
 
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
-    if [[ "$VERSION" == *-* ]]; then
-        prev=$(git tag -l 'v*-*' --sort=-v:refname | grep -vx "$TAG" | head -1 || true)
-    else
-        prev=$(git tag -l 'v*' --sort=-v:refname | grep -vE -- '-' | grep -vx "$TAG" | head -1 || true)
-    fi
+    # The newest stable tag below this X.Y line.
+    prev=$({ git tag -l 'v*' | grep -vE -- '-'; echo "v${VERSION%.*}.0"; } | sort -Vu |
+        sed "/^v${VERSION%.*}\.0$/,\$d" | tail -1)
     if [ -n "$prev" ]; then
         repo=$(git remote get-url origin 2>/dev/null | sed -E 's#^(git@[^:]+:|ssh://git@[^/]+/|https://github\.com/)##; s#\.git$##' || true)
         if [ -n "$repo" ]; then
