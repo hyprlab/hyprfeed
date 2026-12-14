@@ -1,7 +1,9 @@
 """Feed discovery, fetching and ingestion — plus a page watcher that
 synthesizes a feed for sites that don't publish one."""
+import ipaddress
 import logging
 import re
+import socket
 import time
 from datetime import datetime, timezone
 from html import unescape
@@ -9,11 +11,14 @@ from urllib.parse import urljoin, urlparse
 
 import feedparser
 import requests
+from flask import current_app, has_app_context
 from requests.adapters import HTTPAdapter
+from urllib3.connection import HTTPConnection, HTTPSConnection
+from urllib3.connectionpool import HTTPConnectionPool, HTTPSConnectionPool
 from urllib3.util.retry import Retry
 
-from .models import (Entry, Feed, Subscription, db, delete_entries, history_entry_ids,
-                     purge_feed, utcnow)
+from .models import (Entry, Feed, Subscription, db, delete_entries, get_setting,
+                     history_entry_ids, purge_feed, utcnow)
 from .sanitize import first_image, sanitize_html, strip_tags
 
 log = logging.getLogger("hyprfeed.fetcher")
@@ -26,11 +31,87 @@ TIMEOUT = 15
 CONNECT_TIMEOUT = 6.05
 COMMON_FEED_PATHS = ("feed", "rss", "atom.xml", "feed.xml", "rss.xml", "index.xml", "feed/")
 
+PRIVATE_ADDRESS_ERROR = ("That address is on a private network, which this instance "
+                         "doesn't fetch from. An admin can allow it in Settings → Admin.")
+
+
+class PrivateAddressError(requests.RequestException):
+    """A fetch was refused because its destination isn't a public address."""
+
+
+class _PrivatePeer(Exception):
+    # Deliberately not an OSError, so urllib3 neither retries nor rewraps it.
+    pass
+
+
+def private_feeds_allowed() -> bool:
+    """Admin toggle wins; the ALLOW_PRIVATE_FEEDS env var is the default."""
+    if not has_app_context():
+        return False
+    stored = get_setting("private_feeds")
+    if stored is not None:
+        return stored == "1"
+    return current_app.config["ALLOW_PRIVATE_FEEDS"]
+
+
+def _is_private(address: str) -> bool:
+    ip = ipaddress.ip_address(address.split("%", 1)[0])
+    if ip.version == 6 and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    return not ip.is_global or ip.is_multicast
+
+
+class _GuardedConnectionMixin:
+    """Refuse loopback, private, link-local and other non-public destinations
+    (SSRF). Checked on every new connection, so redirects are covered, and on
+    the connected socket itself, so DNS rebinding can't slip past the lookup."""
+
+    def _new_conn(self):
+        if private_feeds_allowed():
+            return super()._new_conn()
+        try:
+            resolved = {info[4][0] for info in socket.getaddrinfo(
+                self._dns_host, self.port, type=socket.SOCK_STREAM)}
+        except socket.gaierror:
+            resolved = set()  # let urllib3 report the lookup failure itself
+        if any(_is_private(address) for address in resolved):
+            raise _PrivatePeer(self.host)
+        sock = super()._new_conn()
+        if _is_private(sock.getpeername()[0]):
+            sock.close()
+            raise _PrivatePeer(self.host)
+        return sock
+
+
+class _GuardedHTTPConnection(_GuardedConnectionMixin, HTTPConnection):
+    pass
+
+
+class _GuardedHTTPSConnection(_GuardedConnectionMixin, HTTPSConnection):
+    pass
+
+
+class _GuardedHTTPPool(HTTPConnectionPool):
+    ConnectionCls = _GuardedHTTPConnection
+
+
+class _GuardedHTTPSPool(HTTPSConnectionPool):
+    ConnectionCls = _GuardedHTTPSConnection
+
+
+class _GuardedAdapter(HTTPAdapter):
+    def init_poolmanager(self, *args, **kwargs):
+        super().init_poolmanager(*args, **kwargs)
+        self.poolmanager.pool_classes_by_scheme = {
+            "http": _GuardedHTTPPool, "https": _GuardedHTTPSPool,
+        }
+
+
 # Shared session: connection pooling plus automatic retries so a transient
 # DNS/connect/read blip or edge 5xx doesn't surface as "no feed found" —
 # users reported first-try failures that succeeded on manual retry.
 _session = requests.Session()
-_adapter = HTTPAdapter(max_retries=Retry(
+_adapter = _GuardedAdapter(max_retries=Retry(
     total=2, connect=2, read=1, backoff_factor=0.4,
     status_forcelist=(429, 500, 502, 503, 504),
     allowed_methods=frozenset(["GET", "HEAD"]),
@@ -49,12 +130,15 @@ _TYPE_OK = re.compile(r"type=[\"']application/(?:rss|atom)\+xml[\"']", re.I)
 
 def _get(url: str, **kwargs) -> requests.Response:
     headers = {"User-Agent": USER_AGENT, **kwargs.pop("headers", {})}
-    resp = _session.get(url, headers=headers, timeout=(CONNECT_TIMEOUT, TIMEOUT),
-                        allow_redirects=True, **kwargs)
-    if resp.status_code in (401, 403, 406, 429):
-        headers["User-Agent"] = BROWSER_UA
+    try:
         resp = _session.get(url, headers=headers, timeout=(CONNECT_TIMEOUT, TIMEOUT),
                             allow_redirects=True, **kwargs)
+        if resp.status_code in (401, 403, 406, 429):
+            headers["User-Agent"] = BROWSER_UA
+            resp = _session.get(url, headers=headers, timeout=(CONNECT_TIMEOUT, TIMEOUT),
+                                allow_redirects=True, **kwargs)
+    except _PrivatePeer as exc:
+        raise PrivateAddressError(PRIVATE_ADDRESS_ERROR) from exc
     return resp
 
 
@@ -120,6 +204,8 @@ def discover_feed_url(url: str) -> tuple[str | None, str | None]:
         url = "https://" + url
     try:
         resp = _get(url)
+    except PrivateAddressError:
+        return None, PRIVATE_ADDRESS_ERROR
     except requests.RequestException as exc:
         reason = type(exc).__name__.replace("ConnectionError", "connection failed") \
             .replace("ConnectTimeout", "timed out").replace("ReadTimeout", "timed out")
@@ -454,6 +540,8 @@ def scrape_candidates(url: str) -> tuple[list[tuple[str, str]], str, "requests.R
         url = "https://" + url
     try:
         resp = _get(url)
+    except PrivateAddressError:
+        return [], PRIVATE_ADDRESS_ERROR, None
     except requests.RequestException:
         return [], "Couldn't reach that site.", None
     if not resp.ok:

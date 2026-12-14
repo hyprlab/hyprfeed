@@ -13,6 +13,8 @@ services:
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-}
       # Set to 0 to close sign-ups (the admin panel can also toggle this at runtime)
       - ALLOW_REGISTRATION=${ALLOW_REGISTRATION:-1}
+      # Set to 1 to allow feeds on this server, the LAN and other private addresses
+      - ALLOW_PRIVATE_FEEDS=${ALLOW_PRIVATE_FEEDS:-0}
       # How often feeds refresh in the background, in minutes
       - REFRESH_MINUTES=${REFRESH_MINUTES:-15}
       # How many stories each feed keeps; older ones are pruned

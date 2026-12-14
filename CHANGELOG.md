@@ -7,6 +7,10 @@ All notable changes to Hyprfeed are documented here. The format follows
 ## Unreleased
 
 ### Security
+- Hyprfeed no longer fetches feeds from this server, the local network or
+  other private addresses, including through redirects, so users can't use it
+  to reach internal services. Admins who follow feeds on their own network can
+  allow them in Settings → Admin or with `ALLOW_PRIVATE_FEEDS=1`.
 - Marking a story read, saved or skipped now works only for stories from feeds
   you follow or have read, so it can no longer be used to open stories from
   other feeds.

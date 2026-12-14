@@ -10,7 +10,8 @@ from sqlalchemy import func
 
 from .auth import EMAIL_RE
 from .fetcher import (_favicon_for, add_feed, create_scrape_feed,
-                      google_news_fallback, refresh_feed, scrape_candidates)
+                      google_news_fallback, private_feeds_allowed, refresh_feed,
+                      scrape_candidates)
 from .models import (Entry, Feed, FeedGroup, Hidden, ReadMark, Star,
                      Subscription, User, db, int_setting, purge_feed,
                      set_setting, utcnow)
@@ -224,6 +225,7 @@ def _admin_context():
         "admin_sub_counts": sub_counts,
         "inst_refresh": int_setting("refresh_minutes", current_app.config["REFRESH_MINUTES"]),
         "inst_retention": retention_cap(),
+        "inst_private_feeds": private_feeds_allowed(),
         "admin_stats": {
             "users": len(users),
             "feeds": db.session.query(func.count(func.distinct(Subscription.feed_id))).scalar(),
@@ -792,6 +794,8 @@ def admin_instance():
         if not 20 <= cap <= 5000:
             return jsonify(error="Stories per feed must be between 20 and 5000."), 400
         set_setting("max_entries_per_feed", str(cap))
+    if "private_feeds" in data:
+        set_setting("private_feeds", "1" if data["private_feeds"] else "0")
     return jsonify(ok=True)
 
 

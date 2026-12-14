@@ -36,6 +36,10 @@ class Config:
 
     ALLOW_REGISTRATION = os.environ.get("ALLOW_REGISTRATION", "1") != "0"
 
+    # Fetch feeds from loopback, LAN and other non-public addresses. Off by
+    # default so a user can't make the server reach internal services (SSRF).
+    ALLOW_PRIVATE_FEEDS = os.environ.get("ALLOW_PRIVATE_FEEDS", "0") == "1"
+
     # Background refresh cadence, in minutes. 0 disables the refresher thread.
     REFRESH_MINUTES = int(os.environ.get("REFRESH_MINUTES", "15"))
 

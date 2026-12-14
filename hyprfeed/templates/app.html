@@ -475,6 +475,10 @@
         <input type="checkbox" id="reg-open" {{ 'checked' if allow_registration }}>
         <span>Allow new account registration</span>
       </label>
+      <label class="check">
+        <input type="checkbox" id="inst-private-feeds" {{ 'checked' if inst_private_feeds }}>
+        <span>Allow feeds on private networks</span>
+      </label>
       <div class="inst-grid">
         <label class="field">
           <span class="field-label">Refresh every (minutes)</span>
@@ -486,6 +490,7 @@
         </label>
       </div>
       <p class="hint">0 minutes pauses background refresh. Stories beyond the cap are pruned oldest-first, except those in someone's History.</p>
+      <p class="hint">Private networks are this server, your LAN and other non-public addresses. Allow them only if you trust every user: anyone who can add a feed can make Hyprfeed request them.</p>
       {% if admin_stats %}
       <p class="hint admin-stats">{{ admin_stats.users }} {{ 'user' if admin_stats.users == 1 else 'users' }} · {{ admin_stats.feeds }} {{ 'feed' if admin_stats.feeds == 1 else 'feeds' }} · {{ admin_stats.entries }} stories</p>
       {% endif %}

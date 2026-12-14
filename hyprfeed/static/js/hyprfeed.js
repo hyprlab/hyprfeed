@@ -427,6 +427,18 @@
       }).catch(function (err) { toast(err.message); });
     });
   }
+  var privateFeeds = document.getElementById("inst-private-feeds");
+  if (privateFeeds) {
+    privateFeeds.addEventListener("change", function () {
+      api("/admin/instance", { private_feeds: privateFeeds.checked }).then(function () {
+        toast(privateFeeds.checked ? "Feeds on private networks allowed"
+                                   : "Feeds on private networks blocked");
+      }).catch(function (err) {
+        privateFeeds.checked = !privateFeeds.checked;
+        toast(err.message);
+      });
+    });
+  }
   [["inst-refresh", "refresh_minutes", "Refresh interval saved"],
    ["inst-retention", "max_entries_per_feed", "Retention saved"]].forEach(function (spec) {
     var input = document.getElementById(spec[0]);
