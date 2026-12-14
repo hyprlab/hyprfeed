@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.13.3] — 2026-12-14
+
 ### Security
 - Hyprfeed no longer fetches feeds from this server, the local network or
   other private addresses, including through redirects, so users can't use it
