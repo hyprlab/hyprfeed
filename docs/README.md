@@ -5,7 +5,8 @@ this directory is listed below; `tools/check-docs.py` fails if one is not.
 
 | File | What is in it |
 | --- | --- |
-| [DOCUMENTATION.md](DOCUMENTATION.md) | Configuration, Turnstile, the page watcher, backups, running from source |
+| [FEATURES.md](FEATURES.md) | The full feature list |
+| [DOCUMENTATION.md](DOCUMENTATION.md) | Installing, configuration, Turnstile, the page watcher, updating, backups, running from source |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commits, prose style, code, credit, issue replies |
 | [RELEASING.md](RELEASING.md) | SemVer, when releases happen, and the ship procedure |
 | [SECURITY.md](SECURITY.md) | How to report a security problem privately |
@@ -15,7 +16,7 @@ this directory is listed below; `tools/check-docs.py` fails if one is not.
 
 | What you have | Where it goes |
 | --- | --- |
-| A feature worth pitching | The README's feature list, only if it displaces a bullet already there |
+| A feature worth pitching | [FEATURES.md](FEATURES.md), and the README's feature list only if it displaces a bullet already there |
 | How to set something up or run it | [DOCUMENTATION.md](DOCUMENTATION.md) |
 | A convention for anyone editing the repository | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | A change to how releases are made | [RELEASING.md](RELEASING.md) |

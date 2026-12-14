@@ -1,135 +1,134 @@
 <p align="center">
-  <img src="assets/icons/bolt/hyprfeed-bolt-256.png" width="120" alt="Hyprfeed logo: a yellow lightning bolt with a spectrum tail">
+  <img src="assets/icons/bolt/hyprfeed-bolt-256.png" width="120" alt="Hyprfeed logo">
 </p>
 
 <h1 align="center">Hyprfeed</h1>
 
-<p align="center"><strong>A self-hosted RSS reader for the open web. Follow any site, even ones without a feed.</strong></p>
-
 <p align="center">
-  <a href="https://hub.docker.com/r/hyprlab/hyprfeed"><img src="https://img.shields.io/docker/v/hyprlab/hyprfeed?label=docker&color=F7DF1E" alt="Docker Hub"></a>
-  <a href="https://github.com/hyprlab/hyprfeed/releases"><img src="https://img.shields.io/github/v/release/hyprlab/hyprfeed?label=release&color=F7DF1E" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0 license"></a>
+  A self-hosted RSS reader that can also follow sites without a feed.
 </p>
 
-Hyprfeed is a self-hosted, multi-user RSS reader that turns the sites you
-follow into a magazine. Paste any website URL and Hyprfeed discovers its
-feed. If the site doesn't publish one, it can watch the page itself and
-turn new articles into stories.
+<p align="center">
+  <a href="https://hyprlab.co">Website</a> ·
+  <a href="docs/FEATURES.md">Features</a> ·
+  <a href="docs/DOCUMENTATION.md">Documentation</a> ·
+  <a href="https://github.com/hyprlab/hyprfeed/releases">Releases</a> ·
+  <a href="https://hub.docker.com/r/hyprlab/hyprfeed">Docker Hub</a>
+  <br>
+  <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue">
+</p>
 
 <p align="center">
-  <img src="assets/screenshot.jpg" alt="Hyprfeed's magazine view: a sidebar of feeds with unread counts, a lead story with a large photo, and a grid of story cards" width="100%">
+  <img src="assets/screenshot.jpg" width="900" alt="Hyprfeed's magazine view: a sidebar of feeds with unread counts, a lead story with a large photo, and a grid of story cards">
 </p>
+
+---
+
+Hyprfeed is a self-hosted, multi-user RSS reader that shows the sites you
+follow as a magazine, a grid of cards or a list. Paste a website address and
+it finds the feed; if the site publishes none, it can watch the page and turn
+new articles into stories. It runs in one Docker container, keeps everything
+in one volume, and sends no telemetry or analytics.
 
 ## Features
 
-- **Three view modes:** magazine (lead story + mixed grid), cards, and a
-  compact list; switch from the topbar, per-user preference remembered
-- **Feed auto-discovery:** paste `example.com` and Hyprfeed finds the RSS or
-  Atom feed for you
-- **Page watcher:** follow sites with *no feed at all*: Hyprfeed detects new
-  article links on the page and enriches each story with the article's own
-  title, image, description, and publish date
-- **Built-in reader:** clean, sanitized article view with reading-time
-  estimate and `j` / `k` keyboard navigation
-- **Multi-user:** private subscriptions, read state, and saved stories per
-  account; email-based sign-in
-- **Admin panel:** the first registered account becomes admin and can manage users,
-  reset passwords, promote admins, and open/close registration at runtime
-- **Cloudflare Turnstile:** optional bot protection on sign-in and sign-up
-- **Light & dark themes:** follows your system or your choice, instant toggle
-- **Self-contained:** Inter typeface embedded, no CDNs, no external services
-  required, SQLite storage in a single Docker volume
+- Three views, magazine, cards and a compact list, switched from the top bar
+  and remembered for each user.
+- Paste a website address and Hyprfeed finds its RSS or Atom feed.
+- Sites with no feed at all can be followed too: Hyprfeed watches the page for
+  new articles and fills in each story's title, image, description and date.
+- YouTube channels can be followed by pasting a channel, @handle or video
+  address, and their videos play in the reader.
+- A built-in reader shows a clean copy of the article with a reading-time
+  estimate and `j` / `k` keyboard navigation.
+- Unread, Saved, Skipped and History, a filter for each feed, and live search
+  with Ctrl K.
+- Feed groups, drag-and-drop ordering, and OPML import and export.
+- Several users, each with their own feeds and read state. The admin manages
+  users and opens or closes registration in Settings.
+- Swipe gestures and pull-to-refresh on phones, and it can be installed as an
+  app from the browser.
+- An optional Cloudflare Turnstile check on sign-in and sign-up.
+- Light and dark themes that follow the system or your choice, with the Inter
+  typeface bundled and no CDNs.
 
-## Install with Docker Compose
+**[All features →](docs/FEATURES.md)**
 
-1. Create a directory with this `docker-compose.yml` (or download it:
-   `curl -O https://raw.githubusercontent.com/hyprlab/hyprfeed/main/docker-compose.yml`):
+## Installing
 
-   ```yaml
-   services:
-     hyprfeed:
-       image: hyprlab/hyprfeed:latest
-       container_name: hyprfeed
-       ports:
-         # host:container. Change the left side if 8098 is taken on your host
-         - "8098:8000"
-       environment:
-         # Session signing key. If unset, one is generated and kept in the data volume.
-         - SECRET_KEY=${SECRET_KEY:-}
-         # Cloudflare Turnstile (optional; leave empty to disable the challenge)
-         - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY:-}
-         - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-}
-         # Set to 0 to close sign-ups (the admin panel can also toggle this at runtime)
-         - ALLOW_REGISTRATION=${ALLOW_REGISTRATION:-1}
-         # How often feeds refresh in the background, in minutes
-         - REFRESH_MINUTES=${REFRESH_MINUTES:-15}
-         # How many stories each feed keeps; older ones are pruned
-         - MAX_ENTRIES_PER_FEED=${MAX_ENTRIES_PER_FEED:-300}
-       volumes:
-         - hyprfeed-data:/data
-       restart: unless-stopped
+Hyprfeed needs Docker with Docker Compose. Download the compose file and start
+it:
 
-   volumes:
-     hyprfeed-data:
-   ```
+```sh
+mkdir hyprfeed && cd hyprfeed
+curl -O https://raw.githubusercontent.com/hyprlab/hyprfeed/main/docker-compose.yml
+docker compose up -d
+```
 
-2. (Optional) add a `.env` file next to it to set any of the variables above
-   ([`.env.example`](.env.example)). Everything works with the defaults for a
-   first run.
+Open `http://localhost:8098`. On a fresh install a setup wizard creates the
+admin account and suggests a few sites to follow. Settings such as the
+Turnstile keys go in an optional `.env` file next to the compose file
+([`.env.example`](.env.example)).
 
-3. Start it:
+To update:
 
-   ```bash
-   docker compose up -d
-   ```
-
-4. Open **http://localhost:8098** and create your account. **The first
-   account registered becomes the admin**, so register yourself before opening
-   the instance to others (or set `ALLOW_REGISTRATION=0` after you're in, or
-   flip the toggle in Settings → Admin).
-
-> **Note:** the downloaded compose file pulls the published image
-> `hyprlab/hyprfeed`. If you `git clone` the repository instead, the included
-> `docker-compose.override.yml` makes `docker compose up -d --build` build the
-> image from your local source automatically.
-
-### Updating
-
-```bash
+```sh
 docker compose pull && docker compose up -d
 ```
 
-Schema migrations run automatically on startup. Your data lives in the
-`hyprfeed-data` volume and survives updates; backing it up is covered in
-[the documentation](docs/DOCUMENTATION.md#backups).
+The full compose file, configuration, backups and running from source are in
+[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md#installing).
 
 ## Documentation
 
-- [Configuration, Turnstile, the page watcher, backups, running from source](docs/DOCUMENTATION.md)
-- [Contributing](docs/CONTRIBUTING.md): commits, code conventions, credit
-- [Releasing](docs/RELEASING.md): versioning and the release procedure
-- [Changelog](CHANGELOG.md)
+| | |
+| --- | --- |
+| [Features](docs/FEATURES.md) | The full feature list |
+| [Documentation](docs/DOCUMENTATION.md) | Installing, configuration, Turnstile, the page watcher, updating, backups, running from source |
+| [Contributing](docs/CONTRIBUTING.md) · [Releasing](docs/RELEASING.md) | How to contribute, and how a release is made |
+| [Security](docs/SECURITY.md) · [Credits](docs/CREDITS.md) | Reporting a vulnerability, and who made what |
+| [Changelog](CHANGELOG.md) | What changed in each release |
 
-## Stack
+## Privacy
 
-Flask · SQLAlchemy · Flask-Login · feedparser · SQLite · gunicorn. No frontend
-framework and no CDN dependencies: the [Inter](https://rsms.me/inter/)
-variable font (SIL Open Font License) is bundled in the image.
+Everything Hyprfeed stores, the database and its secret key, stays in its
+Docker volume on your server. The server fetches the feeds and pages you
+follow, asks GitHub for the latest version only when an admin presses Check
+for updates, and contacts Cloudflare only when Turnstile is turned on. Your
+browser loads story images from the sites that publish them, feed icons from
+DuckDuckGo's icon service, and YouTube videos from youtube-nocookie.com.
 
 ## AI notice
 
-Hyprfeed is built by a human maintainer who uses generative AI as a development
-tool. The maintainer decides what gets built, reviews the results, tests every
-release and signs off on everything that ships. The app itself contains no AI
-and makes no requests to AI services.
+Hyprfeed is built by a human maintainer who uses generative AI as a
+development tool. The maintainer decides what gets built, reviews the results,
+tests every release and signs off on everything that ships. The app itself
+contains no AI and makes no requests to AI services.
+
+Bug reports and pull requests are welcome whether or not AI tools were
+involved, and everything merged is reviewed by a person.
+
+## Contributing
+
+Hyprfeed is maintained by Hyprlab with the help of the open source community.
+Bug reports, feature requests, design feedback and code are all welcome, and a
+clear bug report is often as useful as a patch.
+**[How to contribute →](docs/CONTRIBUTING.md)**
+
+## Contact & support
+
+- Website: [hyprlab.co](https://hyprlab.co)
+- Issues: [github.com/hyprlab/hyprfeed/issues](https://github.com/hyprlab/hyprfeed/issues)
+- Email: [hyprlab@proton.me](mailto:hyprlab@proton.me)
+- Security issues: see [SECURITY.md](docs/SECURITY.md)
+- [Buy me a coffee](https://buymeacoffee.com/hyprlab)
 
 ## License
 
-Hyprfeed is free software, released under the
-[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). You may run,
-study, share, and modify it. If you run a modified version as a network
-service, the AGPL requires you to offer its source code to your users, and the
-"Source" link in the app's settings makes that easy to satisfy.
+Hyprfeed is free software, licensed under the **GNU Affero General Public
+License v3.0** ([AGPL-3.0](LICENSE)). If you run a modified version as a
+network service, the AGPL requires you to offer its source to your users, and
+the Source code link in Settings → About makes that easy; the bundled font is
+listed in [docs/CREDITS.md](docs/CREDITS.md).
 
 © 2026 Hyprlab

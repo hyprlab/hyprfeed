@@ -1,7 +1,64 @@
 # Documentation
 
-Configuring and running Hyprfeed. Installing is in the
-[README](../README.md#install-with-docker-compose).
+Installing, configuring and running Hyprfeed. The full feature list is in
+[FEATURES.md](FEATURES.md).
+
+## Installing
+
+1. Create a directory with this `docker-compose.yml` (or download it:
+   `curl -O https://raw.githubusercontent.com/hyprlab/hyprfeed/main/docker-compose.yml`):
+
+   ```yaml
+   services:
+     hyprfeed:
+       image: hyprlab/hyprfeed:latest
+       container_name: hyprfeed
+       ports:
+         # host:container. Change the left side if 8098 is taken on your host
+         - "8098:8000"
+       environment:
+         # Session signing key. If unset, one is generated and kept in the data volume.
+         - SECRET_KEY=${SECRET_KEY:-}
+         # Cloudflare Turnstile (optional; leave empty to disable the challenge)
+         - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY:-}
+         - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-}
+         # Set to 0 to close sign-ups (the admin panel can also toggle this at runtime)
+         - ALLOW_REGISTRATION=${ALLOW_REGISTRATION:-1}
+         # Set to 1 to allow feeds on this server, the LAN and other private addresses
+         - ALLOW_PRIVATE_FEEDS=${ALLOW_PRIVATE_FEEDS:-0}
+         # How often feeds refresh in the background, in minutes
+         - REFRESH_MINUTES=${REFRESH_MINUTES:-15}
+         # How many stories each feed keeps; older ones are pruned
+         - MAX_ENTRIES_PER_FEED=${MAX_ENTRIES_PER_FEED:-300}
+       volumes:
+         - hyprfeed-data:/data
+       restart: unless-stopped
+
+   volumes:
+     hyprfeed-data:
+   ```
+
+2. (Optional) add a `.env` file next to it to set any of the variables above
+   ([`.env.example`](../.env.example), and [Configuration](#configuration)
+   below). Everything works with the defaults for a first run.
+
+3. Start it:
+
+   ```sh
+   docker compose up -d
+   ```
+
+4. Open `http://localhost:8098`. On a fresh install every page leads to the
+   setup wizard, which creates the admin account, sets registration, the
+   refresh interval and story retention, and offers sites to follow. Others
+   can register while sign-ups are open: close them in the wizard, in
+   Settings → Admin, or with `ALLOW_REGISTRATION=0` if the instance should
+   stay private.
+
+The downloaded compose file pulls the published image `hyprlab/hyprfeed`. If
+you `git clone` the repository instead, the included
+`docker-compose.override.yml` makes `docker compose up -d --build` build the
+image from your local source.
 
 ## Configuration
 
@@ -78,6 +135,12 @@ docker run --rm -v hyprfeed_hyprfeed-data:/data -v "$PWD":/backup alpine \
 
 Stop the container first (`docker compose stop`) for a copy SQLite can't have
 been writing to mid-way.
+
+## Stack
+
+Flask, SQLAlchemy, Flask-Login, feedparser, SQLite and gunicorn. No frontend
+framework and no CDN dependencies: the [Inter](https://rsms.me/inter/)
+variable font (SIL Open Font License) is bundled in the image.
 
 ## Running from source
 
