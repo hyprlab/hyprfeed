@@ -33,6 +33,18 @@ def _subscribed_feed_ids():
     ]
 
 
+def _own_entry(entry_id: int) -> Entry:
+    """An entry the current user may see or act on: from a feed they follow,
+    or one they have read (a story from an unfollowed feed still opens from
+    History). Anything else is a 404, as if it didn't exist."""
+    entry = db.session.get(Entry, entry_id)
+    if entry is None or (
+            entry.feed_id not in _subscribed_feed_ids()
+            and db.session.get(ReadMark, (current_user.id, entry.id)) is None):
+        abort(404)
+    return entry
+
+
 def _hidden_sub():
     return db.session.query(Hidden.entry_id).filter(Hidden.user_id == current_user.id)
 
@@ -569,11 +581,7 @@ def refresh():
 @bp.route("/entries/<int:entry_id>")
 @login_required
 def entry_detail(entry_id):
-    entry = Entry.query.get_or_404(entry_id)
-    # A story from an unfollowed feed still opens from History.
-    if (entry.feed_id not in _subscribed_feed_ids()
-            and db.session.get(ReadMark, (current_user.id, entry.id)) is None):
-        abort(404)
+    entry = _own_entry(entry_id)
     was_read = db.session.get(ReadMark, (current_user.id, entry.id)) is not None
     auto_marked = False
     if current_user.mark_read_on_open and not was_read:
@@ -631,7 +639,7 @@ def _set_read(entry_id: int, read: bool) -> None:
 @bp.route("/entries/<int:entry_id>/read", methods=["POST"])
 @login_required
 def entry_read(entry_id):
-    Entry.query.get_or_404(entry_id)
+    _own_entry(entry_id)
     _set_read(entry_id, bool((request.get_json(silent=True) or {}).get("read", True)))
     return jsonify(ok=True)
 
@@ -639,7 +647,7 @@ def entry_read(entry_id):
 @bp.route("/entries/<int:entry_id>/star", methods=["POST"])
 @login_required
 def entry_star(entry_id):
-    Entry.query.get_or_404(entry_id)
+    _own_entry(entry_id)
     star = db.session.get(Star, (current_user.id, entry_id))
     want = (request.get_json(silent=True) or {}).get("starred")
     starred = (star is None) if want is None else bool(want)  # no body = toggle
@@ -654,7 +662,7 @@ def entry_star(entry_id):
 @bp.route("/entries/<int:entry_id>/hide", methods=["POST"])
 @login_required
 def entry_hide(entry_id):
-    Entry.query.get_or_404(entry_id)
+    _own_entry(entry_id)
     hide = bool((request.get_json(silent=True) or {}).get("hidden", True))
     row = db.session.get(Hidden, (current_user.id, entry_id))
     if hide and not row:

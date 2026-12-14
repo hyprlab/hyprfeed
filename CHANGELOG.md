@@ -6,6 +6,11 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Security
+- Marking a story read, saved or skipped now works only for stories from feeds
+  you follow or have read, so it can no longer be used to open stories from
+  other feeds.
+
 ## [1.13.2] — 2026-12-10
 
 ### Changed
