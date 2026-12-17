@@ -13,7 +13,7 @@ All notable changes to Hyprfeed are documented here. The format follows
   field labels in sentence case, 38px fields with 14px text, a neutral fill
   under the chosen row, the account in a card at the foot of the sidebar and
   a sign-in page without a card around it. The bolt and the green unread dots
-  are unchanged
+  are unchanged.
 
 ## [1.13.3] — 2026-12-14
 
