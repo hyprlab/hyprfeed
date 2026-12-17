@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.14.0] — 2026-12-17
+
 ### Changed
 - Hyprfeed takes its look from the Hyprlab UI kit, shared with the other
   Hyprlab apps: a charcoal dark theme in place of near-black, true neutral
