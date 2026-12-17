@@ -1,0 +1,137 @@
+/* The settings window, the controls its sections use, and the About section. */
+
+@layer kit {
+
+/* ————— Settings ————— */
+/* Two panes: a rail of sections on the left, styled like the app's own
+   sidebar, and the chosen section on the right. The window has a fixed size,
+   so moving between sections never resizes it; each pane scrolls on its own. */
+#settings-modal {
+  --modal-w: min(880px, calc(100% - 32px));
+  width: var(--modal-w);
+  /* Centered, but on a whole pixel: half a pixel would draw the chosen
+     section's bar wider than the sidebar's. */
+  margin-inline: round(down, calc((100% - var(--modal-w)) / 2), 1px) auto;
+  overflow: hidden;
+}
+#settings-modal[open] { display: flex; height: min(660px, calc(100dvh - 48px)); }
+.settings {
+  display: grid; grid-template-columns: 224px minmax(0, 1fr);
+  flex: 1; min-height: 0; width: 100%;
+}
+
+.settings-nav {
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--panel); border-right: 1px solid var(--line);
+  --gutter: 12px;
+  padding: 18px var(--gutter) 12px;
+}
+.settings-nav-head { display: flex; align-items: center; justify-content: space-between; flex: none; padding: 0 4px 12px 10px; }
+.settings-nav-title { font-size: 17px; font-weight: 750; letter-spacing: -0.02em; }
+.settings-nav-close { display: none; }
+.settings-nav-tabs { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.settings-nav-list { display: flex; flex-direction: column; gap: 2px; }
+.settings-nav-label { margin: 14px 0 6px; padding: 0 10px; }
+.settings-nav-label:first-child { margin-top: 2px; }
+.settings-navitem { width: 100%; text-align: left; }
+.settings-navitem span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-navitem-chev { display: none; }
+.settings-nav-foot { flex: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.settings-nav-version { padding: 8px 10px 0; font-size: 11.5px; font-weight: 550; color: var(--faint); }
+
+.settings-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.settings-head {
+  display: flex; align-items: center; gap: 8px; flex: none;
+  padding: 14px 14px 14px 26px; border-bottom: 1px solid var(--line);
+}
+.settings-head-title { flex: 1; min-width: 0; font-size: 16px; font-weight: 750; letter-spacing: -0.02em; }
+.settings-back { display: none; margin-left: -8px; }
+.settings-pane { display: none; }
+.settings-pane.is-active {
+  display: block; flex: 1; min-height: 0;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  padding: 22px 26px 28px;
+}
+.settings-pane:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 700px) {
+  /* Phones: full screen, one pane at a time. The list of sections comes
+     first; choosing one slides it in, and Back (or Escape) returns. */
+  #settings-modal[open] {
+    width: 100vw; max-width: 100vw;
+    height: 100dvh; max-height: 100dvh;
+    margin: 0; border: 0; border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .settings { grid-template-columns: minmax(0, 1fr); }
+  .settings-nav { border-right: 0; padding: 14px 12px 12px; }
+  .settings-nav-close, .settings-back { display: inline-flex; }
+  .settings-navitem { padding: 12px 10px; font-size: 15px; font-weight: 550; color: var(--ink); }
+  .settings-navitem-chev { display: block; width: 16px; height: 16px; color: var(--faint); }
+  .settings-navitem.is-active { background: none; font-weight: 550; }
+  .settings-navitem.is-active::before { display: none; }
+  .settings-main { display: none; }
+  #settings-modal.is-showing-pane .settings-nav { display: none; }
+  #settings-modal.is-showing-pane .settings-main { display: flex; animation: pane-in .22s cubic-bezier(.2, .8, .3, 1) both; }
+  .settings-head { padding-left: 12px; }
+  .settings-pane.is-active { padding: 20px 18px 28px; }
+}
+@keyframes pane-in { from { transform: translateX(24px); opacity: 0; } }
+.setting-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.setting-label--spaced { margin-top: 22px; }
+.setting-row { margin-top: 18px; }
+
+.theme-picker { display: flex; gap: 10px; }
+.theme-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.theme-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--muted);
+  cursor: pointer; transition: border-color .15s, color .15s, background .15s;
+}
+.theme-opt input:checked + .theme-chip { border-color: var(--accent); color: var(--ink); background: var(--tint); }
+.theme-opt input:focus-visible + .theme-chip { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-chip-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-strong); }
+.theme-chip--system .theme-chip-dot { background: linear-gradient(90deg, #FFF 50%, #292929 50%); }
+.theme-chip--light .theme-chip-dot { background: #FFF; }
+.theme-chip--dark .theme-chip-dot { background: #292929; }
+
+/* The grey around is rounded 1px more than the choice within, so the corners line up. */
+.seg { --seg-r: 7px; display: inline-flex; padding: 3px; gap: 2px; background: var(--pressed); border-radius: calc(var(--seg-r) + 1px); }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span {
+  display: block; padding: 6px 14px; border-radius: var(--seg-r);
+  font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+@media (hover: hover) { .seg label:hover span { color: var(--ink); } }
+/* The chosen one is raised, like the view switch, not filled with the accent. */
+.seg input:checked + span { background: var(--raised); color: var(--ink); box-shadow: var(--shadow-1); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.manage-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.manage-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 2px; border-bottom: 1px solid var(--line);
+}
+.manage-item:last-child { border-bottom: 0; }
+.manage-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.manage-title { font-size: 14px; font-weight: 620; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.manage-item .avatar { width: 30px; height: 30px; border-radius: 50%; font-size: 13px; }
+
+/* ————— About section ————— */
+.about { display: flex; flex-direction: column; gap: 6px; }
+.about-name { margin-top: 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+/* The check's answer comes beside its button, so the button never moves. */
+.about-updates { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.about-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#update-status { margin-left: 4px; }
+.about-links { margin-top: 14px; }
+
+@media (max-width: 560px) {
+  .theme-picker { flex-direction: column; }
+}
+
+}

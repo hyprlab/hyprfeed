@@ -1,0 +1,56 @@
+{#- Shape and motion: corners, shadows, sizes, focus, the easing curve and
+    the timings. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">Surfaces carry the hierarchy more than borders and shadows do. Motion
+  explains where something went, and all of it stops under
+  <code>prefers-reduced-motion</code>.</p>
+
+<div class="gal-grid">
+  {% call specimen("Large corner", "--radius", note="Cards, panels, menus") %}
+    <span class="gal-box" style="border-radius: var(--radius)"></span><code data-gallery-token="--radius"></code>
+  {% endcall %}
+  {% call specimen("Small corner", "--radius-sm", note="Controls, fields, rows") %}
+    <span class="gal-box" style="border-radius: var(--radius-sm)"></span><code data-gallery-token="--radius-sm"></code>
+  {% endcall %}
+  {% call specimen("Resting shadow", "--shadow-1", note="A raised segment, a switch's knob") %}
+    <span class="gal-box" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-1)"></span>
+  {% endcall %}
+  {% call specimen("Raised shadow", "--shadow-2", note="Dialogs, menus, toasts, a card under the pointer") %}
+    <span class="gal-box" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-2)"></span>
+  {% endcall %}
+  {% call specimen("Sidebar width", "--sidebar-w") %}<code data-gallery-token="--sidebar-w"></code>{% endcall %}
+  {% call specimen("Topbar height", "--topbar-h", note="12px padding, 34px controls, a 1px rule") %}<code data-gallery-token="--topbar-h"></code>{% endcall %}
+  {% call specimen("Control heights", ".iconbtn .btn .input", note="34px icon buttons, 36px buttons, 38px fields: level in a row") %}
+    <button class="iconbtn" type="button" aria-label="Add">{{ icon("plus") }}</button>
+    <button class="btn" type="button">Button</button>
+    <input class="input" style="width: 90px" aria-label="Field" placeholder="Field">
+  {% endcall %}
+  {% call specimen("Focus ring", ":focus-visible", note="Press Tab to reach these. A field's own focus draws --wash around it.") %}
+    <button class="btn" type="button">Tab to me</button>
+    <input class="input" style="width: 110px" aria-label="Focus me" placeholder="Or click">
+  {% endcall %}
+  {% call specimen("Spinner", ".spinner, .iconbtn.is-busy") %}
+    <span class="spinner"></span>
+    <button class="iconbtn is-busy" type="button" aria-label="Refreshing">{{ icon("refresh") }}</button>
+  {% endcall %}
+  {% call specimen("Scrollbar", "scrollbar-width: thin", note="Thin, in --line-strong") %}
+    <div class="gal-scroll" tabindex="0">{% for n in range(8) %}<p>Row {{ n + 1 }}</p>{% endfor %}</div>
+  {% endcall %}
+</div>
+
+<h3 class="gal-sub">Motion</h3>
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("The settling curve", "--ease-out", note="The drawer, the slideout and switches settle on it.") %}
+    <div class="gal-track" data-gallery-track><span class="gal-ball" style="transition: left .6s var(--ease-out)"></span></div>
+    <button class="btn btn--xs" type="button" data-gallery-play>Play</button>
+    <code data-gallery-token="--ease-out"></code>
+  {% endcall %}
+  {% call specimen("Timings", "", wide=true) %}
+    <ul class="gal-list">
+      <li>A menu drops in 0.16s; a dialog rises in 0.22s with a little overshoot.</li>
+      <li>A toast, the drawer and an opened record take 0.25s; the slideout slides in and out in 0.3s.</li>
+      <li>A toast stays 2.6 seconds, an error 5, one with Undo 8.</li>
+      <li>Hover and press colors change in 0.12s to 0.15s.</li>
+    </ul>
+  {% endcall %}
+</div>

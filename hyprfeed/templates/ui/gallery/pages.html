@@ -1,0 +1,42 @@
+{#- The pages outside the shell: sign-in and sign-up, the setup wizard and
+    errors, each as its column looks on the page. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">An open, left-aligned column on the page with no card around it: the mark
+  large over the name and a line under it, then the form, its fields on white. The real pages:
+  <a class="link" href="/no-such-page">an error</a>; sign-in and setup show only when signed out
+  or on a fresh install.</p>
+
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("Sign-in", ".auth-card .auth-mark .auth-tag .auth-form .auth-alt", note="auth/login.html, auth/register.html") %}
+    <div class="auth-card">
+      <div class="auth-mark">{% include "partials/mark.html" %}<span class="wordmark">{{ app_name }}</span><p class="auth-tag">{{ app_tagline }}</p></div>
+      <form class="auth-form">
+        <label class="field"><span class="field-label">Email address</span><input type="email" value="ada@example.com"></label>
+        <label class="field"><span class="field-label">Password</span><input type="password"></label>
+        <button class="btn btn--primary btn--block" type="button">Sign in</button>
+      </form>
+      <p class="auth-alt">No account? <a href="#gal-pages">Create one</a></p>
+    </div>
+  {% endcall %}
+  {% call specimen("Notices", ".flash.flash--error, .flash.flash--info", note="Over a sign-in form", stage="column") %}
+    <p class="flash flash--error">That email and password don't match.</p>
+    <p class="flash flash--info">Your password was changed. Sign in again.</p>
+  {% endcall %}
+  {% call specimen("Setup wizard", ".wizard .wiz-dots .wiz-dot .wiz-step .wiz-title .wiz-text .wiz-list .wiz-nav", note="setup.html; the current step's dot in the accent") %}
+    <div class="wizard">
+      <div class="wiz-dots"><span class="wiz-dot is-active"></span><span class="wiz-dot is-active"></span><span class="wiz-dot"></span></div>
+      <div class="wiz-step is-active">
+        <p class="wiz-title">Welcome</p>
+        <p class="wiz-text">A few steps set up this instance.</p>
+        <ul class="wiz-list"><li>An admin account</li><li>Who can sign up</li><li>A first record</li></ul>
+        <div class="wiz-nav"><button class="btn" type="button">Back</button><button class="btn btn--primary" type="button">Continue</button></div>
+      </div>
+    </div>
+  {% endcall %}
+  {% call specimen("Added in setup", ".wiz-added", note="What a step has made, ticked in the accent") %}
+    <ul class="wiz-added"><li>Reading list</li><li>First record</li></ul>
+  {% endcall %}
+  {% call specimen("Error", ".error-code .error-text", note="error.html") %}
+    <div><p class="error-code">404</p><p class="error-text">There's nothing at this address.</p><a class="btn" href="#gal-pages">Back to {{ app_name }}</a></div>
+  {% endcall %}
+</div>

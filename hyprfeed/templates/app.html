@@ -27,7 +27,7 @@
         <a class="navitem {{ 'is-active' if filter == 'unread' and not active_sub }}" id="nav-unread" href="{{ url_for('main.index', filter='unread') }}">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
           <span>Unread</span>
-          {% if total_unread %}<span class="count count--volt" id="total-unread">{{ total_unread if total_unread < 1000 else '999+' }}</span>{% endif %}
+          {% if total_unread %}<span class="count count--accent" id="total-unread">{{ total_unread if total_unread < 1000 else '999+' }}</span>{% endif %}
         </a>
         <a class="navitem {{ 'is-active' if filter == 'all' and not active_sub }}" href="{{ url_for('main.index', filter='all') }}">
           <svg viewBox="0 0 24 24"><path d="M4 5.5h16M4 12h16M4 18.5h10"/></svg>
@@ -251,14 +251,14 @@
     <div class="scrape-offer" id="scrape-offer" hidden>
       <p class="hint">No feed — but Hyprfeed can watch the page itself and turn
         new articles it finds into stories.</p>
-      <button class="btn btn--ghost btn--block" type="button" id="scrape-btn">
+      <button class="btn btn--block" type="button" id="scrape-btn">
         <span class="btn-label">Follow without a feed</span>
         <span class="btn-busy" hidden>Reading the page…</span>
       </button>
     </div>
     <div class="scrape-offer" id="gn-offer" hidden>
       <p class="hint" id="gn-text"></p>
-      <button class="btn btn--ghost btn--block" type="button" id="gn-btn">
+      <button class="btn btn--block" type="button" id="gn-btn">
         <span class="btn-label">Use the Google News feed</span>
         <span class="btn-busy" hidden>Adding…</span>
       </button>
@@ -340,7 +340,7 @@
 
       <div class="sortrow">
         <p class="setting-label setting-label--flush">History</p>
-        <button class="btn btn--ghost btn--xs" id="history-clear" type="button"
+        <button class="btn btn--xs" id="history-clear" type="button"
                 {{ 'disabled' if not history_count }}>Clear history</button>
       </div>
       <p class="hint history-hint">
@@ -353,15 +353,15 @@
       <div class="sortrow">
         <p class="setting-label setting-label--flush">Your feeds</p>
         <div class="sortbtns">
-          <button class="btn btn--ghost btn--xs" id="group-create" title="Create a feed group">New group</button>
+          <button class="btn btn--xs" id="group-create" title="Create a feed group">New group</button>
           {% if subs|length > 1 %}
-          <button class="btn btn--ghost btn--xs" data-sort="asc" title="Sort feeds A to Z">A→Z</button>
-          <button class="btn btn--ghost btn--xs" data-sort="desc" title="Sort feeds Z to A">Z→A</button>
+          <button class="btn btn--xs" data-sort="asc" title="Sort feeds A to Z">A→Z</button>
+          <button class="btn btn--xs" data-sort="desc" title="Sort feeds Z to A">Z→A</button>
           {% endif %}
         </div>
       </div>
       <form class="feedadd" id="feeds-add-form">
-        <input id="feeds-add-url" type="text" placeholder="Website or feed address"
+        <input class="input" id="feeds-add-url" type="text" placeholder="Website or feed address"
                autocomplete="off" spellcheck="false">
         <button class="btn btn--primary" type="submit">
           <span class="btn-label">Follow</span>
@@ -372,14 +372,14 @@
       <div class="wiz-scrape" id="feeds-scrape" hidden>
         <p class="hint">That site has no feed — but Hyprfeed can watch the page
           itself and turn new articles it finds into stories.</p>
-        <button class="btn btn--ghost btn--block" id="feeds-scrape-btn" type="button">
+        <button class="btn btn--block" id="feeds-scrape-btn" type="button">
           <span class="btn-label">Follow without a feed</span>
           <span class="btn-busy" hidden>Reading the page…</span>
         </button>
       </div>
       <div class="wiz-scrape" id="feeds-gn" hidden>
         <p class="hint" id="feeds-gn-text"></p>
-        <button class="btn btn--ghost btn--block" id="feeds-gn-btn" type="button">
+        <button class="btn btn--block" id="feeds-gn-btn" type="button">
           <span class="btn-label">Use the Google News feed</span>
           <span class="btn-busy" hidden>Adding…</span>
         </button>
@@ -440,11 +440,11 @@
       <p class="hint">You're not following anything yet.</p>
       {% endif %}
       <div class="opml-row">
-        <button class="btn btn--ghost btn--xs" id="opml-import-btn" type="button">
+        <button class="btn btn--xs" id="opml-import-btn" type="button">
           <span class="btn-label">Import OPML…</span>
           <span class="btn-busy" hidden>Importing…</span>
         </button>
-        {% if subs %}<a class="btn btn--ghost btn--xs" href="{{ url_for('main.feeds_export') }}">Export OPML</a>{% endif %}
+        {% if subs %}<a class="btn btn--xs" href="{{ url_for('main.feeds_export') }}">Export OPML</a>{% endif %}
         <input type="file" id="opml-file" accept=".opml,.xml,text/xml,text/x-opml,application/xml" hidden>
       </div>
     </section>
@@ -496,9 +496,9 @@
       {% endif %}
       <p class="setting-label">Users</p>
       <form class="adduser" id="admin-adduser">
-        <input type="text" id="au-name" placeholder="Name" autocomplete="off" maxlength="120">
-        <input type="email" id="au-email" placeholder="user@example.com" autocomplete="off" spellcheck="false" maxlength="80" required>
-        <input type="password" id="au-password" placeholder="Temporary password" autocomplete="new-password" minlength="8" required>
+        <input class="input" type="text" id="au-name" placeholder="Name" autocomplete="off" maxlength="120">
+        <input class="input" type="email" id="au-email" placeholder="user@example.com" autocomplete="off" spellcheck="false" maxlength="80" required>
+        <input class="input" type="password" id="au-password" placeholder="Temporary password" autocomplete="new-password" minlength="8" required>
         <span class="adduser-actions">
           <label class="check"><input type="checkbox" id="au-admin"><span>Admin</span></label>
           <button class="btn btn--primary" type="submit">Add user</button>
@@ -545,7 +545,7 @@
         {% if current_user.is_admin %}
         <div class="about-updates">
           <div class="about-row">
-            <button class="btn btn--ghost" type="button" id="update-check">
+            <button class="btn" type="button" id="update-check">
               <span class="btn-label">Check for updates</span>
               <span class="btn-busy" hidden>Checking…</span>
             </button>
@@ -556,8 +556,8 @@
         {% endif %}
 
         <div class="about-row about-links">
-          <a class="btn btn--ghost" href="{{ releases_url }}" target="_blank" rel="noopener">What's new in {{ app_version }}</a>
-          <a class="btn btn--ghost" href="{{ source_url }}" target="_blank" rel="noopener">Source code</a>
+          <a class="btn" href="{{ releases_url }}" target="_blank" rel="noopener">What's new in {{ app_version }}</a>
+          <a class="btn" href="{{ source_url }}" target="_blank" rel="noopener">Source code</a>
         </div>
       </div>
     </section>

@@ -1,0 +1,138 @@
+{#- Dialogs, popovers and toasts: buttons that open each kind for real, then
+    each one laid out flat to look at. The demo dialogs and popovers are at
+    the end. -#}
+{% from "ui/gallery.html" import specimen %}
+{% from "ui/buttons.html" import close_button %}
+{% from "ui/popover.html" import popover %}
+<p class="gal-intro">Settings is the one window that floats; anything to read is shown in the
+  content pane, and anything to write opens in the slideout down the right edge. A question
+  before an action that can't be undone is <code>ask()</code>, in the kit's own window. Toasts
+  confirm what isn't already visible, and always say what went wrong. A popover opens from
+  a button and points at it, for a few lines or a small choice.</p>
+
+<div class="gal-grid">
+  {% call specimen("Open one", "[data-open]", note="Escape, the close button or a click outside closes each", wide=true) %}
+    <button class="btn" type="button" data-open="gal-modal">Dialog</button>
+    <button class="btn" type="button" data-open="gal-modal-wide">Wide dialog</button>
+    <button class="btn" type="button" data-open="gal-modal-tall">Tall dialog</button>
+    <button class="btn" type="button" data-open="gal-slideout">Slideout</button>
+    <button class="btn" type="button" data-open="settings-modal">Settings</button>
+    <button class="btn" type="button" data-open="settings-modal" data-settings-section="about">Settings, About</button>
+  {% endcall %}
+  {% call specimen("Ask", "ask()", note="From ask.js, in place of the browser's confirm()") %}
+    <button class="btn" type="button" data-gallery-ask>Ask</button>
+    <button class="btn btn--danger" type="button" data-gallery-ask="danger">Ask, destructive</button>
+  {% endcall %}
+  {% call specimen("Toast", "toast()", note="From toast.js") %}
+    <button class="btn" type="button" data-gallery-toast="plain">Saved</button>
+    <button class="btn" type="button" data-gallery-toast="undo">With Undo</button>
+    <button class="btn" type="button" data-gallery-toast="error">Error</button>
+  {% endcall %}
+  {% call specimen("Popover", "popover() [popovertarget]", note="From ui/popover.html. Escape or a click outside closes it") %}
+    <button class="btn" type="button" popovertarget="gal-popover">Share</button>
+    <button class="iconbtn" type="button" popovertarget="gal-popover-plain" aria-label="What is this?">{{ icon("about") }}</button>
+  {% endcall %}
+  {% call specimen("Popover sides", "popover(side=…) [data-side]", note="Below by default, or above, left or right; without room there it goes to the other side") %}
+    {% for side in ("below", "above", "left", "right") %}
+    <button class="btn" type="button" popovertarget="gal-popover-{{ side }}">{{ side|capitalize }}</button>
+    {% endfor %}
+  {% endcall %}
+</div>
+
+<h3 class="gal-sub">Laid flat</h3>
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("Dialog", ".modal .modal-head .modal-body .modal-foot .spacer", note="430px wide, or .modal--wide at 620px") %}
+    <div class="modal" role="presentation">
+      <div class="modal-head"><h3>Rename the collection</h3>{{ close_button() }}</div>
+      <div class="modal-body">
+        <label class="field"><span class="field-label">Name</span><input value="Reading list"></label>
+      </div>
+      <div class="modal-foot"><span class="spacer"></span>
+        <button class="btn btn--quiet" type="button">Cancel</button><button class="btn btn--primary" type="button">Rename</button></div>
+    </div>
+  {% endcall %}
+  {% call specimen("The question", "ask() .btn--danger", note="Kept for what can't be undone; anything else is done at once with Undo") %}
+    <div class="modal" role="presentation">
+      <div class="modal-head"><h3>Delete this user?</h3></div>
+      <div class="modal-body"><p class="hint">Their records go too. This can't be undone.</p></div>
+      <div class="modal-foot"><span class="spacer"></span>
+        <button class="btn btn--quiet" type="button">Cancel</button><button class="btn btn--danger" type="button">Delete</button></div>
+    </div>
+  {% endcall %}
+  {% call specimen("Toasts", ".toast .toast-action .toast--error", note="Under the topbar. A dark pill in the light theme, raised charcoal in the dark", stage="column") %}
+    <div class="toast" role="presentation">Default view saved</div>
+    <div class="toast" role="presentation">Record deleted<button class="toast-action" type="button">Undo</button></div>
+    <div class="toast toast--error" role="presentation">Can't reach the server.</div>
+  {% endcall %}
+  {% call specimen("Popover, held open", ".popover .popover-title .popover-actions", note="8px under its button, the pointer at the button's center; up to 320px wide") %}
+    <div class="gal-pop">
+      <span class="btn">Share</span>
+      <div class="popover" role="presentation">
+        <p class="popover-title">Share this list</p>
+        <p class="hint">Anyone with the link can read it.</p>
+        <div class="popover-actions"><span class="btn btn--quiet">Cancel</span><span class="btn btn--primary">Copy link</span></div>
+      </div>
+    </div>
+  {% endcall %}
+  {% call specimen("Popover, above", ".popover.is-above", note="Above its button when there is no room below") %}
+    <div class="gal-pop">
+      <div class="popover is-above" role="presentation">Saved to your account.</div>
+      <span class="btn">Status</span>
+    </div>
+  {% endcall %}
+  {% call specimen("Popover, left and right", ".popover.is-left .popover.is-right", note="Level with its button, the pointer on the side facing it") %}
+    <div class="gal-pop gal-pop--row">
+      <div class="popover is-left" role="presentation">Left of it</div>
+      <span class="btn">Button</span>
+      <div class="popover is-right" role="presentation">Right of it</div>
+    </div>
+  {% endcall %}
+</div>
+
+<dialog class="modal" id="gal-modal" data-restore="off" aria-labelledby="gal-modal-title">
+  <div class="modal-head"><h3 id="gal-modal-title">A dialog</h3>{{ close_button() }}</div>
+  <div class="modal-body">
+    <p class="hint">Head, body and foot. A toast raised in a dialog shows inside it.</p>
+    <label class="field"><span class="field-label">Name</span><input placeholder="A field in a dialog"></label>
+  </div>
+  <div class="modal-foot">
+    <button class="btn" type="button" data-gallery-toast="plain">Toast here</button>
+    <span class="spacer"></span><button class="btn btn--quiet" type="button" data-close>Cancel</button>
+    <button class="btn btn--primary" type="button" data-close>Done</button>
+  </div>
+</dialog>
+<dialog class="modal modal--wide" id="gal-modal-wide" data-restore="off" aria-labelledby="gal-modal-wide-title">
+  <div class="modal-head"><h3 id="gal-modal-wide-title">A wide dialog</h3>{{ close_button() }}</div>
+  <div class="modal-body"><p class="hint"><code>.modal--wide</code>: 620px, for a form with fields side by side.</p></div>
+</dialog>
+<dialog class="modal" id="gal-modal-tall" data-restore="off" aria-labelledby="gal-modal-tall-title">
+  <div class="modal-head"><h3 id="gal-modal-tall-title">A tall dialog</h3>{{ close_button() }}</div>
+  <div class="modal-body">
+    {% for n in range(24) %}<p class="hint">Line {{ n + 1 }}: the body scrolls while the head and foot stay put.</p>{% endfor %}
+  </div>
+  <div class="modal-foot"><span class="spacer"></span><button class="btn btn--primary" type="button" data-close>Close</button></div>
+</dialog>
+<dialog class="slideout" id="gal-slideout" data-exit data-restore="off" aria-labelledby="gal-slideout-title">
+  <div class="modal-head"><h3 id="gal-slideout-title">The slideout</h3>{{ close_button() }}</div>
+  <form class="modal-body">
+    <label class="field"><span class="field-label">Title</span><input placeholder="Where every form goes"></label>
+    <label class="field"><span class="field-label">Notes</span><textarea placeholder="40% of the window, the full width on phones."></textarea></label>
+    <p class="form-error">An inline error, where the form refuses.</p>
+    <button class="btn btn--primary btn--block" type="button" data-close>Save</button>
+  </form>
+</dialog>
+{% call popover("gal-popover", "Share this list") %}
+  <p class="hint">Anyone with the link can read it.</p>
+  <div class="popover-actions">
+    <button class="btn btn--quiet" type="button" popovertarget="gal-popover" popovertargetaction="hide">Cancel</button>
+    <button class="btn btn--primary" type="button" popovertarget="gal-popover" popovertargetaction="hide">Copy link</button>
+  </div>
+{% endcall %}
+{% call popover("gal-popover-plain", label="What is this?") %}
+  <p class="hint">A popover with no title: a line or two about the thing it points at.</p>
+{% endcall %}
+{% for side in ("below", "above", "left", "right") %}
+{% call popover("gal-popover-" ~ side, label=side|capitalize ~ " its button", side=side) %}
+  <p class="hint">Opened {{ "to the " ~ side ~ " of" if side in ("left", "right") else side }} its button.</p>
+{% endcall %}
+{% endfor %}

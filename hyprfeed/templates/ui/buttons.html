@@ -1,0 +1,8 @@
+{# The icon buttons drawn in more than one place. Part of the UI kit, synced
+   from Hyprapp (hyprlab/hyprapp); change it there, never in an app. #}
+
+{% macro close_button(cls="iconbtn", title="") -%}
+<button class="{{ cls }}" data-close aria-label="Close"{% if title %} title="{{ title }}"{% endif %}>
+  {{ icon("close") }}
+</button>
+{%- endmacro %}

@@ -1,0 +1,79 @@
+{#- The UI kit gallery: every part of the kit, each specimen captioned with
+    its name and class, its sections listed down the sidebar. The kit is
+    synced from Hyprapp (hyprlab/hyprapp); change it there, never in an app.
+    A new kit component gets a specimen here, or tests/test_gallery.py fails.
+
+    Import it with context, so a section's template sees what the page does:
+      {% from "ui/gallery.html" import kit_sections, gallery_nav, gallery with context %}
+      {{ gallery_nav(kit_sections + app_sections) }}   in the sidebar
+      {{ gallery(app_sections, "partials/gallery/") }}  in the content pane
+
+    Sections are (id, label, group, icon), like the settings window's; the
+    kit's are ui/gallery/<id>.html, an app's own <app_dir><id>.html. Needs
+    from the app: icon() with every name in kit_sections, icon_names (every
+    icon), kit_version, partials/mark.html, ui/css/gallery.css linked on the
+    page, and ui/js/gallery.js imported by its entry module. -#}
+
+{% set kit_sections = [
+  ("colors", "Colors", "Foundations", "palette"),
+  ("type", "Type", "Foundations", "type"),
+  ("shape", "Shape and motion", "Foundations", "shape"),
+  ("icons", "Icons", "Foundations", "cards"),
+  ("buttons", "Buttons", "Components", "button"),
+  ("fields", "Fields", "Components", "field"),
+  ("labels", "Chips and counts", "Components", "tag"),
+  ("sidebar", "Sidebar and dock", "Components", "sidebar"),
+  ("topbar", "Topbar and menus", "Components", "topbar"),
+  ("dialogs", "Dialogs and toasts", "Components", "window"),
+  ("settings", "Settings window", "Components", "settings"),
+  ("pages", "Pages", "Components", "page"),
+  ("layout", "Layout", "Guidance", "layout"),
+  ("rules", "Interface rules", "Guidance", "about"),
+] %}
+
+{# One example: what it looks like, then its name and the classes that make
+   it. stage picks the surface under it (panel, surface) and its layout
+   (column, tip), space-separated; measure, true or a selector, adds the
+   type's size, line height, weight and tracking, read from the page. #}
+{% macro specimen(name, cls, stage="", note="", measure=false, wide=false) -%}
+<figure class="gal-spec{{ ' gal-spec--wide' if wide }}">
+  <div class="gal-stage{% for s in stage.split() %} gal-stage--{{ s }}{% endfor %}">{{ caller() }}</div>
+  <figcaption class="gal-cap">
+    <span class="gal-name">{{ name }}</span>
+    {%- if cls %} <code class="gal-cls">{{ cls }}</code>{% endif %}
+    {%- if note %} <span class="gal-note">{{ note }}</span>{% endif %}
+    {%- if measure %} <span class="gal-metrics" data-gallery-measure="{{ measure if measure is string }}"></span>{% endif %}
+  </figcaption>
+</figure>
+{%- endmacro %}
+
+{# The sidebar's rows: a folding section per group, a row per section. #}
+{% macro gallery_nav(sections) %}
+  {% for group in sections|map(attribute="2")|unique %}
+  {% set slug = "gallery-" ~ group|lower|replace(" ", "-") %}
+      <div class="sidebar-label">
+        <button type="button" class="sidebar-section-toggle" data-sidebar-section="{{ slug }}"
+                aria-expanded="true" aria-controls="sidebar-section-{{ slug }}">
+          <span>{{ group }}</span>
+          {{ icon("chevron-down", "sidebar-section-chev") }}
+        </button>
+      </div>
+      <nav class="nav-primary" id="sidebar-section-{{ slug }}" aria-label="{{ group }}">
+        {% for id, label, _group, icon_name in sections|selectattr("2", "equalto", group) %}
+        <a class="navitem" href="#gal-{{ id }}" data-gallery-nav="{{ id }}">{{ icon(icon_name) }}<span>{{ label }}</span></a>
+        {% endfor %}
+      </nav>
+  {% endfor %}
+{% endmacro %}
+
+{% macro gallery(app_sections, app_dir) %}
+  {% for dir, rows in (("ui/gallery/", kit_sections), (app_dir, app_sections)) %}
+  {% for id, label, group, icon_name in rows %}
+  <section class="gal-section" id="gal-{{ id }}" aria-labelledby="gal-{{ id }}-title" data-gallery-section="{{ id }}">
+    <p class="gal-group">{{ group }}</p>
+    <h2 class="gal-title" id="gal-{{ id }}-title">{{ label }}</h2>
+    {% include dir ~ id ~ ".html" %}
+  </section>
+  {% endfor %}
+  {% endfor %}
+{% endmacro %}

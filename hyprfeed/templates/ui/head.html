@@ -1,0 +1,36 @@
+{#- The UI kit's part of every page's <head>: its stylesheets, then the
+    script that settles the theme before first paint. The kit is synced from
+    Hyprapp (hyprlab/hyprapp); change it there, never in an app.
+
+    Needs from the app: static_url(). The theme preference comes from
+    data-theme-pref on <html> (the signed-in account's), else from this
+    browser's last choice, else the system's. -#}
+
+{# In this order: each file's rules may override the ones before it. Every
+   rule sits in the "kit" cascade layer, so an app's own stylesheets, linked
+   after and unlayered, always win. #}
+{% macro stylesheets() -%}
+  {% for sheet in ("tokens", "base", "shell", "sidebar", "dialogs", "settings", "pages") %}
+  <link rel="stylesheet" href="{{ static_url('ui/css/' ~ sheet ~ '.css') }}">
+  {% endfor %}
+{%- endmacro %}
+
+{# Resolve the theme before first paint, or the page flashes the wrong one. #}
+{% macro theme_script() -%}
+  <script>
+    (function () {
+      var root = document.documentElement, pref = root.getAttribute("data-theme-pref");
+      // The account's choice, kept in this browser for the signed-out pages.
+      try {
+        if (pref) localStorage.setItem("theme-pref", pref);
+        else pref = localStorage.getItem("theme-pref");
+      } catch (e) {}
+      if (!pref) pref = "system";
+      root.setAttribute("data-theme-pref", pref);
+      var theme = pref === "system"
+        ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : pref;
+      root.setAttribute("data-theme", theme);
+    })();
+  </script>
+{%- endmacro %}

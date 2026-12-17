@@ -1,0 +1,28 @@
+{#- Icons: every one icons.py draws, by name, the sizes they are drawn at,
+    and the brand mark. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">Inline SVG on a 24px grid, 1.7px strokes in the text color, drawn with
+  <code>{{ '{{ icon("name") }}' }}</code> from <code>icons.py</code>. Each control sets its
+  own size.</p>
+
+<div class="gal-grid">
+  {% call specimen("Every icon", "icon(name)", wide=true) %}
+    <div class="gal-icons">
+      {% for name in icon_names %}<span class="gal-icon">{{ icon(name) }}{{ name }}</span>{% endfor %}
+    </div>
+  {% endcall %}
+  {% call specimen("Sizes", "svg", note="20px by default; 18px in the sidebar and dock, 17px in a small icon button and menus, 16px in a button") %}
+    <span class="gal-sizes">
+      {% for size in (20, 18, 17, 16) %}<span style="--s: {{ size }}px">{{ icon("settings") }}</span>{% endfor %}
+    </span>
+  {% endcall %}
+  {% call specimen("Mark", ".mark", note="The app's own, from partials/mark.html, in the accent with its glow") %}
+    {% include "partials/mark.html" %}
+  {% endcall %}
+  {% call specimen("Large mark", ".mark.mark--xl", note="Empty states and About") %}
+    {% with extra = 'mark--xl' %}{% include "partials/mark.html" %}{% endwith %}
+  {% endcall %}
+  {% call specimen("Brand", ".brand .wordmark", note="The sidebar's head") %}
+    <span class="brand">{% include "partials/mark.html" %}<span class="wordmark">{{ app_name }}</span></span>
+  {% endcall %}
+</div>

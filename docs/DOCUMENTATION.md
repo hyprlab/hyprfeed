@@ -142,6 +142,14 @@ Flask, SQLAlchemy, Flask-Login, feedparser, SQLite and gunicorn. No frontend
 framework and no CDN dependencies: the [Inter](https://rsms.me/inter/)
 variable font (SIL Open Font License) is bundled in the image.
 
+The look comes from the Hyprlab UI kit, synced from
+[Hyprapp](https://github.com/hyprlab/hyprapp) into `hyprfeed/static/ui/` and
+`hyprfeed/templates/ui/`. Those files are never edited here; a change to the
+kit is made in Hyprapp and synced into every app. Hyprfeed's own styles, in
+`hyprfeed/static/css/hyprfeed.css`, load after the kit's and add only what
+the kit has none of: the story views, the reader, the feed list and the
+filter menu.
+
 ## Running from source
 
 ```sh

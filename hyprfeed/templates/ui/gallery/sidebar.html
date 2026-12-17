@@ -1,0 +1,78 @@
+{#- The sidebar's parts and the tool dock, in each state. This page's own
+    sidebar is a live one. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">The head, the dock and the account card stay pinned; only the rows between
+  them scroll, fading out at both ends. The chosen row is a grey pill with a short accent bar
+  halfway to the sidebar's edge. Under 900px the sidebar is a drawer behind the menu button.
+  This page's own sidebar is a working one.</p>
+
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("Head", ".sidebar-head .brand", note="The close button shows only in the drawer", stage="panel") %}
+    <div class="sidebar-head gal-fill">
+      <a class="brand" href="#gal-sidebar">{% include "partials/mark.html" %}<span class="wordmark">{{ app_name }}</span></a>
+      <button class="iconbtn sidebar-close" type="button" aria-label="Close menu">{{ icon("close") }}</button>
+    </div>
+  {% endcall %}
+  {% call specimen("Tool dock", ".dock .dockbtn .dock-pair", note="Equal buttons, a joined pair taking two; .is-active marks the page that is open", stage="panel") %}
+    <div class="dock gal-fill" role="toolbar" aria-label="Tools">
+      <button class="dockbtn" type="button" aria-label="Search">{{ icon("search") }}</button>
+      <button class="dockbtn" type="button" aria-label="New record">{{ icon("plus") }}</button>
+      <span class="dock-pair">
+        <a class="dockbtn is-active" href="#gal-sidebar" aria-label="Show as cards" aria-current="page">{{ icon("cards") }}</a>
+        <a class="dockbtn" href="#gal-sidebar" aria-label="Show as a list">{{ icon("list") }}</a>
+      </span>
+      <button class="dockbtn" type="button" aria-label="Admin">{{ icon("admin") }}</button>
+    </div>
+  {% endcall %}
+  {% call specimen("Dock tooltip and pip", ".dockbtn-tip kbd, .dockbtn-pip", note="The tooltip and its pointer show at once on hover or focus; here they are held open", stage="panel tip") %}
+    <div class="dock gal-fill">
+      <button class="dockbtn" type="button" aria-label="Search">{{ icon("search") }}
+        <span class="dockbtn-tip" aria-hidden="true">Search <kbd>Ctrl K</kbd></span></button>
+      <button class="dockbtn" type="button" aria-label="Inbox">{{ icon("all") }}
+        <span class="count count--accent dockbtn-pip">4</span></button>
+      <span class="dock-pair">
+        <button class="dockbtn" type="button" aria-label="Light">{{ icon("sun") }}<span class="count count--accent dockbtn-pip">1</span></button>
+        <button class="dockbtn" type="button" aria-label="Dark">{{ icon("moon") }}</button>
+      </span>
+    </div>
+  {% endcall %}
+  {% call specimen("Rows", ".nav-primary .navitem", note=".is-active: the pill and the accent bar; a count to the right", stage="panel column") %}
+    <nav class="nav-primary" aria-label="Example">
+      <a class="navitem is-active" href="#gal-sidebar">{{ icon("open") }}<span>Open</span><span class="count count--accent">3</span></a>
+      <a class="navitem" href="#gal-sidebar">{{ icon("all") }}<span>All records</span></a>
+      <a class="navitem" href="#gal-sidebar">{{ icon("pin") }}<span>Pinned</span><span class="count">5</span></a>
+      <a class="navitem" href="#gal-sidebar">{{ icon("done") }}<span>Done</span><span class="count">12</span></a>
+    </nav>
+  {% endcall %}
+  {% call specimen("A folding section", ".sidebar-label .sidebar-section-toggle .sidebar-section-chev", note="Its heading folds the rows under it; press it", stage="panel column") %}
+    <div class="sidebar-label">
+      <button type="button" class="sidebar-section-toggle" data-sidebar-section="gallery-example"
+              aria-expanded="true" aria-controls="gal-sidelist">
+        <span>Collections</span>{{ icon("chevron-down", "sidebar-section-chev") }}
+      </button>
+      <button class="iconbtn iconbtn--sm" type="button" aria-label="New collection">{{ icon("plus") }}</button>
+    </div>
+    <ul class="sidelist" id="gal-sidelist">
+      <li><a class="sideitem is-active" href="#gal-sidebar"><span class="sideitem-title">Reading list</span><span class="count count--accent">2</span></a></li>
+      <li><a class="sideitem" href="#gal-sidebar"><span class="sideitem-title">A collection with a name too long to fit</span><span class="count">9</span></a></li>
+    </ul>
+  {% endcall %}
+  {% call specimen("Label and empty list", ".sidebar-label, .sidelist-empty", stage="panel column") %}
+    <p class="sidebar-label">Projects</p>
+    <ul class="sidelist"><li class="sidelist-empty">The app's own collection goes here.</li></ul>
+  {% endcall %}
+  {% call specimen("Account card", ".sidebar-foot .user .avatar .user-meta", note="The name opens Account settings", stage="panel column") %}
+    <div class="sidebar-foot">
+      <button type="button" class="user">
+        <span class="avatar">A</span>
+        <span class="user-meta"><span class="user-name">Ada Lovelace</span><span class="user-email">ada@example.com</span></span>
+      </button>
+      <button class="iconbtn" type="button" aria-label="Settings">{{ icon("settings") }}</button>
+      <button class="iconbtn" type="button" aria-label="Sign out">{{ icon("sign-out") }}</button>
+    </div>
+  {% endcall %}
+  {% call specimen("Drawer", ".sidebar.is-open .scrim .topbar-menu", note="Under 900px: the menu button in the topbar opens the sidebar over a scrim. Narrow the window to try it") %}
+    <button class="iconbtn topbar-menu" type="button" data-open-sidebar aria-label="Open menu">{{ icon("menu") }}</button>
+    <span class="hint">Opens this page's sidebar when the window is narrow.</span>
+  {% endcall %}
+</div>

@@ -1,0 +1,34 @@
+{#- The interface rules, in short. docs/DESIGN.md has them in full. -#}
+<p class="gal-intro">How the parts above are used. <code>docs/DESIGN.md</code> has each in full.</p>
+
+<div class="gal-grid gal-grid--wide">
+  <div class="gal-spec">
+    <div class="gal-stage gal-stage--surface gal-stage--column">
+      <p class="gal-caption">Look</p>
+      <ul class="gal-list">
+        <li>The accent is scarce: the brand, new items, the active state. Anywhere else it stops meaning anything.</li>
+        <li>Surfaces carry the hierarchy: page, panel, surface, field.</li>
+        <li>A popover points at what opened it: a triangle at the control's center joins a menu or tooltip to it.</li>
+        <li>Nothing shifts: rows keep their cells when a marker hides, settings keeps its size, the scrollbar gutter is reserved.</li>
+        <li>Motion explains where something went, and stops under reduced motion.</li>
+        <li>Self-contained: Inter embedded, icons inline, nothing from a CDN.</li>
+        <li>American spelling in everything the interface says; labels in sentence case.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="gal-spec">
+    <div class="gal-stage gal-stage--surface gal-stage--column">
+      <p class="gal-caption">Behavior</p>
+      <ul class="gal-list">
+        <li>One window floats: Settings. Content shows in the pane; forms open in the slideout.</li>
+        <li>Errors are always shown, in a sentence; a success toast only when the result isn't visible.</li>
+        <li>Undo instead of "Are you sure?" when the action is recoverable.</li>
+        <li>Optimistic, then honest: a toggle changes at once and rolls back with an error.</li>
+        <li>Every screen has a URL, and a reload keeps your place, open dialog included.</li>
+        <li>Keyboard first: every action has a key, focus is always visible.</li>
+        <li>Everyone can use it: a name on every control, a label on every field, 24px to tap at least.</li>
+        <li>A user's data is never lost to a failure.</li>
+      </ul>
+    </div>
+  </div>
+</div>

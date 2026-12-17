@@ -1,0 +1,115 @@
+/* ————————————————————————————————————————————
+   The Hyprlab UI kit: the design system every
+   Hyprlab Flask app shares. Inherited from
+   Hyprfeed's "electric editorial".
+
+   Kept in Hyprapp (hyprlab/hyprapp) and copied into
+   each app: change it there, never in an app.
+
+   Inter everywhere; the accent is spent only on the
+   brand mark, new-item markers and active states.
+
+   The kit's stylesheets load in this order (ui/head.html):
+   tokens, base, shell, sidebar, dialogs, settings,
+   pages. Every rule is in the "kit" cascade layer, so
+   an app's own stylesheets, unlayered, always win.
+
+   Every app uses these colors, the accent included,
+   and adds only data colors the kit has none of. An
+   app's identity is its mark, drawn in
+   templates/partials/mark.html.
+   ———————————————————————————————————————————— */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer kit {
+
+:root {
+  --danger: #AC362E;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --topbar-h: 59px;             /* 12px padding + 34px controls + 1px rule */
+  --ease-out: cubic-bezier(.16, .8, .3, 1);
+  --sidebar-w: 276px;
+  --shadow-1: 0 1px 2px rgb(20 20 20 / .04), 0 4px 16px rgb(20 20 20 / .05);
+  --shadow-2: 0 2px 6px rgb(20 20 20 / .07), 0 14px 34px rgb(20 20 20 / .10);
+}
+
+/* The accent's tints, worked out from the accent of either theme. */
+html[data-theme] {
+  --wash: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  /* Slate, not the dark theme's yellow, which is too pale to read on white. */
+  --accent: #555577;
+  --accent-ink: #FFFFFF;        /* text on the accent */
+  --bg: #F6F6F6;
+  --panel: #EFEFEF;
+  --surface: #FFFFFF;
+  --field: #F3F3F3;
+  --ink: #191919;
+  --muted: #555555;
+  --faint: #616161;
+  --line: #E4E4E4;
+  --line-strong: #D4D4D4;
+  /* The chosen row (sidebar, settings, search) and a row under the pointer:
+     grey a step darker than the panel, the accent bar alone marking it. */
+  --selected: #E2E2E2;
+  --hover: #E8E8E8;
+  /* A control under the pointer, and held down: grey over whatever it sits on. */
+  --tint: rgb(0 0 0 / .055);
+  --pressed: rgb(0 0 0 / .08);
+  --raised: #FFFFFF;            /* the chosen side of a segmented control */
+  --plate: #E9E9E9;             /* behind the avatar */
+  --danger-wash: rgb(172 54 46 / .09);
+  --scrim: rgb(25 25 25 / .40);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #F7DF1E;
+  --accent-ink: #171300;
+  /* Charcoal rather than black: lifted enough to read comfortably, with
+     every text color still at 5:1 or better on each surface. */
+  --bg: #202020;
+  --panel: #1A1A1A;
+  --surface: #292929;
+  --field: #222222;
+  --ink: #ECECEC;
+  --muted: #B0B0B0;
+  --faint: #9A9A9A;
+  --danger: #EC7A70;
+  --line: #373737;
+  --line-strong: #474747;
+  /* Grey, not the accent's wash, which reads as olive on charcoal. */
+  --selected: #2F2F2F;
+  --hover: #262626;
+  --tint: rgb(255 255 255 / .07);
+  --pressed: rgb(255 255 255 / .10);
+  --raised: #505050;
+  --plate: #363636;
+  --danger-wash: rgb(236 122 112 / .13);
+  --scrim: rgb(0 0 0 / .55);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .35), 0 6px 20px rgb(0 0 0 / .30);
+  --shadow-2: 0 2px 8px rgb(0 0 0 / .45), 0 18px 44px rgb(0 0 0 / .45);
+}
+
+}

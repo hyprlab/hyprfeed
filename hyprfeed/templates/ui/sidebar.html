@@ -1,0 +1,78 @@
+{#- The sidebar's pinned head and foot, and the script that folds its
+    sections before first paint. The app's sidebar template places them
+    around its own rows:
+
+      {% from "ui/sidebar.html" import sidebar_head, sidebar_foot, fold_sections with context %}
+      <aside class="sidebar" id="sidebar">
+        {{ sidebar_head(url_for("main.index")) }}
+        <div class="sidebar-scroll"> ...the app's rows... </div>
+        {{ fold_sections() }}
+        {{ sidebar_foot(url_for("auth.logout")) }}
+      </aside>
+      <div class="scrim" data-close-sidebar hidden></div>
+
+    Needs from the app: icon(), csrf_token(), app_name, current_user with
+    display_name, name and username, and partials/mark.html. The kit is
+    synced from Hyprapp (hyprlab/hyprapp); change it there, never in an
+    app. -#}
+
+{% macro sidebar_head(home_url) %}
+    <div class="sidebar-head">
+      <a class="brand" href="{{ home_url }}">
+        {% include "partials/mark.html" %}
+        <span class="wordmark">{{ app_name }}</span>
+      </a>
+      <button class="iconbtn sidebar-close" data-close-sidebar aria-label="Close menu">
+        {{ icon("close") }}
+      </button>
+    </div>
+{% endmacro %}
+
+{# Fold the sections folded last time before first paint, or they flash open
+   on every load. sidebar.js saves the state as each one folds. #}
+{% macro fold_sections() %}
+    <script>
+      (function () {
+        var shut = {};
+        try { shut = JSON.parse(localStorage.getItem("sidebar-collapsed")) || {}; } catch (e) {}
+        document.querySelectorAll("#sidebar [data-sidebar-section]").forEach(function (btn) {
+          if (!shut[btn.getAttribute("data-sidebar-section")]) return;
+          btn.setAttribute("aria-expanded", "false");
+          document.getElementById(btn.getAttribute("aria-controls")).hidden = true;
+        });
+      })();
+    </script>
+{% endmacro %}
+
+{# The account card: who is signed in, the theme switch, settings, sign out. #}
+{% macro sidebar_foot(logout_url) %}
+    <div class="sidebar-foot">
+      <button type="button" class="user" data-open="settings-modal" data-settings-section="account" title="Account settings">
+        <span class="avatar" id="user-avatar">{{ current_user.display_name[0]|upper }}</span>
+        <span class="user-meta">
+          <span class="user-name" id="user-name">{{ current_user.display_name }}</span>
+          <span class="user-email" id="user-email" {% if not current_user.name %}hidden{% endif %}>{{ current_user.username }}</span>
+        </span>
+      </button>
+      <button class="iconbtn" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+        {{ icon("sun", "icon-sun") }}
+        {{ icon("moon", "icon-moon") }}
+      </button>
+      <button class="iconbtn" data-open="settings-modal" aria-label="Settings" title="Settings">
+        {{ icon("settings") }}
+      </button>
+      <form method="post" action="{{ logout_url }}" class="inline-form">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="iconbtn" aria-label="Sign out" title="Sign out">
+          {{ icon("sign-out") }}
+        </button>
+      </form>
+    </div>
+{% endmacro %}
+
+{# The button that opens the sidebar as a drawer, under 900px. First in the topbar. #}
+{% macro menu_button() %}
+      <button class="iconbtn topbar-menu" data-open-sidebar aria-label="Open menu">
+        {{ icon("menu") }}
+      </button>
+{% endmacro %}

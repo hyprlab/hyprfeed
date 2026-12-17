@@ -1,0 +1,173 @@
+/* The reset, type, icons and the controls every page uses. */
+
+@layer kit {
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+/* The hidden attribute always hides, whatever display a component class sets. */
+[hidden] { display: none !important; }
+/* Reserve the scrollbar gutter so locking scroll for a dialog doesn't shift
+   the layout sideways. */
+html { height: 100%; scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+h1, h2, h3, h4, p, ul { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+/* Fields take the page's font. An app needs no reset of its own for them: an
+   unlayered one would outrank the size .field and .input set. */
+input, select, textarea { font: inherit; color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ————— Icons & brand ————— */
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mark { fill: var(--accent); stroke: none; width: 22px; height: 22px; filter: drop-shadow(0 1px 6px var(--accent-glow)); }
+.mark--xl { width: 56px; height: 56px; }
+.wordmark { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+
+/* ————— Buttons & fields ————— */
+.iconbtn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  color: var(--muted); transition: background .15s, color .15s;
+}
+/* Filled while its menu is open or while it is switched on, as under the pointer. */
+.iconbtn:hover, .iconbtn[aria-expanded="true"], .iconbtn[aria-pressed="true"] { background: var(--tint); color: var(--ink); }
+.iconbtn:active { background: var(--pressed); }
+.iconbtn:disabled { opacity: .35; cursor: default; pointer-events: none; }
+.iconbtn--sm { width: 28px; height: 28px; }
+.iconbtn--sm svg { width: 17px; height: 17px; }
+@media (hover: hover) { .iconbtn--danger:hover { background: var(--danger-wash); color: var(--danger); } }
+.iconbtn.is-busy svg { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Bordered on the surface by default; the view's one main action is --primary,
+   filled with the accent. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 36px; padding: 0 14px; border-radius: 8px;
+  font-weight: 600; font-size: 14px; white-space: nowrap; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line-strong); background: var(--surface);
+  transition: background .12s, border-color .12s, color .12s, opacity .12s;
+}
+@media (hover: hover) { .btn:hover { border-color: var(--faint); } }
+.btn:active { background: var(--panel); }
+.btn svg { width: 16px; height: 16px; }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (hover: hover) { .btn--primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); border-color: transparent; } }
+.btn--primary:active { background: color-mix(in srgb, var(--accent) 78%, var(--ink)); }
+.btn--quiet { border-color: transparent; background: none; color: var(--muted); }
+@media (hover: hover) { .btn--quiet:hover { border-color: transparent; background: var(--tint); color: var(--ink); } }
+.btn--danger { color: var(--danger); }
+@media (hover: hover) { .btn--danger:hover { border-color: var(--danger); background: var(--danger-wash); } }
+.btn--xs { height: 30px; padding: 0 11px; font-size: 13px; }
+.btn--block { width: 100%; height: 40px; }
+.btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
+/* With nothing to do, the primary button steps back instead of fading. */
+.btn--primary:disabled { opacity: 1; background: color-mix(in srgb, var(--ink) 6%, transparent); border-color: transparent; color: var(--faint); }
+/* At work, a button fades less and the primary keeps its color: it can't be
+   pressed because it was. */
+.btn[aria-busy="true"]:disabled { opacity: .85; }
+.btn--primary[aria-busy="true"]:disabled { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* A button at work: its busy label ("Checking…") with a spinner before it. */
+.btn-busy { display: inline-flex; align-items: center; gap: 7px; }
+.btn-busy[hidden] { display: none; }
+.btn-busy::before, .spinner {
+  content: ""; display: inline-block; width: .95em; height: .95em; flex: none; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; opacity: .85;
+  animation: spin .7s linear infinite;
+}
+
+.field { display: block; }
+.field--narrow { max-width: 320px; }
+/* In sentence case, like the words around it. */
+.field-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+/* A field in a .field, or on its own: class "input", or "select" on a select. */
+:is(.field input, .field textarea, .field select, .input, .select) {
+  width: 100%; padding: 10px 12px;
+  font: inherit; font-size: 14px; color: var(--ink);
+  background: var(--field); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  transition: border-color .15s, box-shadow .15s;
+}
+/* One line is 38px tall, level with a button beside it; a textarea grows. */
+:is(.field input:not([type="checkbox"], [type="radio"], [type="file"]), .field select, input.input, .select) { height: 38px; padding-block: 0; }
+:is(.field textarea, textarea.input) { resize: vertical; min-height: 120px; line-height: 1.6; }
+:is(.field input, .field textarea, .input)::placeholder { color: var(--faint); }
+@media (hover: hover) { :is(.field input, .field textarea, .field select, .input, .select):hover { border-color: var(--line-strong); } }
+:is(.field input, .field textarea, .field select, .input, .select):focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash);
+}
+.field [aria-invalid="true"], :is(.input, .select)[aria-invalid="true"] { border-color: var(--danger); }
+:is(.field input, .field textarea, .field select, .input, .select):disabled { opacity: .55; cursor: not-allowed; }
+/* The kit's own chevron, in the theme's color, rather than each browser's. */
+:is(.field select, .select) {
+  appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+  background-position: right 18px center, right 13px center;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+/* 16px text on touch screens, or iOS zooms the page in on focus. */
+@media (pointer: coarse) { :is(.field input, .field textarea, .field select, .input, .select) { font-size: 16px; } }
+.check { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.check input { accent-color: var(--accent); width: 15px; height: 15px; }
+/* On or off, at once: a setting that takes effect as it is switched. */
+.switch { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.switch input {
+  appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 999px;
+  background: var(--line-strong); cursor: pointer; transition: background-color .2s var(--ease-out);
+}
+.switch input::before {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: var(--shadow-1); transition: translate .2s var(--ease-out);
+}
+.switch input:checked { background: var(--accent); }
+.switch input:checked::before { translate: 14px 0; }
+.switch input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--wash); }
+.switch:has(input:disabled) { cursor: default; opacity: .5; }
+.switch input:disabled { cursor: default; }
+.hint { font-size: 13px; color: var(--muted); }
+.hint code { font-family: var(--mono); font-size: .92em; background: var(--field); padding: 1px 5px; border-radius: 5px; color: var(--ink); }
+.link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.form-error { font-size: 13.5px; color: var(--danger); font-weight: 550; }
+.stack { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.stack .field { width: 100%; }
+.inline-form { display: contents; }
+
+.chip {
+  display: inline-block; padding: 1px 7px; border-radius: 99px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  background: var(--accent); color: var(--accent-ink); vertical-align: 1px;
+}
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.chip--muted { background: var(--field); color: var(--muted); border: 1px solid var(--line); }
+
+/* The small uppercase label over a list: the sidebar's and the settings rail's. */
+.sidebar-label, .settings-nav-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--faint);
+}
+
+/* ————— Motion & scrollbars ————— */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+}

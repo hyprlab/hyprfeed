@@ -1,0 +1,31 @@
+{#- The tool dock: a row of icon buttons in a card like the account card,
+    pinned under the wordmark (sidebar.css, "Tool dock"). It holds the app's
+    tools, the things one opens rather than the places one goes, so they
+    take one row instead of a nav row each. An app swaps these buttons for
+    its own; wrap two in .dock-pair to join them (a view and its twin, a
+    module and its public page). Every button gets an equal share of the
+    row, and a pair two.
+
+    dock_button names itself in a tooltip shown at once on hover or
+    keyboard focus. With href it is a link (current=True marks the page
+    that is open); without, a button that gets its behavior from attrs,
+    such as {"data-open": "item-modal"}. kbd adds a key to the tooltip
+    ("Ctrl " in it reads as the command key on Apple devices); count puts
+    a pip on its corner, rendered even at 0 (hidden) so a live update can
+    show it without a reload. Import it with
+    {% from "ui/dock.html" import dock_button %}. Needs from the app:
+    icon(). The kit is synced from Hyprapp (hyprlab/hyprapp); change it
+    there, never in an app. -#}
+{% macro dock_button(label, icon_name, href=None, attrs={}, current=False, kbd=None, count=None) -%}
+{%- set tag = "a" if href else "button" -%}
+<{{ tag }} class="dockbtn{{ ' is-active' if current }}" aria-label="{{ label }}"
+   {%- if href %} href="{{ href }}"{% else %} type="button"{% endif %}
+   {%- if current %} aria-current="page"{% endif %}{{ attrs|xmlattr }}>
+  {{ icon(icon_name) }}
+  {%- if count is not none %}
+  <span class="count count--accent dockbtn-pip"{% if not count %} hidden{% endif %}>{{ count }}</span>
+  {%- endif %}
+  <span class="dockbtn-tip" aria-hidden="true">{{ label }}
+    {%- if kbd %} <kbd{% if kbd.startswith("Ctrl ") %} data-mod-kbd{% endif %}>{{ kbd }}</kbd>{% endif %}</span>
+</{{ tag }}>
+{%- endmacro %}

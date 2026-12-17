@@ -1,0 +1,39 @@
+{#- Layout: the breakpoints (the ones that apply to this window marked),
+    the stacking order, and the stylesheets in the order they cascade. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">The shell is two columns, the sidebar at <code>--sidebar-w</code> and the
+  content pane, with a sticky topbar <code>--topbar-h</code> tall. Phones get the same app,
+  folded. Resize the window to watch the breakpoints change.</p>
+
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("Breakpoints", "@media", note="Bold: applies to this window now", wide=true) %}
+    <ul class="gal-list">
+      {% for query, what in (
+        ("(max-width: 1060px)", "List rows drop their notes column"),
+        ("(max-width: 900px)", "The sidebar becomes a drawer behind the topbar's menu button"),
+        ("(max-width: 700px)", "Settings fills the screen as a list of sections; the search pill's key and the menu's label hide; admin fields stack"),
+        ("(max-width: 560px)", "The view switch moves into settings; the slideout takes the full width; cards go to one column; the theme picker stacks"),
+        ("(pointer: coarse)", "Fields use 16px text, so iOS doesn't zoom in"),
+        ("(hover: hover)", "Hover styles apply; a finger scrolling past lights nothing"),
+        ("(prefers-reduced-motion: reduce)", "Every animation and transition is off"),
+        ("(prefers-color-scheme: dark)", "The dark theme, when the theme is System"),
+      ) %}
+      <li data-gallery-media="{{ query }}"><code class="gal-media">{{ query }}</code> {{ what }}</li>
+      {% endfor %}
+    </ul>
+    <p class="hint">This window: <strong data-gallery-viewport></strong></p>
+  {% endcall %}
+  {% call specimen("Stacking order", "z-index", note="Dialogs and popovers open in the browser's top layer, above all of these") %}
+    <ul class="gal-list">
+      <li>2: the dock, a card's pin</li>
+      <li>30: the topbar</li>
+      <li>40: the scrim, menus</li>
+      <li>50: the sidebar drawer, the dock's tooltips</li>
+      <li>90: pull to refresh</li>
+      <li>100: toasts</li>
+    </ul>
+  {% endcall %}
+  {% call specimen("Stylesheets", "<link rel=stylesheet>", note="In cascade order. The kit's sit in @layer kit, so an app's own, unlayered, always win") %}
+    <ol class="gal-list" data-gallery-sheets></ol>
+  {% endcall %}
+</div>

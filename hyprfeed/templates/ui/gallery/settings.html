@@ -1,0 +1,83 @@
+{#- The settings window's parts: a still copy of the window, the rail's
+    rows, the controls its sections use, and About. -#}
+{% from "ui/gallery.html" import specimen %}
+{% from "ui/buttons.html" import close_button %}
+<p class="gal-intro">Two panes at a fixed size: a rail of sections styled like the sidebar, About
+  pinned at its foot, and the chosen section under its own title. Under 700px it fills the
+  screen as a list, each section sliding in with Back. Sections are declared once, in
+  <code>settings_sections</code>.</p>
+
+<div class="gal-grid">
+  {% call specimen("The window", ".settings .settings-nav .settings-main .settings-pane", note="A still copy; open the real one from the dock or from Dialogs", wide=true) %}
+    <div class="gal-window">
+      <div class="settings">
+        <aside class="settings-nav">
+          <div class="settings-nav-head"><p class="settings-nav-title">Settings</p></div>
+          <div class="settings-nav-tabs">
+            <div class="settings-nav-list">
+              <p class="settings-nav-label">Preferences</p>
+              <button type="button" class="settings-navitem is-active">{{ icon("sun") }}<span>Appearance</span>{{ icon("chevron-right", "settings-navitem-chev") }}</button>
+              <button type="button" class="settings-navitem">{{ icon("account") }}<span>Account</span>{{ icon("chevron-right", "settings-navitem-chev") }}</button>
+              <p class="settings-nav-label">Instance</p>
+              <button type="button" class="settings-navitem">{{ icon("admin") }}<span>Admin</span>{{ icon("chevron-right", "settings-navitem-chev") }}</button>
+            </div>
+            <div class="settings-nav-foot">
+              <button type="button" class="settings-navitem">{{ icon("about") }}<span>About</span>{{ icon("chevron-right", "settings-navitem-chev") }}</button>
+              <p class="settings-nav-version">{{ app_name }} {{ app_version }}</p>
+            </div>
+          </div>
+        </aside>
+        <div class="settings-main">
+          <header class="settings-head">
+            <button class="iconbtn settings-back" type="button" aria-label="All settings">{{ icon("back") }}</button>
+            <p class="settings-head-title">Appearance</p>{{ close_button() }}
+          </header>
+          <section class="settings-pane is-active">
+            <p class="setting-label">Default view</p>
+            <div class="seg">
+              {% for v in ("Cards", "List") %}<label><input type="radio" name="gal-settings-view" {{ 'checked' if loop.first }}><span>{{ v }}</span></label>{% endfor %}
+            </div>
+            <label class="check setting-row"><input type="checkbox" checked><span>Load more records automatically as you scroll</span></label>
+            <p class="setting-label setting-label--spaced">Profile</p>
+            <label class="field field--narrow"><span class="field-label">Name</span><input value="Ada"></label>
+          </section>
+        </div>
+      </div>
+    </div>
+  {% endcall %}
+  {% call specimen("Group label", ".setting-label, .setting-label--spaced", stage="surface column") %}
+    <p class="setting-label">Theme</p><p class="setting-label setting-label--spaced">Default view</p>
+  {% endcall %}
+  {% call specimen("A row under a label", ".setting-row", note="18px above it", stage="surface column") %}
+    <p class="setting-label">Paging</p>
+    <label class="check setting-row"><input type="checkbox"><span>Load more as you scroll</span></label>
+  {% endcall %}
+  {% call specimen("Managed list", ".manage-list .manage-item .manage-meta .manage-title .manage-sub", note="Rows with an avatar, a name over a line of detail, and their actions", stage="surface column", wide=true) %}
+    <ul class="manage-list">
+      {% for name, sub, chip in (("Ada Lovelace", "ada@example.com · joined Dec 1, 2026 · 12 records", "admin"), ("Grace Hopper", "grace@example.com · joined Dec 9, 2026 · 3 records", "")) %}
+      <li class="manage-item">
+        <span class="avatar">{{ name[0] }}</span>
+        <div class="manage-meta">
+          <span class="manage-title">{{ name }}{% if chip %} <span class="chip">{{ chip }}</span>{% endif %}</span>
+          <span class="manage-sub">{{ sub }}</span>
+        </div>
+        <button class="iconbtn iconbtn--sm" type="button" aria-label="Reset password">{{ icon("key") }}</button>
+        <button class="iconbtn iconbtn--sm iconbtn--danger" type="button" aria-label="Delete user">{{ icon("delete") }}</button>
+      </li>
+      {% endfor %}
+    </ul>
+  {% endcall %}
+  {% call specimen("About", ".about .about-name .about-updates .about-row .about-links", stage="surface column", wide=true) %}
+    <div class="about">
+      {% with extra = 'mark--xl' %}{% include "partials/mark.html" %}{% endwith %}
+      <p class="about-name">{{ app_name }}</p>
+      <p class="hint">Version {{ app_version }}</p>
+      <div class="about-updates">
+        <div class="about-row"><button class="btn" type="button">Check for updates</button><p>{{ app_name }} is up to date.</p></div>
+      </div>
+      <div class="about-row about-links">
+        <a class="btn" href="#gal-settings">What's new</a><a class="btn" href="#gal-settings">Source code</a>
+      </div>
+    </div>
+  {% endcall %}
+</div>

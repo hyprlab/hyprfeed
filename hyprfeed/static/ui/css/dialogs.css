@@ -1,0 +1,97 @@
+/* What opens over the page: modals (the settings window among them), the
+   slideout down the right edge, and toasts. Everything else is shown in the
+   content pane. */
+
+@layer kit {
+
+/* ————— Modals ————— */
+.modal, .slideout { border: 0; padding: 0; background: var(--surface); color: var(--ink); }
+.modal {
+  width: min(430px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  border-radius: 18px; box-shadow: var(--shadow-2);
+  border: 1px solid var(--line);
+}
+.modal--wide { width: min(620px, calc(100vw - 32px)); }
+.modal::backdrop, .slideout::backdrop { background: var(--scrim); backdrop-filter: blur(3px); }
+/* Every dialog is modal, and each leaves viewport around it: the backdrop
+   around a modal, or beside the slideout. A wheel over that space
+   would scroll the page behind, so freeze the page while any dialog is up.
+   overflow: hidden keeps the root's scroll offset, so the list is right where
+   it was when the dialog closes. */
+html:has(dialog[open]) { overflow: hidden; }
+/* backwards, not both: a transform left in place would make the dialog the
+   containing block of the fixed menus and toast inside it. */
+.modal[open] { animation: modal-in .22s cubic-bezier(.2, .9, .3, 1.2) backwards; }
+.modal[open]::backdrop { animation: scrim-in .22s ease backwards; }
+@keyframes modal-in { from { transform: translateY(14px) scale(.97); opacity: 0; } }
+@keyframes scrim-in { from { opacity: 0; } }
+@keyframes scrim-out { to { opacity: 0; } }
+
+/* A dialog reopened after a reload reappears in place: no entrance. */
+dialog.is-restoring, dialog.is-restoring::backdrop { animation: none !important; }
+
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px 0;
+}
+.modal-head h3 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 750; letter-spacing: -0.02em; }
+/* A tall modal scrolls its body; the head and a .modal-foot stay put. */
+.modal:not(#settings-modal)[open] { display: flex; flex-direction: column; }
+.modal-head, .modal-foot { flex: none; }
+.modal-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 20px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.modal-foot { display: flex; align-items: center; gap: 10px; padding: 0 20px 18px; }
+.modal-foot .spacer { flex: 1; }
+
+/* ————— Slideout ————— */
+/* The record form: a panel the full height of the right edge, over the topbar,
+   so the list it adds to stays in view beside it. It comes in from the right and leaves
+   the same way: .is-closing is set in JS, which delays dialog.close() by the
+   same 300ms. */
+.slideout {
+  position: fixed; inset: 0 0 0 auto; margin: 0;
+  width: max(40vw, min(420px, 100vw)); max-width: 100vw;
+  height: auto; max-height: none;
+  display: none; flex-direction: column;
+  border-left: 1px solid var(--line); box-shadow: var(--shadow-2);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.slideout[open] { display: flex; animation: slideout-in .3s cubic-bezier(.16, .8, .3, 1) both; }
+.slideout.is-closing { animation: slideout-out .3s cubic-bezier(.5, 0, .75, .2) both; }
+.slideout[open]::backdrop { animation: scrim-in .3s ease both; }
+.slideout.is-closing::backdrop { animation: scrim-out .3s ease both; }
+@keyframes slideout-in { from { transform: translateX(100%); } }
+@keyframes slideout-out { to { transform: translateX(100%); } }
+.slideout .modal-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* Its head lines up with the topbar's rule beside it. */
+.slideout .modal-head { min-height: var(--topbar-h); padding: 0 14px 0 20px; border-bottom: 1px solid var(--line); }
+@media (max-width: 560px) { .slideout { width: 100vw; border-left: 0; } }
+
+/* ————— Toast ————— */
+/* Toasts sit just under the topbar, beside the controls that raised them. */
+.toast {
+  position: fixed; left: 50%; top: calc(var(--topbar-h) + 12px); transform: translateX(-50%);
+  z-index: 100;
+  background: var(--ink); color: var(--bg);
+  font-size: 13.5px; font-weight: 600;
+  width: max-content; max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 18px; border-radius: 99px; box-shadow: var(--shadow-2);
+  animation: toast-in .25s ease both;
+}
+@keyframes toast-in { from { transform: translate(-50%, -10px); opacity: 0; } }
+.toast.is-leaving { animation: toast-out .25s ease forwards; }
+@keyframes toast-out { to { transform: translate(-50%, -16px); opacity: 0; } }
+.toast--error { background: var(--danger); color: #fff; }
+/* Dark: a raised charcoal pill with light text, where the light theme's is
+   dark on light. Undo is in the accent here only: the light theme's slate
+   would vanish on its dark pill, so there it takes the pill's text color. */
+html[data-theme="dark"] .toast { background: #353535; color: var(--ink); box-shadow: var(--shadow-2), 0 0 0 1px var(--line-strong); }
+html[data-theme="dark"] .toast--error { background: #4E2320; color: #FFE1DD; box-shadow: var(--shadow-2), 0 0 0 1px #6E302B; }
+.toast-action {
+  margin-left: 12px; color: inherit; font-weight: 750; font-size: 13px;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+html[data-theme="dark"] .toast-action { color: var(--accent); }
+
+}

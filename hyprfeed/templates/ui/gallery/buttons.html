@@ -1,0 +1,78 @@
+{#- Buttons: the text buttons in every variant and state, the icon buttons,
+    links. The busy ones on the right work: press them. -#}
+{% from "ui/gallery.html" import specimen %}
+{% from "ui/buttons.html" import close_button %}
+<p class="gal-intro">Bordered on the surface by default. <code>--primary</code>, filled with
+  the accent, is the view's one main action. Hover, press and focus them to see those
+  states; the busy examples show their spinner when pressed.</p>
+
+<h3 class="gal-sub">Text buttons</h3>
+<div class="gal-grid">
+  {% call specimen("Button", ".btn") %}<button class="btn" type="button">Turn off</button>{% endcall %}
+  {% call specimen("Primary button", ".btn.btn--primary") %}<button class="btn btn--primary" type="button">Save</button>{% endcall %}
+  {% call specimen("Quiet button", ".btn.btn--quiet") %}<button class="btn btn--quiet" type="button">Cancel</button>{% endcall %}
+  {% call specimen("Danger button", ".btn.btn--danger") %}<button class="btn btn--danger" type="button">Delete</button>{% endcall %}
+  {% call specimen("Small button", ".btn.btn--xs") %}
+    <button class="btn btn--xs" type="button">Small</button>
+    <button class="btn btn--xs btn--primary" type="button">Small primary</button>
+  {% endcall %}
+  {% call specimen("Button with an icon", ".btn svg") %}
+    <button class="btn" type="button">{{ icon("plus") }}New record</button>
+    <button class="btn btn--primary" type="button">{{ icon("tick") }}Done</button>
+  {% endcall %}
+  {% call specimen("Full-width button", ".btn.btn--block", stage="column") %}
+    <button class="btn btn--primary btn--block" type="button">Sign in</button>
+  {% endcall %}
+  {% call specimen("Link as a button", "a.btn") %}<a class="btn" href="#gal-buttons">Source code</a>{% endcall %}
+  {% call specimen("Disabled", ".btn:disabled", note="A primary turns grey rather than fading") %}
+    <button class="btn" type="button" disabled>Turn off</button>
+    <button class="btn btn--primary" type="button" disabled>Save</button>
+    <button class="btn btn--quiet" type="button" disabled>Cancel</button>
+  {% endcall %}
+  {% call specimen("Busy", ".btn[aria-busy] .btn-busy", note="setBusy() from api.js: fades less, keeps the primary's color") %}
+    <button class="btn" type="button" disabled aria-busy="true"><span class="btn-label" hidden>Check</span><span class="btn-busy">Checking…</span></button>
+    <button class="btn btn--primary" type="button" disabled aria-busy="true"><span class="btn-label" hidden>Save</span><span class="btn-busy">Saving…</span></button>
+  {% endcall %}
+  {% call specimen("Busy, live", ".btn-label .btn-busy", note="Press: busy for two seconds") %}
+    <button class="btn" type="button" data-gallery-busy><span class="btn-label">Check for updates</span><span class="btn-busy" hidden>Checking…</span></button>
+    <button class="btn btn--primary" type="button" data-gallery-busy><span class="btn-label">Save</span><span class="btn-busy" hidden>Saving…</span></button>
+  {% endcall %}
+</div>
+
+<h3 class="gal-sub">Icon buttons</h3>
+<div class="gal-grid">
+  {% call specimen("Icon button", ".iconbtn", note="Needs aria-label: it has no text") %}
+    <button class="iconbtn" type="button" aria-label="Settings">{{ icon("settings") }}</button>
+    <button class="iconbtn" type="button" aria-label="Edit">{{ icon("edit") }}</button>
+    <button class="iconbtn" type="button" aria-label="Copy link">{{ icon("link") }}</button>
+  {% endcall %}
+  {% call specimen("Small icon button", ".iconbtn.iconbtn--sm") %}
+    <button class="iconbtn iconbtn--sm" type="button" aria-label="Reset password">{{ icon("key") }}</button>
+    <button class="iconbtn iconbtn--sm" type="button" aria-label="New record">{{ icon("plus") }}</button>
+  {% endcall %}
+  {% call specimen("Danger icon button", ".iconbtn.iconbtn--danger", note="Red only under the pointer") %}
+    <button class="iconbtn iconbtn--danger" type="button" aria-label="Delete">{{ icon("delete") }}</button>
+    <button class="iconbtn iconbtn--sm iconbtn--danger" type="button" aria-label="Delete user">{{ icon("delete") }}</button>
+  {% endcall %}
+  {% call specimen("Switched on", ".iconbtn[aria-pressed=true]") %}
+    <button class="iconbtn" type="button" aria-pressed="true" aria-label="Pinned">{{ icon("pin") }}</button>
+    <button class="iconbtn" type="button" aria-pressed="false" aria-label="Not pinned">{{ icon("pin") }}</button>
+  {% endcall %}
+  {% call specimen("Its menu open", ".iconbtn[aria-expanded=true]") %}
+    <button class="iconbtn" type="button" aria-expanded="true" aria-label="More">{{ icon("menu") }}</button>
+  {% endcall %}
+  {% call specimen("Disabled", ".iconbtn:disabled") %}
+    <button class="iconbtn" type="button" disabled aria-label="Previous">{{ icon("chevron-up") }}</button>
+  {% endcall %}
+  {% call specimen("Busy", ".iconbtn.is-busy", note="The icon spins") %}
+    <button class="iconbtn is-busy" type="button" aria-label="Refreshing">{{ icon("refresh") }}</button>
+  {% endcall %}
+  {% call specimen("Close button", "close_button()", note="From ui/buttons.html: closes the dialog it is in") %}
+    {{ close_button(title="Close") }}
+  {% endcall %}
+  {% call specimen("Theme switch", "[data-theme-toggle] .icon-sun .icon-moon", note="Shows the sun in dark, the moon in light. Saves to the account") %}
+    <button class="iconbtn" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+      {{ icon("sun", "icon-sun") }}{{ icon("moon", "icon-moon") }}
+    </button>
+  {% endcall %}
+</div>

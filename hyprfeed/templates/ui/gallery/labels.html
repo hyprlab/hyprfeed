@@ -1,0 +1,25 @@
+{#- Chips, counts and the other small labels. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">Small labels beside a name or a row. The accent fill is for what is new
+  or chosen; everything else is grey.</p>
+
+<div class="gal-grid">
+  {% call specimen("Chip", ".chip") %}<span class="chip">admin</span><span class="chip">On</span>{% endcall %}
+  {% call specimen("Muted chip", ".chip.chip--muted") %}<span class="chip chip--muted">you</span><span class="chip chip--muted">Off</span>{% endcall %}
+  {% call specimen("Chip beside a name", ".manage-title .chip") %}
+    <span class="manage-title">Ada Lovelace <span class="chip">admin</span> <span class="chip chip--muted">you</span></span>
+  {% endcall %}
+  {% call specimen("Count", ".count", note="A plain number beside a row") %}<span class="count">12</span><span class="count">999+</span>{% endcall %}
+  {% call specimen("New count", ".count.count--accent", note="What is new: the accent") %}<span class="count count--accent">3</span><span class="count count--accent">48</span>{% endcall %}
+  {% call specimen("Alert count", ".count.count--alert", note="Something needs attention") %}<span class="count count--alert">2</span>{% endcall %}
+  {% call specimen("Title chip", ".context-title .title-chip", note="What the list is narrowed to, beside its title") %}
+    <p class="context-title">All records<span class="title-chip">Oldest first</span></p>
+  {% endcall %}
+  {% call specimen("Avatar", ".avatar", note="The initial on a grey plate; round in a settings list") %}
+    <span class="avatar">A</span>
+    <ul class="manage-list"><li class="manage-item" style="border: 0; padding: 0"><span class="avatar">B</span></li></ul>
+  {% endcall %}
+  {% call specimen("Key", ".searchpill kbd, .dockbtn-tip kbd", note="A shortcut beside what it does; Ctrl reads as ⌘ on Apple devices") %}
+    <span class="searchpill">{{ icon("search") }}<kbd data-mod-kbd>Ctrl K</kbd></span>
+  {% endcall %}
+</div>

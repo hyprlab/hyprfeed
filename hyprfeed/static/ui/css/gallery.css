@@ -1,0 +1,111 @@
+/* The UI kit gallery (templates/ui/gallery.html): its column, its sections
+   and their specimens, the palette and contrast tables. Linked by the
+   gallery page alone, after every other stylesheet. */
+
+@layer kit {
+
+.gal { max-width: 1160px; margin: 0 auto; padding: clamp(18px, 3vw, 34px) clamp(16px, 3.5vw, 36px) 90px; }
+.gal-lede, .gal-intro { max-width: 76ch; font-size: 14px; color: var(--muted); }
+.gal-intro { margin-bottom: 18px; }
+.gal code { font-family: var(--mono); font-size: 12px; }
+.gal-intro code { white-space: nowrap; }
+.gal-section { padding-top: 48px; scroll-margin-top: var(--topbar-h); }
+.gal-group { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.gal-title { margin: 2px 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+.gal-sub { margin: 28px 0 10px; font-size: 15px; font-weight: 750; letter-spacing: -0.015em; }
+.gal-sub + .gal-intro { margin-top: -4px; }
+
+/* ————— Specimens ————— */
+.gal-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.gal-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.gal-spec {
+  display: flex; flex-direction: column; min-width: 0; margin: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.gal-spec--wide { grid-column: 1 / -1; }
+/* The surface under the example: the page's by default. The panel lends
+   the sidebar's gutter, so a chosen row's accent bar shows. */
+.gal-stage {
+  flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  min-height: 92px; padding: 20px; background: var(--bg);
+  /* Not clipped, so a live menu can drop out of its card. */
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+.gal-stage:last-child { border-radius: calc(var(--radius) - 1px); }
+.gal-stage--panel { --gutter: 14px; background: var(--panel); }
+.gal-stage--surface { background: var(--surface); }
+.gal-stage--column { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.gal-stage--tip { align-items: flex-start; padding-bottom: 64px; }
+.gal-stage--tip .dock > .dockbtn:first-child .dockbtn-tip, .gal-stage--tip .dock > .dockbtn:first-child::after { opacity: 1; }
+/* A popover held open, set in the flow under (or over) its button. */
+.gal-pop { display: grid; justify-items: center; gap: 8px; }
+.gal-pop > .popover { position: relative; }
+.gal-pop--row { grid-auto-flow: column; align-items: center; }
+/* Room for a menu held open under its button. */
+.gal-stage--drop { align-items: flex-start; justify-content: center; padding-bottom: 236px; }
+.gal-cap {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px;
+  padding: 9px 12px 10px; border-top: 1px solid var(--line); font-size: 12.5px;
+}
+.gal-name { font-weight: 650; }
+.gal-cap .gal-cls { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.gal-note, .gal-metrics { flex-basis: 100%; font-size: 12px; color: var(--faint); }
+.gal-metrics { font-family: var(--mono); font-size: 11px; }
+.gal-metrics:empty { display: none; }
+.gal-fill { width: 100%; }
+
+/* ————— Colors ————— */
+.gal-table { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.gal-table > * { padding: 9px 12px; border-top: 1px solid var(--line); min-width: 0; }
+.gal-th { border-top: 0; background: var(--panel); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.gal-th--group { grid-column: 1 / -1; padding-top: 14px; background: var(--surface); color: var(--muted); }
+.gal-tok-name { font-size: 13px; font-weight: 650; }
+.gal-tok-role { display: block; font-size: 12.5px; color: var(--muted); }
+.gal-cell { display: flex; align-items: center; gap: 10px; background: var(--bg); color: var(--muted); }
+.gal-sw { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line-strong); }
+.gal-val { font-family: var(--mono); font-size: 11px; overflow-wrap: anywhere; }
+.gal-themes { display: grid; gap: 14px; }
+.gal-contrast { width: 100%; border-collapse: collapse; font-size: 12px; }
+.gal-wide { width: 100%; overflow-x: auto; }
+.gal-contrast th { white-space: nowrap; padding: 6px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--muted); text-align: left; }
+.gal-contrast td { padding: 8px 6px; border: 1px solid transparent; font-weight: 650; white-space: nowrap; }
+.gal-contrast td span { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 500; opacity: .85; }
+.gal-contrast td.is-low { outline: 2px dashed var(--danger); outline-offset: -3px; }
+.gal-caption { margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+
+/* ————— Foundations ————— */
+.gal-weights { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 22px; letter-spacing: -0.02em; }
+.gal-weights span { display: flex; flex-direction: column; }
+.gal-weights small { font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--faint); }
+.gal-box { width: 84px; height: 60px; background: var(--surface); border: 1px solid var(--line); }
+.gal-scroll { width: 100%; height: 90px; overflow-y: auto; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 13px; }
+.gal-track { position: relative; width: 100%; height: 26px; border-radius: 99px; background: var(--field); }
+.gal-ball { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); }
+.gal-track.is-moved .gal-ball { left: calc(100% - 23px); }
+.gal-icons { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); width: 100%; }
+.gal-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px 8px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.gal-icon svg { color: var(--ink); }
+.gal-sizes { display: flex; align-items: flex-end; gap: 16px; }
+.gal-sizes svg { width: var(--s); height: var(--s); }
+.gal-list { margin: 0; padding-left: 1.2em; font-size: 14px; }
+.gal-list li { margin-bottom: 5px; }
+.gal-list li.is-active { font-weight: 700; }
+.gal-list li.is-active::marker { color: var(--accent); }
+.gal-media { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+/* Phones: each theme's swatch over its value, so the value has the cell's width. */
+@media (max-width: 560px) {
+  .gal-table { grid-template-columns: minmax(0, 1fr) 96px 96px; }
+  .gal-cell { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
+}
+
+/* Outside the layer, to win over the app's rules too: the specimens of
+   fixed, sticky and floating parts are set in the flow of their card. */
+.gal-stage > :is(.topbar, .toast, .ptr) {
+  position: relative; inset: auto; z-index: auto; margin: 0; transform: none; animation: none;
+}
+.gal-stage > .topbar { width: 100%; }
+.gal-window { display: flex; width: 100%; height: 360px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-2); }
+.gal-stage .record-view { padding: 0; animation: none; }

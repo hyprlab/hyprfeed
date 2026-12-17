@@ -1,0 +1,98 @@
+{#- Fields: inputs of every kind and state, checks, switches, the segmented
+    control and the theme picker. The names here are the gallery's own, so
+    nothing on this page saves a setting. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">A label over every field, in sentence case; a placeholder is never the
+  label. One-line fields are 38px tall with 14px text (16px on touch screens, or iOS zooms
+  in). Outside a <code>.field</code>, a field takes <code>class="input"</code>, or
+  <code>select</code> on a select.</p>
+
+<div class="gal-grid">
+  {% call specimen("Text field", ".field .field-label input", stage="column") %}
+    <label class="field"><span class="field-label">Name</span><input placeholder="Your name"></label>
+  {% endcall %}
+  {% call specimen("Filled in", ".field input", stage="column") %}
+    <label class="field"><span class="field-label">Email address</span><input type="email" value="ada@example.com"></label>
+  {% endcall %}
+  {% call specimen("Password", ".field input[type=password]", stage="column") %}
+    <label class="field"><span class="field-label">Password</span><input type="password" value="password1"></label>
+  {% endcall %}
+  {% call specimen("Number", ".field input[type=number]", stage="column") %}
+    <label class="field"><span class="field-label">Records per page</span><input type="number" value="40" min="10" step="10"></label>
+  {% endcall %}
+  {% call specimen("Date", ".field input[type=date]", stage="column") %}
+    <label class="field"><span class="field-label">Due</span><input type="date" value="2026-12-17"></label>
+  {% endcall %}
+  {% call specimen("Select", ".field select", note="The kit's own chevron", stage="column") %}
+    <label class="field"><span class="field-label">Sort</span>
+      <select><option>Newest first</option><option>Oldest first</option><option>Title, A to Z</option></select></label>
+  {% endcall %}
+  {% call specimen("Text area", ".field textarea", note="Grows with a handle; 120px at least", stage="column") %}
+    <label class="field"><span class="field-label">Notes</span><textarea placeholder="Anything worth keeping with it."></textarea></label>
+  {% endcall %}
+  {% call specimen("With a hint", ".field + .hint", stage="column") %}
+    <label class="field"><span class="field-label">Background work every (minutes)</span><input type="number" value="15"></label>
+    <p class="hint">0 minutes pauses the background worker.</p>
+  {% endcall %}
+  {% call specimen("Refused", "[aria-invalid=true] + .form-error", stage="column") %}
+    <label class="field"><span class="field-label">New password</span><input type="password" value="short" aria-invalid="true"></label>
+    <p class="form-error">The password is at least 8 characters.</p>
+  {% endcall %}
+  {% call specimen("Disabled", ".field input:disabled", stage="column") %}
+    <label class="field"><span class="field-label">Username</span><input value="ada@example.com" disabled></label>
+  {% endcall %}
+  {% call specimen("Narrow field", ".field.field--narrow", note="320px at most", stage="column") %}
+    <label class="field field--narrow"><span class="field-label">Name</span><input value="Ada"></label>
+  {% endcall %}
+  {% call specimen("Field on its own", "input.input, select.select, textarea.input", stage="column") %}
+    <input class="input" aria-label="Search" placeholder="input.input">
+    <select class="select" aria-label="View"><option>select.select</option></select>
+    <textarea class="input" aria-label="Notes" placeholder="textarea.input" style="min-height: 60px"></textarea>
+  {% endcall %}
+  {% call specimen("Form", ".stack", note="Fields stacked 14px apart, the button under them", stage="column") %}
+    <form class="stack">
+      <label class="field"><span class="field-label">Current password</span><input type="password"></label>
+      <label class="field"><span class="field-label">New password</span><input type="password"></label>
+      <button class="btn btn--primary" type="submit">Update password</button>
+    </form>
+  {% endcall %}
+</div>
+
+<h3 class="gal-sub">Choices</h3>
+<div class="gal-grid">
+  {% call specimen("Checkbox", ".check", stage="column") %}
+    <label class="check"><input type="checkbox" checked><span>Allow new account registration</span></label>
+    <label class="check"><input type="checkbox"><span>Admin</span></label>
+    <label class="check"><input type="checkbox" disabled><span>Disabled</span></label>
+  {% endcall %}
+  {% call specimen("Radio buttons", ".check input[type=radio]", stage="column") %}
+    {% for label in ("Every day", "Every week") %}
+    <label class="check"><input type="radio" name="gal-radio" {{ 'checked' if loop.first }}><span>{{ label }}</span></label>
+    {% endfor %}
+  {% endcall %}
+  {% call specimen("Switch", ".switch", note="On or off at once: for a setting that takes effect as it is switched", stage="column") %}
+    <label class="switch"><input type="checkbox" checked><span>Load more as you scroll</span></label>
+    <label class="switch"><input type="checkbox"><span>Off</span></label>
+    <label class="switch"><input type="checkbox" checked disabled><span>Disabled</span></label>
+  {% endcall %}
+  {% call specimen("Segmented control", ".seg", note="Radios; the chosen one raised on --raised") %}
+    <div class="seg">
+      {% for v in ("Cards", "List", "Compact") %}
+      <label><input type="radio" name="gal-seg" {{ 'checked' if loop.first }}><span>{{ v }}</span></label>
+      {% endfor %}
+    </div>
+  {% endcall %}
+  {% call specimen("Theme picker", ".theme-picker .theme-opt .theme-chip", note="Chips over radios, a dot for each theme", wide=true) %}
+    <div class="theme-picker">
+      {% for t in ("system", "light", "dark") %}
+      <label class="theme-opt">
+        <input type="radio" name="gal-theme" {{ 'checked' if loop.first }}>
+        <span class="theme-chip theme-chip--{{ t }}"><span class="theme-chip-dot"></span>{{ t|capitalize }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  {% endcall %}
+  {% call specimen("Hidden label", ".visually-hidden", note="Read by screen readers, not shown: the search field's label") %}
+    <label class="field gal-fill"><span class="visually-hidden">Search records</span><input placeholder="Search records"></label>
+  {% endcall %}
+</div>

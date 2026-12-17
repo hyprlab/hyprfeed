@@ -1,0 +1,69 @@
+{#- Type: the faces, the weights, and every text style the kit sets, with
+    its size, line height, weight and tracking read from the page. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">Inter Variable everywhere, embedded in <code>ui/fonts/</code>. Body text is
+  15px at 1.55. Headings are heavy (750 to 850) and tracked in (-0.02em to -0.035em). The labels
+  over lists and groups are 11px capitals, tracked out. Long-form text is <code>.prose</code>
+  (under Records).</p>
+
+<div class="gal-grid gal-grid--wide">
+  {% call specimen("Text face", "--font") %}
+    <p style="font-family: var(--font)">Inter <code data-gallery-token="--font"></code></p>
+  {% endcall %}
+  {% call specimen("Code face", "--mono") %}
+    <p style="font-family: var(--mono); font-size: 14px">docker compose up -d <code data-gallery-token="--mono"></code></p>
+  {% endcall %}
+  {% call specimen("Weights", "font-weight 100 to 900", wide=true) %}
+    <div class="gal-weights">
+      {% for w in (300, 400, 500, 550, 600, 650, 700, 750, 800, 850, 900) %}
+      <span style="font-weight: {{ w }}">Aa<small>{{ w }}</small></span>
+      {% endfor %}
+      <span style="font-style: italic">Aa<small>italic</small></span>
+    </div>
+  {% endcall %}
+</div>
+
+<h3 class="gal-sub">Headings</h3>
+<div class="gal-grid">
+  {% call specimen("Wordmark", ".wordmark", measure=true) %}<span class="wordmark">{{ app_name }}</span>{% endcall %}
+  {% call specimen("Wordmark on sign-in", ".auth-mark .wordmark", measure=".wordmark") %}
+    <div class="auth-mark"><span class="wordmark">{{ app_name }}</span></div>
+  {% endcall %}
+  {% call specimen("Topbar title", ".context-title", measure=true) %}<p class="context-title">All records</p>{% endcall %}
+  {% call specimen("Dialog title", ".modal-head h3", measure="h3") %}
+    <div class="modal-head gal-fill"><h3>Delete this user?</h3></div>
+  {% endcall %}
+  {% call specimen("Settings title", ".settings-nav-title", measure=true) %}<p class="settings-nav-title">Settings</p>{% endcall %}
+  {% call specimen("Settings section title", ".settings-head-title", measure=true) %}<p class="settings-head-title">Appearance</p>{% endcall %}
+  {% call specimen("Setup step title", ".wiz-title", measure=true) %}<p class="wiz-title">Create the admin account</p>{% endcall %}
+  {% call specimen("About name", ".about-name", measure=true) %}<p class="about-name">{{ app_name }}</p>{% endcall %}
+  {% call specimen("Error code", ".error-code", measure=true) %}<p class="error-code">404</p>{% endcall %}
+</div>
+
+<h3 class="gal-sub">Text</h3>
+<div class="gal-grid">
+  {% call specimen("Body", "body", measure=true) %}
+    <p>A record holds a title and notes. Pin it to keep it at the top of every list.</p>
+  {% endcall %}
+  {% call specimen("Tagline", ".auth-tag", measure=true) %}<p class="auth-tag">{{ app_tagline }}</p>{% endcall %}
+  {% call specimen("Setup text", ".wiz-text", measure=true) %}<p class="wiz-text">This account manages the instance.</p>{% endcall %}
+  {% call specimen("Hint", ".hint, .hint code", measure=true) %}
+    <p class="hint">On the server, run <code>flask create-user</code>.</p>
+  {% endcall %}
+  {% call specimen("Form error", ".form-error", measure=true) %}<p class="form-error">The password is at least 8 characters.</p>{% endcall %}
+  {% call specimen("Link", ".link", measure=true) %}<p><a class="link" href="#gal-type">Cloudflare dashboard</a></p>{% endcall %}
+  {% call specimen("Selected text", "::selection", note="Select the text to see it.") %}
+    <p>Select this line: the accent with its ink.</p>
+  {% endcall %}
+</div>
+
+<h3 class="gal-sub">Labels</h3>
+<div class="gal-grid">
+  {% call specimen("Field label", ".field-label", measure=true) %}<span class="field-label">Email address</span>{% endcall %}
+  {% call specimen("Settings group label", ".setting-label", measure=true) %}<p class="setting-label">Default view</p>{% endcall %}
+  {% call specimen("List label", ".sidebar-label, .settings-nav-label", measure=true) %}<p class="settings-nav-label">Preferences</p>{% endcall %}
+  {% call specimen("Menu heading", ".menupop-head", measure=true) %}<p class="menupop-head">Sort open</p>{% endcall %}
+  {% call specimen("Settings rail version", ".settings-nav-version", measure=true) %}
+    <p class="settings-nav-version">{{ app_name }} {{ app_version }}</p>
+  {% endcall %}
+</div>

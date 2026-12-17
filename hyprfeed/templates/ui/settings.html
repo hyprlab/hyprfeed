@@ -1,0 +1,71 @@
+{#- The settings window: a rail of sections styled like the sidebar, About
+    pinned at its foot, and the chosen section on the right under its own
+    title. On a phone, the list first and a section slides in with Back.
+    The kit is synced from Hyprapp (hyprlab/hyprapp); change it there, never
+    in an app.
+
+    Import it with context, so a section's template sees what the page does:
+      {% from "ui/settings.html" import settings_window with context %}
+      {{ settings_window(sections, "partials/settings/") }}
+
+    sections: (id, label, group, icon) in rail order; a group's label is shown
+    above its first section. The pane for a section is <pane_dir><id>.html.
+    about: the section pinned at the rail's foot, or none. Needs from the app:
+    icon(), app_name, app_version. -#}
+{% from "ui/buttons.html" import close_button %}
+
+{% macro settings_navitem(id, label, icon_name, active=false) %}
+  <button type="button" class="settings-navitem {{ 'is-active' if active }}" role="tab"
+          id="settings-tab-{{ id }}" data-section="{{ id }}" aria-controls="settings-{{ id }}"
+          aria-selected="{{ 'true' if active else 'false' }}" tabindex="{{ '0' if active else '-1' }}">
+    {{ icon(icon_name) }}
+    <span>{{ label }}</span>
+    {{ icon("chevron-right", "settings-navitem-chev") }}
+  </button>
+{% endmacro %}
+
+{% macro settings_window(sections, pane_dir, about=("about", "About", None, "about")) %}
+<dialog class="modal" id="settings-modal" aria-labelledby="settings-title">
+  <div class="settings">
+    <aside class="settings-nav">
+      <div class="settings-nav-head">
+        <h3 class="settings-nav-title" id="settings-title">Settings</h3>
+        {{ close_button("iconbtn settings-nav-close") }}
+      </div>
+      <div class="settings-nav-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="settings-title">
+        <div class="settings-nav-list">
+          {% set ns = namespace(group=None) %}
+          {% for id, label, group, icon_name in sections %}
+            {% if group and group != ns.group %}<p class="settings-nav-label">{{ group }}</p>{% endif %}
+            {% set ns.group = group %}
+            {{ settings_navitem(id, label, icon_name, loop.first) }}
+          {% endfor %}
+        </div>
+        {% if about %}
+        {# Pinned like the main sidebar's foot: About is always one click away. #}
+        <div class="settings-nav-foot">
+          {{ settings_navitem(about[0], about[1], about[3]) }}
+          <p class="settings-nav-version" role="presentation">{{ app_name }} {{ app_version }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="settings-main">
+      <header class="settings-head">
+        <button class="iconbtn settings-back" aria-label="All settings" title="All settings">
+          {{ icon("back") }}
+        </button>
+        <h4 class="settings-head-title" id="settings-section-title">{{ sections[0][1] }}</h4>
+        {{ close_button(title="Close (Esc)") }}
+      </header>
+
+    {% for id, label, group, icon_name in sections + ([about] if about else []) %}
+    <section class="settings-pane{{ ' is-active' if loop.first }}" data-pane="{{ id }}" id="settings-{{ id }}" role="tabpanel" aria-labelledby="settings-tab-{{ id }}" tabindex="0">
+      {% include pane_dir ~ id ~ ".html" %}
+    </section>
+    {% endfor %}
+    </div>
+  </div>
+</dialog>
+{% endmacro %}

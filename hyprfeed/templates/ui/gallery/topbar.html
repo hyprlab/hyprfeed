@@ -1,0 +1,56 @@
+{#- The topbar and its controls, and the dropdown menu: closed and live,
+    and held open to look at. -#}
+{% from "ui/gallery.html" import specimen %}
+<p class="gal-intro">The sticky, blurred bar over the content pane carries the controls for
+  what the pane shows. A menu drops from its button, a pointer joining the two, and
+  closes on a click outside or Escape.</p>
+
+<div class="gal-grid">
+  {% call specimen("Topbar", ".topbar .context-title .topbar-actions", note="The menu button (.topbar-menu) shows under 900px", wide=true) %}
+    <header class="topbar">
+      <button class="iconbtn topbar-menu" type="button" aria-label="Open menu">{{ icon("menu") }}</button>
+      <p class="context-title">Open<span class="title-chip">Oldest first</span></p>
+      <div class="topbar-actions">
+        <span class="searchpill">{{ icon("search") }}<kbd data-mod-kbd>Ctrl K</kbd></span>
+        <button class="iconbtn" type="button" aria-label="New record">{{ icon("plus") }}</button>
+        <button class="menubtn" type="button">{{ icon("sort") }}<span class="menubtn-label">Newest first</span>{{ icon("chevron-down", "chev") }}</button>
+        <div class="viewswitch" role="group" aria-label="View">
+          <a class="viewswitch-btn is-active" href="#gal-topbar" title="Cards">{{ icon("cards") }}</a>
+          <a class="viewswitch-btn" href="#gal-topbar" title="List">{{ icon("list") }}</a>
+        </div>
+      </div>
+    </header>
+  {% endcall %}
+  {% call specimen("Search pill", ".searchpill kbd", note="Opens search; its key hides under 700px") %}
+    <button class="searchpill" type="button" aria-label="Search">{{ icon("search") }}<kbd data-mod-kbd>Ctrl K</kbd></button>
+  {% endcall %}
+  {% call specimen("View switch", ".viewswitch .viewswitch-btn.is-active", note="Hidden under 560px, where the view is in settings") %}
+    <div class="viewswitch" role="group" aria-label="View">
+      <a class="viewswitch-btn is-active" href="#gal-topbar" title="Cards">{{ icon("cards") }}</a>
+      <a class="viewswitch-btn" href="#gal-topbar" title="List">{{ icon("list") }}</a>
+    </div>
+  {% endcall %}
+  {% call specimen("Menu", ".menu .menubtn .menubtn-label .chev", note="Live: press it. Under 700px only its icon shows") %}
+    <div class="menu">
+      <button class="menubtn" aria-haspopup="true" aria-expanded="false">{{ icon("sort") }}<span class="menubtn-label">Newest first</span>{{ icon("chevron-down", "chev") }}</button>
+      <div class="menupop" role="menu" hidden>
+        <p class="menupop-head">Sort open</p>
+        <a class="menuopt is-active" role="menuitem" href="#gal-topbar"><span>Newest first</span>{{ icon("tick", "tick") }}</a>
+        <a class="menuopt" role="menuitem" href="#gal-topbar"><span>Oldest first</span>{{ icon("tick", "tick") }}</a>
+      </div>
+    </div>
+  {% endcall %}
+  {% call specimen("Menu, held open", ".menu.is-open .menupop .menupop-head .menuopt .menusep .menuopt--danger", note="The accent border, the chevron turned, the pointer at the button's center. .is-active shows the tick; a divider before the destructive item", stage="drop") %}
+    <div class="menu is-open">
+      <span class="menubtn">{{ icon("sort") }}<span class="menubtn-label">Newest first</span>{{ icon("chevron-down", "chev") }}</span>
+      <div class="menupop" role="menu">
+        <p class="menupop-head">Record</p>
+        <a class="menuopt is-active" role="menuitem" href="#gal-topbar"><span>Newest first</span>{{ icon("tick", "tick") }}</a>
+        <a class="menuopt" role="menuitem" href="#gal-topbar">{{ icon("edit") }}<span>Edit</span></a>
+        <a class="menuopt" role="menuitem" href="#gal-topbar">{{ icon("link") }}<span>Copy link</span></a>
+        <div class="menusep" role="separator"></div>
+        <a class="menuopt menuopt--danger" role="menuitem" href="#gal-topbar">{{ icon("delete") }}<span>Delete</span></a>
+      </div>
+    </div>
+  {% endcall %}
+</div>

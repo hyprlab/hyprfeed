@@ -6,6 +6,15 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- Hyprfeed takes its look from the Hyprlab UI kit, shared with the other
+  Hyprlab apps: a charcoal dark theme in place of near-black, true neutral
+  greys, a slate accent in the light theme and a lighter yellow in the dark,
+  field labels in sentence case, 38px fields with 14px text, a neutral fill
+  under the chosen row, the account in a card at the foot of the sidebar and
+  a sign-in page without a card around it. The bolt and the green unread dots
+  are unchanged
+
 ## [1.13.3] — 2026-12-14
 
 ### Security

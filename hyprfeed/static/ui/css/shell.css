@@ -1,0 +1,177 @@
+/* The shell: the two columns, the topbar, menus, and how they fold up on
+   smaller screens. The sidebar itself is in sidebar.css. */
+
+@layer kit {
+
+/* ————— Shell layout ————— */
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100dvh; }
+
+
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); backdrop-filter: blur(2px); }
+
+/* ————— Topbar ————— */
+.content { min-width: 0; }
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 12px;
+  min-height: var(--topbar-h);
+  padding: 12px clamp(16px, 3.5vw, 36px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-menu { display: none; }
+.context-title {
+  font-size: 17px; font-weight: 750; letter-spacing: -0.02em;
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.title-chip {
+  display: inline-block; margin-left: 9px; padding: 2px 9px;
+  border-radius: 99px; background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .03em;
+  color: var(--muted); vertical-align: 2px;
+}
+.topbar-actions { display: flex; align-items: center; gap: 6px; }
+
+.viewswitch {
+  display: flex; gap: 2px; padding: 3px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.viewswitch-btn {
+  display: grid; place-items: center; width: 32px; height: 28px;
+  border-radius: 7px; color: var(--faint); transition: background .15s, color .15s;
+}
+.viewswitch-btn svg { width: 17px; height: 17px; stroke-width: 1.6; }
+@media (hover: hover) { .viewswitch-btn:hover { color: var(--ink); } }
+.viewswitch-btn.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
+
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+/* ————— Dropdown menu ————— */
+.menu { position: relative; }
+.menubtn {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 34px; padding: 0 9px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--panel); color: var(--muted);
+  font-size: 13px; font-weight: 600;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.menubtn svg { width: 16px; height: 16px; }
+.menubtn .chev { width: 13px; height: 13px; transition: transform .15s; }
+@media (hover: hover) { .menubtn:hover { color: var(--ink); border-color: var(--line-strong); background: var(--tint); } }
+.menu.is-open .menubtn { color: var(--ink); border-color: var(--accent); background: var(--tint); }
+.menu.is-open .menubtn .chev { transform: rotate(180deg); }
+.menupop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+  min-width: 210px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-2);
+  animation: pop-in .16s var(--ease-out) backwards;
+}
+/* A menu drops from its button. */
+@keyframes pop-in { from { transform: translateY(-4px); opacity: 0; } }
+/* The pointer: a triangle joining a popover to the control that opened it,
+   at the control's center. A square turned on its corner with its lower
+   half clipped away, laid over the popover's top border; a popover sits
+   8px below its control, so the tip comes within a pixel of it. The
+   menu's is drawn on .menu, which is as wide as its button; the dock
+   tooltip's on its button (sidebar.css, "Tool dock"), since a tooltip at
+   the dock's ends is aligned to the edge rather than centered; a
+   popover's on itself, where popover.js puts it ("Popover", below). */
+.menu.is-open::after, .dockbtn::after, .popover::after {
+  content: ""; position: absolute; top: calc(100% + 4px); left: calc(50% - 5px);
+  width: 10px; height: 10px; box-sizing: border-box; pointer-events: none;
+  background: var(--surface); border: solid var(--line); border-width: 1px 0 0 1px;
+  clip-path: polygon(0 0, 100% 0, 0 100%); transform: rotate(45deg);
+}
+.menu.is-open::after { z-index: 41; animation: pointer-in .16s var(--ease-out) backwards; }
+@keyframes pointer-in { from { translate: 0 -4px; opacity: 0; } }
+
+/* ————— Popover ————— */
+/* A panel that opens from a button: a few lines, a small form, a choice.
+   The browser's own popover (popover.js): it opens in the top layer and
+   closes on Escape or a click outside. It sits 8px from its button, under
+   it by default, or above, left or right of it (data-side, and .is-above,
+   .is-left or .is-right for where it went): centered on it, kept 8px
+   inside the window, its pointer at the button's center (--pointer-x
+   from its left edge, or --pointer-y from its top). */
+.popover {
+  width: max-content; max-width: min(320px, 100vw - 16px);
+  padding: 14px 16px; overflow: visible;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-2);
+  font-size: 14px; line-height: 1.5;
+}
+.popover:popover-open { animation: pop-in .16s var(--ease-out) backwards; }
+.popover.is-above:popover-open { animation-name: pop-up; }
+.popover.is-left:popover-open { animation-name: pop-left; }
+.popover.is-right:popover-open { animation-name: pop-right; }
+@keyframes pop-up { from { transform: translateY(4px); opacity: 0; } }
+@keyframes pop-left { from { transform: translateX(4px); opacity: 0; } }
+@keyframes pop-right { from { transform: translateX(-4px); opacity: 0; } }
+/* The pointer turns to face the button: up, down, right or left. */
+.popover::after { top: -5px; left: calc(var(--pointer-x, 50%) - 5px); }
+.popover.is-above::after { top: auto; bottom: -5px; transform: rotate(225deg); }
+.popover:is(.is-left, .is-right)::after { top: calc(var(--pointer-y, 50%) - 5px); }
+.popover.is-right::after { left: -5px; transform: rotate(-45deg); }
+.popover.is-left::after { left: auto; right: -5px; transform: rotate(135deg); }
+.popover-title { font-weight: 700; margin-bottom: 4px; }
+.popover-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.menusep { height: 1px; margin: 6px 4px; background: var(--line); }
+.menupop-head {
+  padding: 6px 10px 8px; font-size: 11px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.menuopt {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 550; color: var(--muted);
+  transition: background .12s, color .12s;
+}
+.menuopt svg { width: 17px; height: 17px; flex: none; }
+.menuopt span { flex: 1; }
+.menuopt .tick { width: 15px; height: 15px; opacity: 0; color: var(--ink); }
+@media (hover: hover) { .menuopt:hover { background: var(--tint); color: var(--ink); } }
+.menuopt--danger, .menuopt--danger:hover { color: var(--danger); }
+@media (hover: hover) { .menuopt--danger:hover { background: var(--danger-wash); } }
+.menuopt.is-active { color: var(--ink); font-weight: 700; }
+.menuopt.is-active .tick { opacity: 1; }
+
+/* ————— Search pill ————— */
+.searchpill {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  color: var(--muted); background: var(--panel);
+  transition: border-color .15s, color .15s, background .15s;
+}
+.searchpill svg { width: 17px; height: 17px; }
+.searchpill kbd, .dockbtn-tip kbd {
+  font-family: inherit; font-size: 10.5px; font-weight: 650; letter-spacing: .04em;
+  color: var(--faint); border: 1px solid var(--line); border-radius: 5px;
+}
+.searchpill kbd, .dockbtn-tip kbd { padding: 1px 6px; background: var(--surface); white-space: nowrap; }
+@media (hover: hover) { .searchpill:hover { color: var(--ink); border-color: var(--line-strong); background: var(--tint); } }
+@media (max-width: 700px) {
+  .searchpill kbd { display: none; }
+  /* The menu stays reachable on phones; its label collapses to the icon. */
+  .menubtn-label, .menubtn .chev { display: none; }
+  .menubtn { padding: 0 8px; }
+}
+
+/* ————— The shell on smaller screens ————— */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .topbar-menu { display: inline-flex; }
+}
+@media (max-width: 560px) {
+  .context-title { font-size: 15.5px; }
+  .viewswitch { display: none; }  /* the view lives in settings on phones */
+}
+
+}

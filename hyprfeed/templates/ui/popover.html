@@ -1,0 +1,29 @@
+{#- A popover: a panel that opens from a button and points at it, for a few
+    lines, a small form or a choice. The browser's own popover, placed by
+    popover.js. Any button with popovertarget="<id>" opens it; one inside
+    with popovertargetaction="hide" closes it, as do Escape and a click
+    outside. title heads it and names it; without one, give label. side
+    is where it opens from the button: "below" (the default), "above",
+    "left" or "right"; without room there it goes to the other side.
+
+      <button class="btn" type="button" popovertarget="share">Share</button>
+      {% call popover("share", "Share this list") %}
+        <p class="hint">Anyone with the link can read it.</p>
+        <div class="popover-actions">
+          <button class="btn btn--primary" type="button" popovertarget="share" popovertargetaction="hide">Done</button>
+        </div>
+      {% endcall %}
+
+    Import it with {% from "ui/popover.html" import popover %}. The kit is
+    synced from Hyprapp (hyprlab/hyprapp); change it there, never in an
+    app. -#}
+{% macro popover(id, title=None, label=None, side=None) -%}
+<div class="popover" id="{{ id }}" popover role="dialog"
+  {%- if side %} data-side="{{ side }}"{% endif %}
+  {%- if title %} aria-labelledby="{{ id }}-title"{% elif label %} aria-label="{{ label }}"{% endif %}>
+  {%- if title %}
+  <p class="popover-title" id="{{ id }}-title">{{ title }}</p>
+  {%- endif %}
+  {{ caller() }}
+</div>
+{%- endmacro %}

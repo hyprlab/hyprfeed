@@ -993,7 +993,7 @@
       var total = allNav.querySelector(".count");
       if (!total && delta > 0) {
         total = document.createElement("span");
-        total.className = "count count--volt";
+        total.className = "count count--accent";
         total.id = "total-unread";
         total.textContent = "0";
         allNav.appendChild(total);

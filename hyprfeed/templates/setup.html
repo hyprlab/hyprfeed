@@ -55,7 +55,7 @@
       </div>
       <p class="form-error" id="wiz-error-1" hidden></p>
       <div class="wiz-nav">
-        <button class="btn btn--ghost" data-back>Back</button>
+        <button class="btn" data-back>Back</button>
         <button class="btn btn--primary" data-next>Continue</button>
       </div>
     </section>
@@ -82,7 +82,7 @@
       </div>
       <p class="form-error" id="wiz-error-2" hidden></p>
       <div class="wiz-nav">
-        <button class="btn btn--ghost" data-back>Back</button>
+        <button class="btn" data-back>Back</button>
         <button class="btn btn--primary" data-next>
           <span class="btn-label">Create my instance</span>
           <span class="btn-busy" hidden>Setting up…</span>
@@ -96,7 +96,7 @@
       <p class="wiz-text">Paste any website or feed address — or tap a
         suggestion. You can always add more later.</p>
       <form class="wiz-addrow" id="wiz-add-form">
-        <input id="wiz-url" type="text" placeholder="theverge.com" spellcheck="false" autocomplete="off">
+        <input class="input" id="wiz-url" type="text" placeholder="theverge.com" spellcheck="false" autocomplete="off">
         <button class="btn btn--primary" type="submit">
           <span class="btn-label">Follow</span>
           <span class="btn-busy" hidden>Adding…</span>
@@ -106,14 +106,14 @@
       <div class="wiz-scrape" id="wiz-scrape" hidden>
         <p class="hint">That site has no feed — but Hyprfeed can watch the page
           itself and turn new articles it finds into stories.</p>
-        <button class="btn btn--ghost btn--block" id="wiz-scrape-btn" type="button">
+        <button class="btn btn--block" id="wiz-scrape-btn" type="button">
           <span class="btn-label">Follow without a feed</span>
           <span class="btn-busy" hidden>Reading the page…</span>
         </button>
       </div>
       <div class="wiz-scrape" id="wiz-gn" hidden>
         <p class="hint" id="wiz-gn-text"></p>
-        <button class="btn btn--ghost btn--block" id="wiz-gn-btn" type="button">
+        <button class="btn btn--block" id="wiz-gn-btn" type="button">
           <span class="btn-label">Use the Google News feed</span>
           <span class="btn-busy" hidden>Adding…</span>
         </button>

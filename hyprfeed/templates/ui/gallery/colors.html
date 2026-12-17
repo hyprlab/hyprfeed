@@ -1,0 +1,100 @@
+{#- The palette: every color token in both themes, as the page has them
+    (gallery.js reads each theme's values), then how each text color reads
+    on each surface. -#}
+{% set groups = [
+  ("Brand", [
+    ("--accent", "The brand color: the mark, new markers, active states. Spent sparingly"),
+    ("--accent-ink", "Text and icons on the accent"),
+    ("--wash", "The accent at 10%: a focused field's halo, a search match"),
+    ("--accent-glow", "The accent at 35%: the glow around the mark and markers"),
+  ]),
+  ("Surfaces", [
+    ("--bg", "The page"),
+    ("--panel", "The sidebar, the settings rail, quiet containers"),
+    ("--surface", "Cards, dialogs, menus"),
+    ("--field", "Inputs"),
+  ]),
+  ("Text", [
+    ("--ink", "Primary text"),
+    ("--muted", "Secondary text"),
+    ("--faint", "Tertiary text: times, labels over lists, placeholders"),
+  ]),
+  ("Lines", [
+    ("--line", "Rules and borders"),
+    ("--line-strong", "Button and field borders; a border under the pointer"),
+  ]),
+  ("States", [
+    ("--selected", "The chosen row in the sidebar, settings and search"),
+    ("--hover", "A row under the pointer"),
+    ("--tint", "A control under the pointer, over any surface"),
+    ("--pressed", "A control held down; the segmented control's track"),
+    ("--raised", "The chosen side of a segmented control"),
+    ("--plate", "Behind the avatar"),
+  ]),
+  ("Danger", [
+    ("--danger", "Destructive actions and errors"),
+    ("--danger-wash", "Behind a destructive control under the pointer"),
+  ]),
+  ("Overlay", [
+    ("--scrim", "Behind dialogs and the sidebar drawer"),
+  ]),
+] %}
+{% set surfaces = ("--bg", "--panel", "--surface", "--field", "--selected", "--hover") %}
+{% macro cells(name) %}
+  {%- for theme in ("light", "dark") %}
+  <div class="gal-cell" data-gallery-theme-cell="{{ theme }}">
+    <span class="gal-sw" data-token="{{ name }}" style="background: var({{ name }})"></span>
+    <span class="gal-val" data-token-value="{{ name }}"></span>
+  </div>
+  {%- endfor %}
+{% endmacro %}
+<p class="gal-intro">Set on <code>:root</code> and per theme on <code>html[data-theme]</code> in
+  <code>ui/css/tokens.css</code>. Every app uses these colors, the accent included, and adds
+  only data colors the kit has none of; an app's identity is its mark. The values below are read
+  from the page.</p>
+
+<div class="gal-table" data-gallery-palette>
+  <span class="gal-th">Token</span><span class="gal-th">Light</span><span class="gal-th">Dark</span>
+  {% for group, tokens in groups %}
+  <span class="gal-th gal-th--group">{{ group }}</span>
+  {% for name, role in tokens %}
+  <div><code class="gal-tok-name">{{ name }}</code><span class="gal-tok-role">{{ role }}</span></div>
+  {{ cells(name) }}
+  {% endfor %}
+  {% endfor %}
+</div>
+
+<div data-gallery-extra hidden>
+  <h3 class="gal-sub">Other color tokens</h3>
+  <p class="gal-intro">Found in the stylesheets but not in the list above: an app's own, or one
+    the kit gained since. Give each a role in this section.</p>
+  <div class="gal-table" data-gallery-extra-rows>
+    <span class="gal-th">Token</span><span class="gal-th">Light</span><span class="gal-th">Dark</span>
+  </div>
+</div>
+
+<h3 class="gal-sub">Contrast</h3>
+<p class="gal-intro">Each text color on each surface, as a WCAG contrast ratio. Text needs
+  4.5:1; the accent, used for marks and large type, 3:1. A pair below that is outlined.</p>
+<div class="gal-themes">
+  {% for theme in ("light", "dark") %}
+  <div class="gal-spec">
+    <div class="gal-stage gal-stage--column" data-gallery-theme-cell="{{ theme }}">
+      <p class="gal-caption">{{ theme|capitalize }}</p>
+      <div class="gal-wide"><table class="gal-contrast">
+        <thead><tr><th></th>{% for bg in surfaces %}<th scope="col">{{ bg }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for fg, least in (("--ink", 4.5), ("--muted", 4.5), ("--faint", 4.5), ("--danger", 4.5), ("--accent", 3)) %}
+          <tr><th scope="row">{{ fg }}</th>
+            {% for bg in surfaces %}<td data-fg="{{ fg }}" data-bg="{{ bg }}" data-min="{{ least }}" style="color: var({{ fg }}); background: var({{ bg }})">Aa<span></span></td>{% endfor %}
+          </tr>
+          {% endfor %}
+          <tr><th scope="row">--accent-ink</th>
+            <td data-fg="--accent-ink" data-bg="--accent" data-min="4.5" style="color: var(--accent-ink); background: var(--accent)">Aa<span></span></td>
+            <td colspan="5" class="gal-media">on --accent</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
