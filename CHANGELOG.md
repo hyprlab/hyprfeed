@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.14.1] — 2026-12-18
+
 ### Fixed
 - A switch inside a form field is drawn like any other switch, without a
   text field's border, padding and focus ring.
