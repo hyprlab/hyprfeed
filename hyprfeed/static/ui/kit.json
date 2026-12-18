@@ -1,9 +1,9 @@
 {
   "source": "hyprlab/hyprapp",
   "version": "1.0.0",
-  "commit": "450dba097c63932a4098fb6967ffa9f7c9b3f81e",
+  "commit": "91d48edf48d21b63c85837e5941da4a635cf0ff0",
   "files": {
-    "static/ui/css/base.css": "46e6edba7f82a08059b136172dd7a60c57b04ec720eb48e85f5912cd946371f0",
+    "static/ui/css/base.css": "c1959e62d6d8981d5f0dfaa943d45b156ccb2e562a60707b22550bc90b88df4e",
     "static/ui/css/dialogs.css": "e7127fdbf3a5c0cf87bbb0a4a173e5607976891063920a68d9068fb5a58bd2f8",
     "static/ui/css/gallery.css": "3d782494144e865bbb35f39fc13742659476d29b70263d20438e8e0ce89c4716",
     "static/ui/css/pages.css": "02a70463a6718e78da9a06452b198506b604da9161f2443087e8c60477cff7ae",

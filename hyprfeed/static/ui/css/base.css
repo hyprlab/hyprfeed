@@ -122,10 +122,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 @media (pointer: coarse) { :is(.field input, .field textarea, .field select, .input, .select) { font-size: 16px; } }
 .check { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--muted); cursor: pointer; }
 .check input { accent-color: var(--accent); width: 15px; height: 15px; }
-/* On or off, at once: a setting that takes effect as it is switched. */
+/* On or off, at once: a setting that takes effect as it is switched. The
+   same in a .field, where it undoes the text field's border, padding, focus
+   ring and dimming. */
 .switch { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); cursor: pointer; }
 .switch input {
-  appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 999px;
+  appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0; padding: 0; border: 0; border-radius: 999px;
   background: var(--line-strong); cursor: pointer; transition: background-color .2s var(--ease-out);
 }
 .switch input::before {
@@ -134,9 +136,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .switch input:checked { background: var(--accent); }
 .switch input:checked::before { translate: 14px 0; }
+.switch input:focus { box-shadow: none; }
 .switch input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--wash); }
 .switch:has(input:disabled) { cursor: default; opacity: .5; }
-.switch input:disabled { cursor: default; }
+.switch input:disabled { cursor: default; opacity: 1; }
 .hint { font-size: 13px; color: var(--muted); }
 .hint code { font-family: var(--mono); font-size: .92em; background: var(--field); padding: 1px 5px; border-radius: 5px; color: var(--ink); }
 .link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 2px; }
