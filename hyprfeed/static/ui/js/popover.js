@@ -15,7 +15,7 @@
  * The kit is synced from Hyprapp (hyprlab/hyprapp); change it there, never
  * in an app. */
 const GAP = 8; // from the button, and from the window's edges
-const CORNER = 16; // the pointer keeps clear of the popover's corners
+const CORNER = 23; // the pointer's center from the popover's corners: past their curve
 const open = new Map(); // an open popover and its button
 let pressed = null; // the last button that opens a popover
 

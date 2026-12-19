@@ -66,7 +66,9 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .menu.is-open .menubtn { color: var(--ink); border-color: var(--accent); background: var(--tint); }
 .menu.is-open .menubtn .chev { transform: rotate(180deg); }
 .menupop {
-  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+  /* Level with its button, or past the end of a narrow one, so that the
+     pointer at the button's center clears the menu's rounded corner. */
+  position: absolute; top: calc(100% + 8px); right: min(0px, 50% - 23px); z-index: 40;
   min-width: 210px; padding: 6px;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow-2);
@@ -76,7 +78,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
 @keyframes pop-in { from { transform: translateY(-4px); opacity: 0; } }
 /* The pointer: a triangle joining a popover to the control that opened it,
    at the control's center. A square turned on its corner with its lower
-   half clipped away, laid over the popover's top border; a popover sits
+   half clipped away, all but 2px, or on a scaled screen a hairline of the
+   border shows through; laid over the popover's top border. A popover sits
    8px below its control, so the tip comes within a pixel of it. The
    menu's is drawn on .menu, which is as wide as its button; the dock
    tooltip's on its button (sidebar.css, "Tool dock"), since a tooltip at
@@ -86,7 +89,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
   content: ""; position: absolute; top: calc(100% + 4px); left: calc(50% - 5px);
   width: 10px; height: 10px; box-sizing: border-box; pointer-events: none;
   background: var(--surface); border: solid var(--line); border-width: 1px 0 0 1px;
-  clip-path: polygon(0 0, 100% 0, 0 100%); transform: rotate(45deg);
+  clip-path: polygon(0 0, 100% 0, 100% 2px, 2px 100%, 0 100%); transform: rotate(45deg);
 }
 .menu.is-open::after { z-index: 41; animation: pointer-in .16s var(--ease-out) backwards; }
 @keyframes pointer-in { from { translate: 0 -4px; opacity: 0; } }
