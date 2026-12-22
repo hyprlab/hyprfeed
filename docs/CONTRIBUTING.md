@@ -129,8 +129,8 @@ contributor; that can't be fixed after a tagged release without rewriting
 history.
 
 Add them to `data/CONTRIBUTORS` (their name and `@login`) and describe the
-work in [CREDITS.md](CREDITS.md). Close the pull request with a comment saying
-what was taken, what changed and what was left out.
+work in [CREDITS.md](CREDITS.md). How the pull request is closed is under
+[Issue replies](#issue-replies).
 
 In release notes an `@` is for people whose code, art or translation is in the
 release. Reporters and requesters are named without the `@`: an @ notifies
@@ -139,13 +139,28 @@ handle not in `data/CONTRIBUTORS`.
 
 ## Issue replies
 
-The maintainer answers issues in their own words: what changed, a screenshot,
-which build it will be in. An agent only announces that a build carrying the
-change is out, once its image is pushed, with exactly this line after
-`*Bot reply:*` in italics and a blank line:
+This covers comments on issues and on pull requests, the one that closes a
+pull request included. People and agents follow different rules.
 
-- A release: `X.Y.Z stable has been released with this feature.` (or `with
-  this fix.`), then close the issue.
+### People
+
+Write in your own words: what changed, a screenshot, which build it will be
+in. There is no set line, and `*Bot reply:*` is not for you: it only marks a
+comment an agent wrote.
+
+### Agents
+
+Every comment an agent posts, on an issue or a pull request, starts with
+`*Bot reply:*` in italics on its own line and a blank line, so it never reads
+as the maintainer's own words. An agent only announces that a build carrying
+the change is out, once that build is published, with exactly one of these
+lines:
+
+- An issue: `X.Y.Z stable has been released with this feature.` (or
+  `with this fix.`), then close the issue.
+- A pull request: `This PR has shipped in <version>`. Only a translation's
+  reply says more: the release it is in, what was changed and which strings
+  are still untranslated.
 
 ```
 *Bot reply:*
@@ -153,11 +168,7 @@ change is out, once its image is pushed, with exactly this line after
 1.4.0 stable has been released with this fix.
 ```
 
-Nothing else: no description of the change, no update command, no code
-block, no thanks, no em dash. An agent writes any other reply only when the
+Nothing else: no description of the change, no update command, no code block,
+no thanks, no em dash. An agent writes any other reply only when the
 maintainer asks for it, and then keeps it brief, with anything the user has to
 do as a numbered list.
-
-Every comment an agent posts, on an issue or a pull request, starts with
-`*Bot reply:*` in italics and a blank line, so it never reads as the
-maintainer's own words.
