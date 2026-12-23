@@ -5,6 +5,8 @@ steered to /setup. The wizard creates the admin account and the initial
 instance settings in one POST, signs the admin in, and then lets them add
 their first feeds through the normal /feeds/add API.
 """
+import threading
+
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 from flask_login import login_user
 
@@ -15,6 +17,8 @@ bp = Blueprint("setup", __name__)
 
 # Once we've seen a user, skip the DB check on every request (per process).
 _completed = {"done": False}
+# Held while the admin is created, so only one request can finish the setup.
+_creating = threading.Lock()
 
 
 def needs_setup() -> bool:
@@ -59,13 +63,19 @@ def submit():
     admin = User(username=username, is_admin=True,
                  name=(data.get("name") or "").strip()[:120] or None)
     admin.set_password(password)
-    db.session.add(admin)
-    db.session.commit()
 
-    set_setting("registration_open", "1" if data.get("registration_open", True) else "0")
-    set_setting("refresh_minutes", str(refresh))
-    set_setting("max_entries_per_feed", str(retention))
+    # The check at the top is stale by now: other requests ran while this one
+    # sent its body, which a client can delay for as long as it likes.
+    with _creating:
+        if not needs_setup():
+            return jsonify(error="This instance is already set up."), 409
+        db.session.add(admin)
+        db.session.commit()
+        _completed["done"] = True
 
-    _completed["done"] = True
+        set_setting("registration_open", "1" if data.get("registration_open", True) else "0")
+        set_setting("refresh_minutes", str(refresh))
+        set_setting("max_entries_per_feed", str(retention))
+
     login_user(admin, remember=True)
     return jsonify(ok=True)

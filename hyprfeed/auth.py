@@ -89,8 +89,8 @@ def register():
         elif User.query.filter(func.lower(User.username) == username).first():
             flash("An account with that email already exists.", "error")
         else:
-            # The first account on a fresh instance becomes the admin.
-            user = User(username=username, is_admin=User.query.count() == 0,
+            # Never an admin: the setup wizard makes the first account.
+            user = User(username=username, is_admin=False,
                         name=request.form.get("name", "").strip()[:120] or None)
             user.set_password(password)
             db.session.add(user)
