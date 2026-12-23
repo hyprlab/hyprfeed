@@ -1,3 +1,4 @@
+import hashlib
 import os
 import secrets
 from pathlib import Path
@@ -22,8 +23,17 @@ def _secret_key() -> str:
     return key
 
 
+def _cookie_name(kind: str, key: str) -> str:
+    """Named after the secret key, so each install has its own. Browsers share
+    cookies between the ports of one host: under Flask's default names, any
+    other app at the same address signed this one out when it set its own."""
+    return f"hyprfeed_{kind}_{hashlib.blake2b(key.encode(), digest_size=4).hexdigest()}"
+
+
 class Config:
     SECRET_KEY = _secret_key()
+    SESSION_COOKIE_NAME = _cookie_name("session", SECRET_KEY)
+    REMEMBER_COOKIE_NAME = _cookie_name("remember", SECRET_KEY)
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "DATABASE_URL", f"sqlite:///{DATA_DIR / 'hyprfeed.db'}"
     )

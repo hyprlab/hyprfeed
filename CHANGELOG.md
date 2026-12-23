@@ -6,6 +6,10 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Fixed
+- Hyprfeed and another app at the same address on a different port no longer
+  sign each other out. Everyone signs in once more after this update.
+
 ## [1.14.2] — 2026-12-23
 
 ### Security

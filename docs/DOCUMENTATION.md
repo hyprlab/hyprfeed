@@ -71,7 +71,7 @@ to apply.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `SECRET_KEY` | generated in `/data` | Signs sessions. Set one explicitly if you run replicas |
+| `SECRET_KEY` | generated in `/data` | Signs sessions. Set one explicitly if you run replicas. The sign-in cookies are named after it so that other apps at the same address don't sign this one out |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | empty (off) | Cloudflare Turnstile on sign-in and sign-up; see [Turnstile](#cloudflare-turnstile) |
 | `ALLOW_REGISTRATION` | `1` | Fresh-install default; the Settings → Admin toggle overrides it |
 | `REFRESH_MINUTES` | `15` | Fresh-install default; Settings → Admin overrides it (`0` pauses) |
