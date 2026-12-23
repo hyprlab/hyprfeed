@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.14.2] — 2026-12-23
+
 ### Security
 - The setup wizard creates only one admin account. Requests sent to a new
   instance while its owner was finishing the wizard could each create another
