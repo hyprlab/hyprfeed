@@ -6,6 +6,11 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+- When a site has no feed but can be followed another way, that option replaces
+  the Follow button and the error instead of adding a second button below them.
+  This applies to the Follow a site window and to Settings.
+
 ### Removed
 - The line of help text under the address field in the Follow a site window.
 

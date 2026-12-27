@@ -459,6 +459,7 @@
 .feedadd { display: flex; gap: 8px; margin-top: 10px; }
 .feedadd input { flex: 1; }
 .feedadd + .form-error { margin-top: 8px; }
+.scrape-offer { display: flex; flex-direction: column; gap: 12px; }
 .opml-row { display: flex; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .grip { display: grid; place-items: center; width: 18px; color: var(--faint); cursor: grab; flex: none; }
 .grip svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }

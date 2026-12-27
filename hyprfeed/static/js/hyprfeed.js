@@ -716,57 +716,6 @@
     });
   });
 
-  var feedsAddForm = document.getElementById("feeds-add-form");
-  if (feedsAddForm) {
-    var feedsScrape = document.getElementById("feeds-scrape");
-    var feedsScrapeBtn = document.getElementById("feeds-scrape-btn");
-    var feedsGn = document.getElementById("feeds-gn");
-    var feedsGnBtn = document.getElementById("feeds-gn-btn");
-    var feedsPendingUrl = null;
-    var feedsGnInfo = null;
-
-    function settingsAddFeed(payload, busyBtn) {
-      var errEl = document.getElementById("feeds-add-error");
-      errEl.hidden = true;
-      feedsScrape.hidden = true;
-      feedsGn.hidden = true;
-      if (!payload.url) return;
-      setBusy(busyBtn, true);
-      api("/feeds/add", payload)
-        .then(function (data) { location.href = data.redirect; })
-        .catch(function (err) {
-          errEl.textContent = err.message;
-          errEl.hidden = false;
-          if (err.canScrape && !payload.scrape) {
-            feedsPendingUrl = payload.url;
-            feedsScrape.hidden = false;
-          }
-          feedsGnInfo = err.googleNews;
-          if (feedsGnInfo) {
-            document.getElementById("feeds-gn-text").textContent = gnExplanation(feedsGnInfo);
-            feedsGn.hidden = false;
-          }
-          setBusy(busyBtn, false);
-        });
-    }
-
-    feedsAddForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      settingsAddFeed({ url: document.getElementById("feeds-add-url").value.trim() },
-                      feedsAddForm.querySelector("button"));
-    });
-    document.getElementById("feeds-add-url").addEventListener("input", function () {
-      feedsScrape.hidden = true;
-      feedsGn.hidden = true;
-    });
-    feedsScrapeBtn.addEventListener("click", function () {
-      if (feedsPendingUrl) settingsAddFeed({ url: feedsPendingUrl, scrape: true }, feedsScrapeBtn);
-    });
-    feedsGnBtn.addEventListener("click", function () {
-      if (feedsGnInfo) settingsAddFeed({ url: feedsGnInfo.url, custom_title: feedsGnInfo.title }, feedsGnBtn);
-    });
-  }
-
   /* ————— OPML import ————— */
   var opmlBtn = document.getElementById("opml-import-btn");
   var opmlFile = document.getElementById("opml-file");
@@ -799,48 +748,72 @@
       + " stories — headlines link to the original articles.";
   }
 
-  var addForm = document.getElementById("add-form");
-  if (addForm) {
-    var scrapeOffer = document.getElementById("scrape-offer");
-    var scrapeBtn = document.getElementById("scrape-btn");
-    var gnOffer = document.getElementById("gn-offer");
-    var gnBtn = document.getElementById("gn-btn");
-    var gnInfo = null;
+  // The Follow a site dialog ("add") and the form in Settings ("feeds-add")
+  // work alike. When no feed is found but there is another way to follow the
+  // site, that offer takes the place of the error and of the Follow button,
+  // which could only repeat the failed search. Editing the address resets it.
+  function setupAddForm(prefix) {
+    var form = document.getElementById(prefix + "-form");
+    if (!form) return;
+    function part(name) { return document.getElementById(prefix + "-" + name); }
+    var input = part("url");
+    var errEl = part("error");
+    var followBtn = form.querySelector('button[type="submit"]');
+    var offers = { scrape: part("scrape"), gn: part("gn") };
+    var offered = null;   // { payload, btn } while an offer is showing
+    var busy = false;
 
-    function submitAdd(payload, btn) {
-      var errEl = document.getElementById("add-error");
+    function showOffer(name, payload) {
+      offered = name ? { payload: payload, btn: part(name + "-btn") } : null;
+      offers.scrape.hidden = name !== "scrape";
+      offers.gn.hidden = name !== "gn";
+      followBtn.hidden = !!name;
+    }
+
+    function submit(payload, btn) {
+      if (busy || !payload.url) return;
+      busy = true;
       errEl.hidden = true;
       setBusy(btn, true);
       api("/feeds/add", payload)
         .then(function (data) { location.href = data.redirect; })
         .catch(function (err) {
-          errEl.textContent = err.message;
-          errEl.hidden = false;
-          scrapeOffer.hidden = !(err.canScrape && !payload.scrape);
-          gnInfo = err.googleNews;
-          gnOffer.hidden = !gnInfo;
-          if (gnInfo) document.getElementById("gn-text").textContent = gnExplanation(gnInfo);
+          busy = false;
           setBusy(btn, false);
+          // The address was edited meanwhile: an offer would be for the old one.
+          var current = payload.url === input.value.trim();
+          if (err.canScrape && current) {
+            showOffer("scrape", { url: payload.url, scrape: true });
+          } else if (err.googleNews && current) {
+            part("gn-text").textContent = gnExplanation(err.googleNews);
+            showOffer("gn", { url: err.googleNews.url, custom_title: err.googleNews.title });
+          } else {
+            showOffer(null);
+            errEl.textContent = err.message;
+            errEl.hidden = false;
+          }
+          // The pressed button is gone, so keyboard focus moves to its successor.
+          if (document.activeElement !== input) (offered ? offered.btn : followBtn).focus();
         });
     }
 
-    addForm.addEventListener("submit", function (e) {
+    function submitOffer() { submit(offered.payload, offered.btn); }
+
+    form.addEventListener("submit", function (e) {   // Enter in the field, too
       e.preventDefault();
-      scrapeOffer.hidden = true;
-      gnOffer.hidden = true;
-      submitAdd({ url: document.getElementById("add-url").value }, addForm.querySelector('button[type="submit"]'));
+      if (offered) submitOffer();
+      else submit({ url: input.value.trim() }, followBtn);
     });
-    scrapeBtn.addEventListener("click", function () {
-      submitAdd({ url: document.getElementById("add-url").value, scrape: true }, scrapeBtn);
-    });
-    gnBtn.addEventListener("click", function () {
-      if (gnInfo) submitAdd({ url: gnInfo.url, custom_title: gnInfo.title }, gnBtn);
-    });
-    document.getElementById("add-url").addEventListener("input", function () {
-      scrapeOffer.hidden = true;
-      gnOffer.hidden = true;
+    part("scrape-btn").addEventListener("click", submitOffer);
+    part("gn-btn").addEventListener("click", submitOffer);
+    input.addEventListener("input", function () {
+      if (busy) return;
+      errEl.hidden = true;
+      showOffer(null);
     });
   }
+  setupAddForm("add");
+  setupAddForm("feeds-add");
 
   /* ————— Filter menu ————— */
   var filterMenu = document.getElementById("filter-menu");
