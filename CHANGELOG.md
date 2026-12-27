@@ -6,6 +6,9 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Removed
+- The line of help text under the address field in the Follow a site window.
+
 ## [1.14.3] — 2026-12-23
 
 ### Fixed
