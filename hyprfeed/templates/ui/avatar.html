@@ -4,7 +4,7 @@
 
       {% from "ui/avatar.html" import avatar, avatar_picker %}
       {{ avatar(user, mine=user.id == current_user.id) }}
-      {{ avatar_picker(current_user, url_for("avatars.save"), url_for("avatars.remove")) }}
+      {{ avatar_picker(current_user, save_url, remove_url) }}
 
     Needs from the app: user.display_name, and user.avatar_url for the
     picture. An app without pictures has no avatar_url and shows initials.

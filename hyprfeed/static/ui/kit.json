@@ -1,7 +1,7 @@
 {
   "source": "hyprlab/hyprapp",
-  "version": "1.1.0",
-  "commit": "911f5c5b8a5342889aae20a380cf4e60ecd50e95",
+  "version": "1.1.1",
+  "commit": "c8413df7d63c1a9c12a82fb21d07e49ea68d2ed7",
   "files": {
     "static/ui/css/base.css": "c1959e62d6d8981d5f0dfaa943d45b156ccb2e562a60707b22550bc90b88df4e",
     "static/ui/css/dialogs.css": "e7127fdbf3a5c0cf87bbb0a4a173e5607976891063920a68d9068fb5a58bd2f8",
@@ -28,7 +28,7 @@
     "static/ui/js/sidebar.js": "91e9fd5e82985ba2aebd43ec952bea02d1c7ee40fe9d9fe889e973d28fbe4083",
     "static/ui/js/theme.js": "298069538e1f72e3ea08c995d80507926539d4c2d894ba6121660e97053a7f99",
     "static/ui/js/toast.js": "9159a781205bfdd56d76e66759432acb5f4a4f9c501addb3b03b93adf7925479",
-    "templates/ui/avatar.html": "0174c136e39b57c5aebfcca692c031abbb566b89214ef31849ad3b191f5d8df9",
+    "templates/ui/avatar.html": "2cfb5ab5e766a23d6499a521453a4945b324fce513a07247eb6dd10227b1db03",
     "templates/ui/buttons.html": "72775540489a1877a184c975480385de53b64da9e7cf364a555ca8e2dba93923",
     "templates/ui/dock.html": "c2236f05b9be7eceb1fa73aba0c656652561efeb24543bdab011efa61dcd90a8",
     "templates/ui/gallery.html": "8898a2675c32bbe2935f436cbc5ae644b5be538c3a33ccd32239ddec9a20dee2",
