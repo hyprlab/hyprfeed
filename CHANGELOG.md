@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.15.0] — 2026-12-27
+
 ### Added
 - Profile pictures: choose one in Settings > Account and it replaces your
   initial in the sidebar and in the admin's user list.
