@@ -34,8 +34,9 @@ def create_app(config_class=Config) -> Flask:
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
-    from . import auth, main, setup, updates
+    from . import auth, avatars, main, setup, updates
     app.register_blueprint(auth.bp)
+    app.register_blueprint(avatars.bp)
     app.register_blueprint(main.bp)
     app.register_blueprint(setup.bp)
 
@@ -239,6 +240,12 @@ def _migrate(app: Flask) -> None:
         db.session.execute(text("ALTER TABLE users ADD COLUMN history_cleared_at DATETIME"))
         db.session.commit()
         app.logger.info("migrated: added users.history_cleared_at")
+
+    if "avatar" not in user_columns:
+        db.session.execute(text("ALTER TABLE users ADD COLUMN avatar BLOB"))
+        db.session.execute(text("ALTER TABLE users ADD COLUMN avatar_tag VARCHAR(12)"))
+        db.session.commit()
+        app.logger.info("migrated: added users.avatar")
 
 
 def _start_refresher(app: Flask) -> None:

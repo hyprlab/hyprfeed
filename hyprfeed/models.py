@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 
+from flask import url_for
 from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -27,6 +28,10 @@ class User(UserMixin, db.Model):
     # stay read, and reading one again brings it back.
     history_cleared_at = db.Column(db.DateTime)
     created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
+    # The profile picture (avatars.py), read only when it is served, and a tag
+    # of its content that versions its URL.
+    avatar = db.deferred(db.Column(db.LargeBinary))
+    avatar_tag = db.Column(db.String(12))
 
     subscriptions = db.relationship(
         "Subscription", backref="user", cascade="all, delete-orphan", lazy="dynamic"
@@ -35,6 +40,12 @@ class User(UserMixin, db.Model):
     @property
     def display_name(self) -> str:
         return self.name or self.username
+
+    @property
+    def avatar_url(self) -> str | None:
+        if not self.avatar_tag:
+            return None
+        return url_for("avatars.picture", user_id=self.id, v=self.avatar_tag)
 
     def set_password(self, password: str) -> None:
         self.password_hash = generate_password_hash(password)

@@ -76,6 +76,8 @@ and [DOCUMENTATION.md](DOCUMENTATION.md) covers installing and configuring it.
 
 - Several users, each with their own subscriptions, read state, saved stories
   and preferences: theme, default view and mark-read-on-open.
+- A profile picture, chosen in Settings → Account. It is cropped and scaled
+  down in the browser and kept in the database; only you and admins see it.
 - Sign-in is by email address, matched without regard to case, and each user
   can set a display name.
 - On a fresh install a setup wizard creates the admin account, sets

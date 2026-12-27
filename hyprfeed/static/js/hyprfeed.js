@@ -51,7 +51,8 @@
     if (el.parentNode !== host) host.appendChild(el);
     clearTimeout(toastTimer);
     clearTimeout(toastLeaveTimer);
-    el.classList.remove("is-leaving");
+    // The kit's toast (account.js) shares the element and marks errors red.
+    el.classList.remove("is-leaving", "toast--error");
     el.textContent = message;
     if (actionLabel) {
       var action = document.createElement("button");
@@ -318,23 +319,6 @@
         historyClear.disabled = false;
         toast(err.message);
       });
-    });
-  }
-
-  var acctName = document.getElementById("acct-name");
-  if (acctName) {
-    acctName.addEventListener("change", function () {
-      var value = acctName.value.trim();
-      api("/settings", { name: value }).then(function () {
-        toast("Name saved");
-        var nameEl = document.getElementById("user-name");
-        var emailEl = document.getElementById("user-email");
-        var avatar = document.getElementById("user-avatar");
-        var email = (emailEl && emailEl.textContent) || (nameEl && nameEl.textContent) || "";
-        if (nameEl) nameEl.textContent = value || email;
-        if (avatar) avatar.textContent = (value || email).charAt(0).toUpperCase();
-        if (emailEl) emailEl.hidden = !value;
-      }).catch(function (err) { toast(err.message); });
     });
   }
 

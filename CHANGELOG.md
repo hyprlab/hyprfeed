@@ -6,6 +6,10 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+### Added
+- Profile pictures: choose one in Settings > Account and it replaces your
+  initial in the sidebar and in the admin's user list.
+
 ### Changed
 - When a site has no feed but can be followed another way, that option replaces
   the Follow button and the error instead of adding a second button below them.

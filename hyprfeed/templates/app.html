@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "ui/avatar.html" import avatar, avatar_picker %}
 {% from "partials/brand.html" import bolt %}
 {% block title %}
   {%- if active_sub %}{{ active_sub.display_title }}{% if filter != 'all' %} · {{ filter|capitalize }}{% endif %} — Hyprfeed
@@ -105,7 +106,7 @@
     <div class="sidebar-foot">
       <button type="button" class="user" data-open="settings-modal" data-tab-target="account"
               title="Account settings">
-        <span class="avatar" id="user-avatar">{{ current_user.display_name[0]|upper }}</span>
+        {{ avatar(current_user, id="user-avatar") }}
         <span class="user-meta">
           <span class="user-name" id="user-name">{{ current_user.display_name }}</span>
           <span class="user-email" id="user-email" {% if not current_user.name %}hidden{% endif %}>{{ current_user.username }}</span>
@@ -450,6 +451,7 @@
 
     <section class="tabpane" id="settings-pane-account" data-pane="account" role="tabpanel" aria-labelledby="settings-tab-account">
       <p class="setting-label">Profile</p>
+      {{ avatar_picker(current_user, url_for("avatars.save"), url_for("avatars.remove")) }}
       <label class="field field--narrow">
         <span class="field-label">Name</span>
         <input id="acct-name" maxlength="120" placeholder="Your name"
@@ -507,7 +509,7 @@
       <ul class="manage-list">
         {% for u in admin_users %}
         <li class="manage-item" data-user="{{ u.id }}" data-username="{{ u.username }}">
-          <span class="avatar">{{ u.display_name[0]|upper }}</span>
+          {{ avatar(u, mine=u.id == current_user.id) }}
           <div class="manage-meta">
             <span class="manage-title">{{ u.display_name }}
               {% if u.is_admin %}<span class="chip">admin</span>{% endif %}
@@ -615,4 +617,5 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="{{ static_url('js/account.js') }}"></script>
 {% endblock %}
