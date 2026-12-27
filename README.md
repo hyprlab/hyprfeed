@@ -5,7 +5,7 @@
 <h1 align="center">Hyprfeed</h1>
 
 <p align="center">
-  A self-hosted RSS reader that can also follow sites without a feed.
+  A self-hosted RSS reader for the open web
 </p>
 
 <p align="center">
