@@ -95,25 +95,25 @@
       <h2 class="wiz-title">Follow your first sites</h2>
       <p class="wiz-text">Paste any website or feed address — or tap a
         suggestion. You can always add more later.</p>
-      <form class="wiz-addrow" id="wiz-add-form">
+      <form class="wiz-addrow" id="wiz-form">
         <input class="input" id="wiz-url" type="text" placeholder="theverge.com" spellcheck="false" autocomplete="off">
         <button class="btn btn--primary" type="submit">
           <span class="btn-label">Follow</span>
           <span class="btn-busy" hidden>Adding…</span>
         </button>
       </form>
-      <p class="form-error" id="wiz-error-3" hidden></p>
+      <p class="form-error" id="wiz-error" hidden></p>
       <div class="wiz-scrape" id="wiz-scrape" hidden>
-        <p class="hint">That site has no feed — but Hyprfeed can watch the page
-          itself and turn new articles it finds into stories.</p>
-        <button class="btn btn--block" id="wiz-scrape-btn" type="button">
+        <p class="hint">This site has no working feed. Hyprfeed can watch the
+          page for new articles instead.</p>
+        <button class="btn btn--primary btn--block" id="wiz-scrape-btn" type="button">
           <span class="btn-label">Follow without a feed</span>
           <span class="btn-busy" hidden>Reading the page…</span>
         </button>
       </div>
       <div class="wiz-scrape" id="wiz-gn" hidden>
         <p class="hint" id="wiz-gn-text"></p>
-        <button class="btn btn--block" id="wiz-gn-btn" type="button">
+        <button class="btn btn--primary btn--block" id="wiz-gn-btn" type="button">
           <span class="btn-label">Use the Google News feed</span>
           <span class="btn-busy" hidden>Adding…</span>
         </button>
@@ -143,7 +143,6 @@
   var steps = Array.prototype.slice.call(document.querySelectorAll(".wiz-step"));
   var dots = Array.prototype.slice.call(document.querySelectorAll(".wiz-dot"));
   var current = 0;
-  var accountCreated = false;
 
   function show(n) {
     current = n;
@@ -167,12 +166,7 @@
       body: JSON.stringify(body)
     }).then(function (resp) {
       return resp.json().then(function (data) {
-        if (!resp.ok) {
-          var e = new Error(data.error || "Something went wrong.");
-          e.canScrape = !!data.can_scrape;
-          e.googleNews = data.google_news || null;
-          throw e;
-        }
+        if (!resp.ok) throw new Error(data.error || "Something went wrong.");
         return data;
       });
     });
@@ -214,7 +208,6 @@
           refresh_minutes: parseInt(document.getElementById("wiz-refresh").value, 10),
           max_entries_per_feed: parseInt(document.getElementById("wiz-retention").value, 10)
         }).then(function () {
-          accountCreated = true;
           show(3);
         }).catch(function (e) {
           err(2, e.message);
@@ -223,71 +216,6 @@
     });
   });
 
-  var scrapeOffer = document.getElementById("wiz-scrape");
-  var scrapeBtn = document.getElementById("wiz-scrape-btn");
-  var gnOffer = document.getElementById("wiz-gn");
-  var gnBtn = document.getElementById("wiz-gn-btn");
-  var pendingScrapeUrl = null;
-  var gnInfo = null;
-
-  function addFeed(payload, busyBtn) {
-    if (!accountCreated || !payload.url) return Promise.reject(new Error("no url"));
-    err(3, null);
-    scrapeOffer.hidden = true;
-    gnOffer.hidden = true;
-    if (busyBtn) setBusy(busyBtn, true);
-    return api("/feeds/add", payload)
-      .then(function (data) {
-        var li = document.createElement("li");
-        li.textContent = data.title || payload.url;
-        li.className = "is-added";
-        document.getElementById("wiz-added").appendChild(li);
-        document.getElementById("wiz-url").value = "";
-        return data;
-      })
-      .catch(function (e) {
-        err(3, e.message);
-        if (e.canScrape && !payload.scrape) {
-          pendingScrapeUrl = payload.url;
-          scrapeOffer.hidden = false;
-        }
-        gnInfo = e.googleNews;
-        if (gnInfo) {
-          document.getElementById("wiz-gn-text").textContent =
-            gnInfo.domain + " blocks automated readers, so Hyprfeed can't fetch it directly. "
-            + "Google News publishes a public feed of " + gnInfo.domain
-            + " stories — headlines link to the original articles.";
-          gnOffer.hidden = false;
-        }
-        throw e;
-      })
-      .finally(function () { if (busyBtn) setBusy(busyBtn, false); });
-  }
-
-  document.getElementById("wiz-add-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    addFeed({ url: document.getElementById("wiz-url").value.trim() }, this.querySelector("button"))
-      .catch(function () {});
-  });
-  document.getElementById("wiz-url").addEventListener("input", function () {
-    scrapeOffer.hidden = true;
-    gnOffer.hidden = true;
-  });
-  scrapeBtn.addEventListener("click", function () {
-    if (!pendingScrapeUrl) return;
-    addFeed({ url: pendingScrapeUrl, scrape: true }, scrapeBtn).catch(function () {});
-  });
-  gnBtn.addEventListener("click", function () {
-    if (!gnInfo) return;
-    addFeed({ url: gnInfo.url, custom_title: gnInfo.title }, gnBtn).catch(function () {});
-  });
-  document.querySelectorAll(".wiz-chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      addFeed({ url: chip.getAttribute("data-url") }, chip)
-        .then(function () { chip.disabled = true; })   // keep disabled only on success
-        .catch(function () {});
-    });
-  });
   document.getElementById("wiz-finish").addEventListener("click", function () {
     location.href = "/";
   });

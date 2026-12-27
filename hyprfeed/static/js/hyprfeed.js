@@ -25,8 +25,9 @@
 
   function setBusy(btn, busy) {
     btn.disabled = busy;
-    btn.querySelector(".btn-label").hidden = busy;
-    btn.querySelector(".btn-busy").hidden = !busy;
+    var label = btn.querySelector(".btn-label"), busyEl = btn.querySelector(".btn-busy");
+    if (label) label.hidden = busy;
+    if (busyEl) busyEl.hidden = !busy;
   }
 
   var toastTimer, toastLeaveTimer;
@@ -748,13 +749,15 @@
       + " stories — headlines link to the original articles.";
   }
 
-  // The Follow a site dialog ("add") and the form in Settings ("feeds-add")
-  // work alike. When no feed is found but there is another way to follow the
-  // site, that offer takes the place of the error and of the Follow button,
-  // which could only repeat the failed search. Editing the address resets it.
-  function setupAddForm(prefix) {
+  // The Follow a site dialog ("add"), the form in Settings ("feeds-add") and
+  // the setup wizard's last step ("wiz") work alike. When no feed is found but
+  // there is another way to follow the site, that offer takes the place of the
+  // error and of the Follow button, which could only repeat the failed search.
+  // Editing the address resets it. A followed site opens, unless onAdded says
+  // what to do instead.
+  function setupAddForm(prefix, onAdded) {
     var form = document.getElementById(prefix + "-form");
-    if (!form) return;
+    if (!form) return null;
     function part(name) { return document.getElementById(prefix + "-" + name); }
     var input = part("url");
     var errEl = part("error");
@@ -772,16 +775,24 @@
 
     function submit(payload, btn) {
       if (busy || !payload.url) return;
+      var typed = input.value;
       busy = true;
       errEl.hidden = true;
       setBusy(btn, true);
       api("/feeds/add", payload)
-        .then(function (data) { location.href = data.redirect; })
+        .then(function (data) {
+          if (!onAdded) { location.href = data.redirect; return; }
+          busy = false;
+          setBusy(btn, false);
+          showOffer(null);
+          input.value = "";
+          onAdded(data, payload, btn);
+        })
         .catch(function (err) {
           busy = false;
           setBusy(btn, false);
           // The address was edited meanwhile: an offer would be for the old one.
-          var current = payload.url === input.value.trim();
+          var current = input.value === typed;
           if (err.canScrape && current) {
             showOffer("scrape", { url: payload.url, scrape: true });
           } else if (err.googleNews && current) {
@@ -811,9 +822,28 @@
       errEl.hidden = true;
       showOffer(null);
     });
+    return function (url, btn) {   // follow an address from outside the form
+      if (busy) return;
+      showOffer(null);
+      input.value = url;
+      submit({ url: url }, btn);
+    };
   }
   setupAddForm("add");
   setupAddForm("feeds-add");
+
+  // The setup wizard stays on its page and lists what was followed.
+  var wizFollow = setupAddForm("wiz", function (data, payload, btn) {
+    var li = document.createElement("li");
+    li.textContent = data.title || payload.url;
+    li.className = "is-added";
+    document.getElementById("wiz-added").appendChild(li);
+    if (btn.classList.contains("wiz-chip")) btn.disabled = true;
+    else document.getElementById("wiz-url").focus();
+  });
+  document.querySelectorAll(".wiz-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () { wizFollow(chip.getAttribute("data-url"), chip); });
+  });
 
   /* ————— Filter menu ————— */
   var filterMenu = document.getElementById("filter-menu");
