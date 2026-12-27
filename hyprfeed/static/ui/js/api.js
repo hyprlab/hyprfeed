@@ -10,6 +10,11 @@ export function api(url, body) {
   });
 }
 
+// A file's bytes as the body, typed as the file is.
+export function upload(url, blob) {
+  return request(url, { method: "POST", headers: { "Content-Type": blob.type, "X-CSRF": CSRF }, body: blob });
+}
+
 // X-CSRF on a GET too: it is what makes the server answer a signed-out call
 // with a JSON 401 rather than the sign-in page.
 export function get(url) {

@@ -52,6 +52,12 @@
     <p class="setting-label">Paging</p>
     <label class="check setting-row"><input type="checkbox"><span>Load more as you scroll</span></label>
   {% endcall %}
+  {% call specimen("Profile picture", ".avatar-picker .avatar--lg", note="Choose crops to a centered square; Remove shows only with a picture", stage="surface column") %}
+    <div class="avatar-picker">
+      <span class="avatar avatar--lg">A</span>
+      <button class="btn" type="button">Choose a picture</button><button class="btn btn--quiet" type="button">Remove</button>
+    </div>
+  {% endcall %}
   {% call specimen("Managed list", ".manage-list .manage-item .manage-meta .manage-title .manage-sub", note="Rows with an avatar, a name over a line of detail, and their actions", stage="surface column", wide=true) %}
     <ul class="manage-list">
       {% for name, sub, chip in (("Ada Lovelace", "ada@example.com · joined Dec 1, 2026 · 12 records", "admin"), ("Grace Hopper", "grace@example.com · joined Dec 9, 2026 · 3 records", "")) %}

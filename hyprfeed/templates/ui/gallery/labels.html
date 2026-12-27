@@ -1,5 +1,7 @@
 {#- Chips, counts and the other small labels. -#}
 {% from "ui/gallery.html" import specimen %}
+{% from "ui/avatar.html" import avatar %}
+{% set portrait = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2394A3B8' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23F8FAFC' d='M4 1.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3M1 8a3 3 0 0 1 6 0z'/%3E%3C/svg%3E" %}
 <p class="gal-intro">Small labels beside a name or a row. The accent fill is for what is new
   or chosen; everything else is grey.</p>
 
@@ -18,6 +20,10 @@
   {% call specimen("Avatar", ".avatar", note="The initial on a grey plate; round in a settings list") %}
     <span class="avatar">A</span>
     <ul class="manage-list"><li class="manage-item" style="border: 0; padding: 0"><span class="avatar">B</span></li></ul>
+  {% endcall %}
+  {% call specimen("Avatar with a picture", ".avatar img", note="The picture covers the initial, which shows if it can't be loaded") %}
+    {{ avatar({"display_name": "Ada", "avatar_url": portrait}) }}
+    <ul class="manage-list"><li class="manage-item" style="border: 0; padding: 0">{{ avatar({"display_name": "Bob", "avatar_url": portrait}) }}</li></ul>
   {% endcall %}
   {% call specimen("Key", ".searchpill kbd, .dockbtn-tip kbd", note="A shortcut beside what it does; Ctrl reads as ⌘ on Apple devices") %}
     <span class="searchpill">{{ icon("search") }}<kbd data-mod-kbd>Ctrl K</kbd></span>

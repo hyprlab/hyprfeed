@@ -82,6 +82,10 @@
 .setting-label--spaced { margin-top: 22px; }
 .setting-row { margin-top: 18px; }
 
+/* The profile picture and what changes it (ui/avatar.html). */
+.avatar-picker { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.avatar--lg { width: 64px; height: 64px; margin-right: 8px; border-radius: var(--radius); font-size: 26px; }
+
 .theme-picker { display: flex; gap: 10px; }
 .theme-opt input { position: absolute; opacity: 0; pointer-events: none; }
 .theme-chip {
