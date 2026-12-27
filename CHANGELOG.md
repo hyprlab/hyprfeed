@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.15.1] — 2026-12-27
+
 ### Removed
 - The light and dark theme button in the top bar. The one beside your name in
   the sidebar does the same.
