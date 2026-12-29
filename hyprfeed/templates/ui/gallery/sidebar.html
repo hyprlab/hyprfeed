@@ -61,7 +61,7 @@
     <p class="sidebar-label">Projects</p>
     <ul class="sidelist"><li class="sidelist-empty">The app's own collection goes here.</li></ul>
   {% endcall %}
-  {% call specimen("Account card", ".sidebar-foot .user .avatar .user-meta", note="The name opens Account settings", stage="panel column") %}
+  {% call specimen("Account card", ".sidebar-foot .user .avatar .user-meta", note="The name opens Account settings; sign out asks first", stage="panel column") %}
     <div class="sidebar-foot">
       <button type="button" class="user">
         <span class="avatar">A</span>
@@ -69,6 +69,18 @@
       </button>
       <button class="iconbtn" type="button" aria-label="Settings">{{ icon("settings") }}</button>
       <button class="iconbtn" type="button" aria-label="Sign out">{{ icon("sign-out") }}</button>
+    </div>
+  {% endcall %}
+  {% call specimen("Sign out, held open", "sign_out() .popover[data-anchor]", note="From ui/sidebar.html: 8px above the account card and as wide, pointing at the button. The one in this page's sidebar works", stage="panel") %}
+    <div class="gal-pop" style="width: 230px">
+      <div class="popover is-above gal-fill" data-anchor role="presentation" style="--pointer-x: calc(100% - 23px)">
+        <p class="popover-title">Sign out of {{ app_name }}?</p>
+        <div class="popover-actions"><span class="btn">Cancel</span><span class="btn btn--primary">Sign out</span></div>
+      </div>
+      <div class="sidebar-foot gal-fill" style="margin-top: 0">
+        <span class="user"><span class="avatar">A</span><span class="user-meta"><span class="user-name">Ada Lovelace</span></span></span>
+        <span class="iconbtn">{{ icon("sign-out") }}</span>
+      </div>
     </div>
   {% endcall %}
   {% call specimen("Drawer", ".sidebar.is-open .scrim .topbar-menu", note="Under 900px: the menu button in the topbar opens the sidebar over a scrim. Narrow the window to try it") %}

@@ -124,6 +124,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .popover.is-left::after { left: auto; right: -5px; transform: rotate(135deg); }
 .popover-title { font-weight: 700; margin-bottom: 4px; }
 .popover-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+/* As wide as the card it opens from, its buttons share that width. */
+.popover[data-anchor] .popover-actions > .btn { flex: 1; }
 .menusep { height: 1px; margin: 6px 4px; background: var(--line); }
 .menupop-head {
   padding: 6px 10px 8px; font-size: 11px; font-weight: 700;

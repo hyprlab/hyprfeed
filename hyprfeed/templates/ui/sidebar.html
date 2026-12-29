@@ -11,11 +11,16 @@
       </aside>
       <div class="scrim" data-close-sidebar hidden></div>
 
+    An app with an account card of its own calls sign_out(url) in its
+    .sidebar-foot for the same button and question, and imports
+    ui/js/popover.js if it doesn't import kit.js.
+
     Needs from the app: icon(), csrf_token(), app_name, current_user with
     display_name, name, username and (for pictures) avatar_url, and partials/mark.html. The kit is
     synced from Hyprapp (hyprlab/hyprapp); change it there, never in an
     app. -#}
 {% from "ui/avatar.html" import avatar %}
+{% from "ui/popover.html" import popover %}
 
 {% macro sidebar_head(home_url) %}
     <div class="sidebar-head">
@@ -62,13 +67,22 @@
       <button class="iconbtn" data-open="settings-modal" aria-label="Settings" title="Settings">
         {{ icon("settings") }}
       </button>
-      <form method="post" action="{{ logout_url }}" class="inline-form">
-        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-        <button class="iconbtn" aria-label="Sign out" title="Sign out">
-          {{ icon("sign-out") }}
-        </button>
-      </form>
+      {{ sign_out(logout_url) }}
     </div>
+{% endmacro %}
+
+{# The account card's sign-out button. It asks first, just above the card. #}
+{% macro sign_out(logout_url) %}
+      <button class="iconbtn" type="button" popovertarget="sign-out-ask" aria-label="Sign out" title="Sign out">
+        {{ icon("sign-out") }}
+      </button>
+      {% call popover("sign-out-ask", "Sign out of " ~ app_name ~ "?", side="above", anchor=".sidebar-foot") %}
+        <form method="post" action="{{ logout_url }}" class="popover-actions">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="btn" type="button" popovertarget="sign-out-ask" popovertargetaction="hide">Cancel</button>
+          <button class="btn btn--primary" autofocus>Sign out</button>
+        </form>
+      {% endcall %}
 {% endmacro %}
 
 {# The button that opens the sidebar as a drawer, under 900px. First in the topbar. #}

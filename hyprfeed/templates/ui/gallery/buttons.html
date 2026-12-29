@@ -70,6 +70,10 @@
   {% call specimen("Close button", "close_button()", note="From ui/buttons.html: closes the dialog it is in") %}
     {{ close_button(title="Close") }}
   {% endcall %}
+  {% call specimen("A form in a row", ".inline-form", note="A button that posts, laid out as if the form weren't there") %}
+    <button class="btn" type="button">Settings</button>
+    <form class="inline-form"><button class="btn" type="button">Refresh</button></form>
+  {% endcall %}
   {% call specimen("Theme switch", "[data-theme-toggle] .icon-sun .icon-moon", note="Shows the sun in dark, the moon in light. Saves to the account") %}
     <button class="iconbtn" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
       {{ icon("sun", "icon-sun") }}{{ icon("moon", "icon-moon") }}
