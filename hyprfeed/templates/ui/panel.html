@@ -14,9 +14,14 @@
     button closes it. data-autofocus marks the field that takes the focus, in
     place of the title. Needs from the app: icon(). The kit is synced from
     Hyprapp (hyprlab/hyprapp); change it there, never in an app. -#}
+{# The edge that is dragged, for a panel an app writes out itself. #}
+{% macro panel_grip() -%}
+<div class="sidepanel-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the panel"></div>
+{%- endmacro %}
+
 {% macro side_panel(id, title) -%}
 <aside class="sidepanel" id="{{ id }}" aria-labelledby="{{ id }}-title" inert>
-  <div class="sidepanel-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the panel"></div>
+  {{ panel_grip() }}
   <header class="sidepanel-head">
     <h2 class="sidepanel-title" id="{{ id }}-title" tabindex="-1">{{ title }}</h2>
     <button class="iconbtn" type="button" data-close-panel aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>

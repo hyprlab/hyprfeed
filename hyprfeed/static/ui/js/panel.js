@@ -6,7 +6,8 @@
  * where unsaved changes are kept or let go. One is open at a time.
  *
  * Its left edge is dragged, or moved with the arrow keys, to make it wider; a
- * double click puts it back. The width is kept in this browser. */
+ * double click puts it back. The width is kept in this browser, one for every
+ * panel but one that names its own (setPanelWidth()). */
 import { setSidebar } from "./sidebar.js";
 
 var STEP = 24;   // px an arrow key moves the edge
@@ -36,7 +37,7 @@ function move(panel, how) {
 
 function setCurrent(panel) {
   current = panel;
-  sync();
+  draw(kept());
 }
 
 export function openPanel(id, what) {
@@ -102,28 +103,49 @@ document.addEventListener("keydown", function (e) {
 });
 
 /* ————— Its width ————— */
-var width = 0;   // as it was dragged; 0 is the kit's own
-try { width = parseInt(localStorage.getItem(WIDTH_KEY), 10) || 0; } catch (_) {}
+var widths = {};   // as they were dragged, by key; 0 is the kit's own
 
-function draw(px) {
-  if (px) root.style.setProperty("--sidepanel-w", Math.round(px) + "px");
-  else root.style.removeProperty("--sidepanel-w");
-  sync();
+function widthKey() {
+  var name = current && current.getAttribute("data-width");
+  return name ? WIDTH_KEY + "-" + name : WIDTH_KEY;
+}
+
+function kept() {
+  var key = widthKey();
+  if (!(key in widths)) {
+    try { widths[key] = parseInt(localStorage.getItem(key), 10) || 0; } catch (_) { return 0; }
+  }
+  return widths[key];
 }
 
 function keep(px) {
-  width = px;
+  var key = widthKey();
+  widths[key] = px;
   try {
-    if (px) localStorage.setItem(WIDTH_KEY, px); else localStorage.removeItem(WIDTH_KEY);
+    if (px) localStorage.setItem(key, px); else localStorage.removeItem(key);
   } catch (_) { /* private browsing: kept until the page goes */ }
   draw(px);
+}
+
+function draw(px) {
+  if (current && px) current.style.setProperty("--sidepanel-w", Math.round(px) + "px");
+  else if (current) current.style.removeProperty("--sidepanel-w");
+  sync();
+}
+
+// For what wants more room than a form, such as a document: a width of its own,
+// kept apart. An app sets what it starts at, in its styles:
+// .sidepanel[data-width="document"] { --sidepanel-start: 42vw; }. "" is the shared one.
+export function setPanelWidth(panel, name) {
+  if (name) panel.setAttribute("data-width", name); else panel.removeAttribute("data-width");
+  if (panel === current) draw(kept());
 }
 
 // The stylesheet holds it to what the window has room for, so what is kept is
 // what was drawn. An edge that didn't move keeps the width from a wider window.
 function settle(was) {
   if (current && current.offsetWidth !== was) keep(current.offsetWidth);
-  else draw(width);
+  else draw(kept());
 }
 
 // The edge's value for a screen reader, and the page out of reach under a
@@ -171,4 +193,3 @@ document.addEventListener("keydown", function (e) {
 });
 document.addEventListener("dblclick", function (e) { if (gripOf(e)) keep(0); });
 window.addEventListener("resize", sync);
-draw(width);

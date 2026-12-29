@@ -14,8 +14,9 @@
   --narrowest: 320px;
   --page-keeps: 360px;
   /* The width it was dragged to (--sidepanel-w, set by panel.js), as far as
-     the window has room for it beside the page. */
-  --wide: clamp(var(--narrowest), var(--sidepanel-w, 460px), 100vw - var(--sidebar-w) - var(--page-keeps));
+     the window has room for it beside the page. --sidepanel-start is an app's
+     to set. */
+  --wide: clamp(var(--narrowest), var(--sidepanel-w, var(--sidepanel-start, 460px)), 100vw - var(--sidebar-w) - var(--page-keeps));
   position: sticky; top: 0; z-index: 35; height: 100dvh; width: var(--wide); min-width: 0;
   display: flex; flex-direction: column;
   background: var(--surface); border-left: 1px solid var(--line);
@@ -56,7 +57,7 @@ html.is-widening, html.is-widening * { cursor: col-resize !important; user-selec
 /* ————— Smaller windows ————— */
 @media (max-width: 900px) {
   .shell:has(> .sidepanel) { grid-template-columns: minmax(0, 1fr) auto; }
-  .sidepanel { --wide: clamp(var(--narrowest), var(--sidepanel-w, 460px), 100vw - var(--page-keeps)); }
+  .sidepanel { --wide: clamp(var(--narrowest), var(--sidepanel-w, var(--sidepanel-start, 460px)), 100vw - var(--page-keeps)); }
 }
 /* A phone has room for one thing at a time, so there it covers the page. */
 @media (max-width: 700px) {
