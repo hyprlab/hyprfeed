@@ -10,7 +10,7 @@
    rule sits in the "kit" cascade layer, so an app's own stylesheets, linked
    after and unlayered, always win. #}
 {% macro stylesheets() -%}
-  {% for sheet in ("tokens", "base", "shell", "sidebar", "dialogs", "settings", "pages") %}
+  {% for sheet in ("tokens", "base", "shell", "sidebar", "dialogs", "panel", "settings", "pages") %}
   <link rel="stylesheet" href="{{ static_url('ui/css/' ~ sheet ~ '.css') }}">
   {% endfor %}
 {%- endmacro %}

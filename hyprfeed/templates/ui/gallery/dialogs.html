@@ -1,11 +1,13 @@
-{#- Dialogs, popovers and toasts: buttons that open each kind for real, then
+{#- Dialogs, the panel, popovers and toasts: buttons that open each kind for real, then
     each one laid out flat to look at. The demo dialogs and popovers are at
     the end. -#}
 {% from "ui/gallery.html" import specimen %}
 {% from "ui/buttons.html" import close_button %}
+{% from "ui/panel.html" import side_panel %}
 {% from "ui/popover.html" import popover %}
 <p class="gal-intro">Settings is the one window that floats; anything to read is shown in the
-  content pane, and anything to write opens in the slideout down the right edge. A question
+  content pane, and anything to write opens in the panel beside it, which moves the page over
+  and leaves it in use. A question
   before an action that can't be undone is <code>ask()</code>, in the kit's own window. Toasts
   confirm what isn't already visible, and always say what went wrong. A popover opens from
   a button and points at it, for a few lines or a small choice.</p>
@@ -15,7 +17,6 @@
     <button class="btn" type="button" data-open="gal-modal">Dialog</button>
     <button class="btn" type="button" data-open="gal-modal-wide">Wide dialog</button>
     <button class="btn" type="button" data-open="gal-modal-tall">Tall dialog</button>
-    <button class="btn" type="button" data-open="gal-slideout">Slideout</button>
     <button class="btn" type="button" data-open="settings-modal">Settings</button>
     <button class="btn" type="button" data-open="settings-modal" data-settings-section="about">Settings, About</button>
   {% endcall %}
@@ -37,6 +38,9 @@
     <button class="btn" type="button" popovertarget="gal-popover-{{ side }}">{{ side|capitalize }}</button>
     {% endfor %}
   {% endcall %}
+  {% call specimen("Panel", "side_panel() [data-open-panel]", note="From ui/panel.html. Drag its left edge, or use the arrow keys on it; a double click puts it back. Escape closes it") %}
+    <button class="btn" type="button" data-open-panel="gal-panel">Open the panel</button>
+  {% endcall %}
 </div>
 
 <h3 class="gal-sub">Laid flat</h3>
@@ -57,6 +61,20 @@
       <div class="modal-body"><p class="hint">Their records go too. This can't be undone.</p></div>
       <div class="modal-foot"><span class="spacer"></span>
         <button class="btn btn--quiet" type="button">Cancel</button><button class="btn btn--danger" type="button">Delete</button></div>
+    </div>
+  {% endcall %}
+  {% call specimen("The panel", ".sidepanel .sidepanel-grip .sidepanel-head .sidepanel-title .sidepanel-body .sidepanel-foot", note="A column of the shell: 460px until it is dragged, 320px at least, with 360px kept for the page. Under 700px it covers the page", wide=true) %}
+    <div class="gal-window gal-beside">
+      <p class="hint">The page, moved over and still in use</p>
+      <div class="sidepanel" role="presentation">
+        <div class="sidepanel-grip"></div>
+        <div class="sidepanel-head"><h4 class="sidepanel-title">Edit record</h4>{{ close_button() }}</div>
+        <div class="sidepanel-body">
+          <label class="field"><span class="field-label">Title</span><input value="Plan the garden"></label>
+          <label class="field"><span class="field-label">Notes</span><textarea rows="3">Seeds, soil and a fence.</textarea></label>
+        </div>
+        <div class="sidepanel-foot"><button class="btn btn--quiet" type="button">Cancel</button><button class="btn btn--primary" type="button">Save</button></div>
+      </div>
     </div>
   {% endcall %}
   {% call specimen("Toasts", ".toast .toast-action .toast--error", note="Under the topbar. A dark pill in the light theme, raised charcoal in the dark", stage="column") %}
@@ -112,15 +130,20 @@
   </div>
   <div class="modal-foot"><span class="spacer"></span><button class="btn btn--primary" type="button" data-close>Close</button></div>
 </dialog>
-<dialog class="slideout" id="gal-slideout" data-exit data-restore="off" aria-labelledby="gal-slideout-title">
-  <div class="modal-head"><h3 id="gal-slideout-title">The slideout</h3>{{ close_button() }}</div>
-  <form class="modal-body">
-    <label class="field"><span class="field-label">Title</span><input placeholder="Where every form goes"></label>
-    <label class="field"><span class="field-label">Notes</span><textarea placeholder="40% of the window, the full width on phones."></textarea></label>
-    <p class="form-error">An inline error, where the form refuses.</p>
-    <button class="btn btn--primary btn--block" type="button" data-close>Save</button>
+{# gallery.js moves it into the shell, where a panel goes. #}
+{% call side_panel("gal-panel", "The panel") %}
+  <form>
+    <div class="sidepanel-body">
+      <label class="field"><span class="field-label">Title</span><input placeholder="Where every form goes" data-autofocus></label>
+      <label class="field"><span class="field-label">Notes</span><textarea placeholder="The page beside it stays in use."></textarea></label>
+    </div>
+    <div class="sidepanel-foot">
+      <p class="form-error">An inline error, where the form refuses.</p>
+      <button class="btn btn--quiet" type="button" data-close-panel>Cancel</button>
+      <button class="btn btn--primary" type="button" data-close-panel>Save</button>
+    </div>
   </form>
-</dialog>
+{% endcall %}
 {% call popover("gal-popover", "Share this list") %}
   <p class="hint">Anyone with the link can read it.</p>
   <div class="popover-actions">

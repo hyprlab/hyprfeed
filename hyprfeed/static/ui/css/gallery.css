@@ -108,4 +108,7 @@
 }
 .gal-stage > .topbar { width: 100%; }
 .gal-window { display: flex; width: 100%; height: 360px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-2); }
+.gal-beside { height: 330px; }
+.gal-beside > .hint { flex: 1; min-width: 0; padding: 20px; background: var(--bg); }
+.gal-beside > .sidepanel { position: relative; z-index: auto; flex: none; width: min(320px, 70%); height: 100%; }
 .gal-stage .record-view { padding: 0; animation: none; }

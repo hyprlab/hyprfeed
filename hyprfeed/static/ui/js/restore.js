@@ -1,47 +1,61 @@
-/* Dialogs survive a reload.
+/* What was open comes back.
  *
  * Refreshing the page brings back the dialog that was open, as it was: the
- * settings section and its scroll, a half-typed record. (What the content
- * pane shows, a search or an open record, is in the URL, so it comes back
- * with the page.)
+ * settings section and its scroll. (What the content pane shows, a search or
+ * an open record, is in the URL, so it comes back with the page.)
  * It is the default for every <dialog>, including ones added later: one with
- * nothing to remember simply reopens. Add data-restore="off" to a dialog that
- * must not come back. Only a reload restores; arriving at the page any other
- * way starts clean. sessionStorage keeps it to this tab.
+ * nothing to remember simply reopens. Only a reload restores a dialog;
+ * arriving at the page any other way starts clean.
  *
- * A dialog with state registers remember(id, {save, restore}).
+ * The panel beside the page (panel.js) stays open from page to page too, since
+ * the page is in use next to it: following a link must not lose what is
+ * half-typed. It goes when it is closed, or with the shell, at sign-in.
+ *
+ * data-restore="off" on either keeps it from coming back. sessionStorage keeps
+ * both to this tab. One with state registers remember(id, {save, restore});
+ * restore opens it and puts the state back.
  */
 import { markRestoring } from "./dialogs.js";
 import { openDialogElement } from "./dom.js";
+import { openPanel, openPanelElement } from "./panel.js";
 
-var RESTORE_KEY = "app-dialog";
+var DIALOG_KEY = "app-dialog", PANEL_KEY = "app-panel";
 var memory = {};
 var topDialog = null;
+var panelElsewhere = false;   // the one remembered isn't on this page
 
 export function remember(id, pair) { memory[id] = pair; }
 
-function rememberDialog() {
+function read(key) {
+  try { return JSON.parse(sessionStorage.getItem(key) || "null"); } catch (_) { return null; }
+}
+function write(key, value) {
   try {
-    // A dialog in its exit animation is already closed as far as a person knows.
-    if (!topDialog || !topDialog.open || topDialog.classList.contains("is-closing") ||
-        topDialog.getAttribute("data-restore") === "off") {
-      sessionStorage.removeItem(RESTORE_KEY);
-      return;
-    }
-    var pair = memory[topDialog.id];
-    sessionStorage.setItem(RESTORE_KEY, JSON.stringify({
-      id: topDialog.id,
-      path: location.pathname,
-      state: pair && pair.save ? pair.save(topDialog) : null
-    }));
+    if (value) sessionStorage.setItem(key, JSON.stringify(value)); else sessionStorage.removeItem(key);
   } catch (_) {}
 }
 
-function takeRemembered() {
+function comesBack(el) { return el.getAttribute("data-restore") !== "off"; }
+
+function describe(el) {
+  var pair = memory[el.id];
+  return { id: el.id, path: location.pathname, state: pair && pair.save ? pair.save(el) : null };
+}
+
+function rememberDialog() {
+  write(DIALOG_KEY, topDialog && topDialog.open && comesBack(topDialog) ? describe(topDialog) : null);
+}
+
+function rememberPanel() {
+  var panel = openPanelElement();
+  if (panel) panelElsewhere = false;
+  if (!panelElsewhere) write(PANEL_KEY, panel && comesBack(panel) ? describe(panel) : null);
+}
+
+function takeDialog() {
   var navEntry = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
-  var remembered = null;
-  try { remembered = JSON.parse(sessionStorage.getItem(RESTORE_KEY) || "null"); } catch (_) {}
-  try { sessionStorage.removeItem(RESTORE_KEY); } catch (_) {}
+  var remembered = read(DIALOG_KEY);
+  write(DIALOG_KEY, null);
   if (navEntry.type !== "reload" || !remembered || remembered.path !== location.pathname) return null;
   return remembered;
 }
@@ -58,21 +72,31 @@ function watchDialogs() {
     watcher.observe(d, { attributes: true, attributeFilter: ["open"] });
   });
   // The latest draft, section and scroll are read as the page goes away.
-  window.addEventListener("pagehide", rememberDialog);
+  window.addEventListener("pagehide", function () { rememberDialog(); rememberPanel(); });
 }
 
-function reopen(remembered) {
-  var dialog = document.getElementById(remembered.id);
-  var pair = memory[remembered.id] || {};
-  if (!dialog || dialog.tagName !== "DIALOG" || dialog.getAttribute("data-restore") === "off") return;
-  markRestoring(dialog);
-  if (pair.restore) pair.restore(dialog, remembered.state || {});
-  else dialog.showModal();
+function reopen(el, remembered, open) {
+  if (!comesBack(el)) return;
+  var pair = memory[el.id] || {};
+  markRestoring(el);
+  if (pair.restore) pair.restore(el, remembered.state || {});
+  else open(el);
+}
+
+function reopenPanel() {
+  var remembered = read(PANEL_KEY);
+  if (!remembered) return;
+  if (!document.querySelector(".shell")) { write(PANEL_KEY, null); return; }
+  var panel = document.getElementById(remembered.id);
+  panelElsewhere = !panel;
+  if (panel) reopen(panel, remembered, function () { openPanel(panel.id); });
 }
 
 // Called once, after every module has registered.
 export function restoreDialogs() {
-  var remembered = takeRemembered();
+  var remembered = takeDialog();
+  var dialog = remembered && document.getElementById(remembered.id);
   watchDialogs();
-  if (remembered) reopen(remembered);
+  reopenPanel();
+  if (dialog && dialog.tagName === "DIALOG") reopen(dialog, remembered, function () { dialog.showModal(); });
 }

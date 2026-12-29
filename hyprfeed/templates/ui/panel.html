@@ -1,0 +1,26 @@
+{#- The panel beside the page, where everything is written and edited
+    (panel.css, panel.js). Call it with what goes under the head, inside
+    .shell and after the page's <main class="content">:
+
+      {% from "ui/panel.html" import side_panel %}
+      {% call side_panel("note-panel", "New note") %}
+      <form>
+        <div class="sidepanel-body">…fields…</div>
+        <div class="sidepanel-foot">…an error, Cancel and Save…</div>
+      </form>
+      {% endcall %}
+
+    <button data-open-panel="note-panel"> opens it and data-close-panel on a
+    button closes it. data-autofocus marks the field that takes the focus, in
+    place of the title. Needs from the app: icon(). The kit is synced from
+    Hyprapp (hyprlab/hyprapp); change it there, never in an app. -#}
+{% macro side_panel(id, title) -%}
+<aside class="sidepanel" id="{{ id }}" aria-labelledby="{{ id }}-title" inert>
+  <div class="sidepanel-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the panel"></div>
+  <header class="sidepanel-head">
+    <h2 class="sidepanel-title" id="{{ id }}-title" tabindex="-1">{{ title }}</h2>
+    <button class="iconbtn" type="button" data-close-panel aria-label="Close" title="Close (Esc)">{{ icon("close") }}</button>
+  </header>
+  {{ caller() }}
+</aside>
+{%- endmacro %}

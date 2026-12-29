@@ -4,9 +4,8 @@ export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-// The dialog a person sees as open: one sliding out has already gone.
 export function openDialogElement() {
-  return document.querySelector("dialog[open]:not(.is-closing)");
+  return document.querySelector("dialog[open]");
 }
 
 // A key press that is the app's to handle: not typed into a field, and not

@@ -1,0 +1,87 @@
+/* The panel beside the page (panel.js, side_panel() in ui/panel.html): where
+   everything is written and edited. It is a third column of the shell, not a
+   window over it: the page moves over to make room and stays in use, and the
+   panel's left edge is dragged to make it wider. */
+
+@layer kit {
+
+.shell:has(> .sidepanel) { grid-template-columns: var(--sidebar-w) minmax(0, 1fr) auto; overflow-x: clip; }
+/* The page answers to its own width, which the panel changes, not to the
+   window's: write its narrow rules as @container content (max-width: ...). */
+.shell:has(> .sidepanel) > .content { container: content / inline-size; background: var(--bg); }
+
+.sidepanel {
+  --narrowest: 320px;
+  --page-keeps: 360px;
+  /* The width it was dragged to (--sidepanel-w, set by panel.js), as far as
+     the window has room for it beside the page. */
+  --wide: clamp(var(--narrowest), var(--sidepanel-w, 460px), 100vw - var(--sidebar-w) - var(--page-keeps));
+  position: sticky; top: 0; z-index: 35; height: 100dvh; width: var(--wide); min-width: 0;
+  display: flex; flex-direction: column;
+  background: var(--surface); border-left: 1px solid var(--line);
+}
+.sidepanel[inert]:not(.is-closing) { display: none; }
+/* It takes its room as it comes and gives it back as it goes, so the page
+   moves with it. */
+.sidepanel.is-opening { animation: sidepanel-in .28s var(--ease-out); }
+.sidepanel.is-closing { animation: sidepanel-out .24s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes sidepanel-in { from { margin-right: calc(-1 * var(--wide)); } }
+@keyframes sidepanel-out { to { margin-right: calc(-1 * var(--wide)); } }
+/* The gutter kept for the page's scrollbar is past the panel, so it takes the
+   panel's color. */
+html:has(.shell > .sidepanel:not([inert])) { background: var(--surface); }
+
+/* ————— Its edge ————— */
+.sidepanel-grip { position: absolute; inset: 0 auto 0 -4px; z-index: 2; width: 8px; cursor: col-resize; touch-action: none; }
+.sidepanel-grip::after { content: ""; position: absolute; inset: 0 3px; transition: background .15s; }
+.sidepanel-grip:focus-visible { outline: none; }
+.sidepanel-grip:focus-visible::after, html.is-widening .sidepanel-grip::after { background: var(--accent); }
+@media (hover: hover) { .sidepanel-grip:hover::after { background: var(--accent); } }
+html.is-widening, html.is-widening * { cursor: col-resize !important; user-select: none; }
+
+/* ————— Head, body and foot ————— */
+/* The head is level with the topbar beside it. */
+.sidepanel-head {
+  display: flex; align-items: center; gap: 9px; flex: none;
+  height: var(--topbar-h); padding: 0 12px 0 20px; border-bottom: 1px solid var(--line);
+}
+.sidepanel-title { flex: 1; min-width: 0; font-size: 17px; font-weight: 750; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidepanel-title:focus { outline: none; }
+.sidepanel > form, .sidepanel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sidepanel-body { gap: 14px; padding: 18px 20px 24px; overflow-y: auto; overscroll-behavior: contain; }
+.sidepanel-foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: none; padding: 12px 20px; border-top: 1px solid var(--line); }
+.sidepanel-foot .form-error { flex: 1; min-width: 0; margin: 0; }
+.sidepanel-foot .btn { flex: none; }
+
+/* ————— Smaller windows ————— */
+@media (max-width: 900px) {
+  .shell:has(> .sidepanel) { grid-template-columns: minmax(0, 1fr) auto; }
+  .sidepanel { --wide: clamp(var(--narrowest), var(--sidepanel-w, 460px), 100vw - var(--page-keeps)); }
+}
+/* A phone has room for one thing at a time, so there it covers the page. */
+@media (max-width: 700px) {
+  .shell > .sidepanel {
+    position: fixed; inset: 0; width: 100%; height: auto; border-left: 0;
+    padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+  }
+  .shell > .sidepanel > .sidepanel-grip { display: none; }
+  .sidepanel.is-opening { animation-name: sidepanel-over; }
+  .sidepanel.is-closing { animation-name: sidepanel-off; }
+  html:has(.shell > .sidepanel:not([inert])) { overflow: hidden; }
+}
+@keyframes sidepanel-over { from { transform: translateX(100%); } }
+@keyframes sidepanel-off { to { transform: translateX(100%); } }
+
+/* The topbar folds up in a page the panel has narrowed as it does in a narrow
+   window (shell.css). */
+@container content (max-width: 700px) {
+  .searchpill kbd, .menubtn-label, .menubtn .chev { display: none; }
+  .menubtn { padding: 0 8px; }
+}
+@container content (max-width: 560px) {
+  .topbar { padding-inline: 16px; }
+  .context-title { font-size: 15.5px; }
+  .viewswitch { display: none; }
+}
+
+}

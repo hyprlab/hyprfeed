@@ -108,7 +108,14 @@ function onClick(e) {
   else setSidebar(false);
 }
 
+// The demo panel is written with the other examples, and belongs in the shell.
+function placePanel() {
+  var panel = document.getElementById("gal-panel"), shell = document.querySelector(".shell");
+  if (panel && shell) shell.appendChild(panel);
+}
+
 if (sections.length) {
+  placePanel();
   drawPalette();
   measure();
   readTokens();
