@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.15.3] — 2026-12-29
+
 ### Changed
 - The switch between Magazine, Cards and List in the top bar is slightly smaller.
 
