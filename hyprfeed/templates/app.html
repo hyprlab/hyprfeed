@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{#- The kit draws its icon with icon(); this app's are inline, so it gets the one it asks for. -#}
+{% macro icon(name) %}<svg viewBox="0 0 24 24"><path d="M14 5H7a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h7M17 15.5 20.5 12 17 8.5M20 12H10"/></svg>{% endmacro %}
+{% from "ui/sidebar.html" import sign_out with context %}
 {% from "ui/avatar.html" import avatar, avatar_picker %}
 {% from "partials/brand.html" import bolt %}
 {% block title %}
@@ -119,14 +122,10 @@
       <button class="iconbtn" data-open="settings-modal" aria-label="Settings" title="Settings">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
       </button>
-      <form method="post" action="{{ url_for('auth.logout') }}" class="inline-form">
-        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-        <button class="iconbtn" aria-label="Sign out" title="Sign out">
-          <svg viewBox="0 0 24 24"><path d="M14 5H7a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h7M17 15.5 20.5 12 17 8.5M20 12H10"/></svg>
-        </button>
-      </form>
+      {{ sign_out(url_for('auth.logout')) }}
     </div>
   </aside>
+  <script type="module" src="{{ static_url('ui/js/popover.js') }}"></script>
   <div class="scrim" data-close-sidebar hidden></div>
 
   <main class="content">

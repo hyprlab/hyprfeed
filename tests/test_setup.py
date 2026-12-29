@@ -103,3 +103,11 @@ def test_registering_never_makes_an_admin(app):
     assert submit(*visitor(app), "owner") == 200
     assert client.post("/register", data=form).status_code == 302
     assert admins(app) == ["owner@example.com"]
+
+
+def test_sign_out_asks_first(app):
+    client, token = visitor(app)
+    assert submit(client, token, "owner") == 200
+    html = client.get("/").get_data(as_text=True)
+    assert 'popovertarget="sign-out-ask"' in html and "Sign out of Hyprfeed?" in html
+    assert "ui/js/popover.js" in html  # what places the question over the account card
