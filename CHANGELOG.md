@@ -6,6 +6,8 @@ All notable changes to Hyprfeed are documented here. The format follows
 
 ## Unreleased
 
+## [1.15.4] — 2026-12-29
+
 ### Fixed
 - Flask and requests are updated for their published security fixes.
 
